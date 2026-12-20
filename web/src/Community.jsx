@@ -149,13 +149,15 @@ function Panel({ mode, user, lang, setLang, features, city }) {
     show(null);
     say("");
     const read = () => {
-      if (room !== "Direct" || handle) load({}, true);
+      if (!document.hidden && (room !== "Direct" || handle)) load({}, true);
     };
     read();
-    const timer = setInterval(read, 5000),
+    document.addEventListener("visibilitychange", read);
+    const timer = setInterval(read, 15000),
       second = setInterval(() => tick(Date.now()), 1000);
     return () => {
       active.current++;
+      document.removeEventListener("visibilitychange", read);
       clearInterval(timer);
       clearInterval(second);
     };

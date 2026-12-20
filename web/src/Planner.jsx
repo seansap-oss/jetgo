@@ -199,6 +199,7 @@ function Essentials({ t, patch, go }) {
 }
 function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
   const [draft, set] = useState(t.notes[day.date] || ""),
+    [premium, upgrade] = useState(false),
     [editing, edit] = useState(""),
     [proposal, propose] = useState(""),
     [busy, wait] = useState(false),
@@ -214,7 +215,7 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
     error("");
     try {
       propose(
-        await api("suggest", { city: t.city, text: draft, consent: true }),
+        await api("suggest", { city: t.city, text: draft, consent: true, premium }),
       );
     } catch (e) {
       error(e.message);
@@ -334,7 +335,13 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
         </button>
         {features.ai ? (
           <>
-            <p>Send this note and city to Groq for an editable suggestion.</p>
+              {features.gemini && user?.canUpgrade && (
+                <label>
+                  <input type="checkbox" checked={premium} onChange={e => upgrade(e.target.checked)} />
+                  Use Gemini · 2× estimated model cost · no live charges
+                </label>
+              )}
+              <p>Send this note and city to {premium ? "Gemini" : "Groq"} for an editable suggestion.</p>
             <button
               className="quiet"
               disabled={busy || !draft.trim()}

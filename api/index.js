@@ -60,7 +60,7 @@ async function execute(route, data, session) {
           access: "private",
           contentType: "application/octet-stream",
           addRandomSuffix: false,
-          ...(tag ? { ifMatch: tag } : { allowOverwrite: false }),
+          ...(tag ? { ifMatch: tag, allowOverwrite: true } : { allowOverwrite: false }),
         });
         tag = result.etag;
         recorded = count();
@@ -151,6 +151,8 @@ export default async function handler(req, res) {
         route,
         error.name,
         error.code || "",
+        error.constructor?.name,
+        error.stack?.split("\n").filter(line => /^\s+at /.test(line)).slice(0, 5),
       );
       return res
         .status(503)

@@ -1,0 +1,101 @@
+import { identity } from "../identity/accounts.mjs";
+import { marketplace } from "../nearby/marketplace.mjs";
+import { community } from "../community/service.mjs";
+import { aiAgent } from "./agent.mjs";
+import { partners } from "./partners.mjs";
+import { check, RuleError } from "../storage/sqlite.mjs";
+import { translator } from "../translation/draft.mjs";
+export function application(db, env, checkpoint, secure = false) {
+  const auth = identity(db),
+    market = marketplace(db, auth.requireRole),
+    social = community(db);
+  const agent = aiAgent(db, env, checkpoint),
+    admin = partners(db, agent);
+  const cookie = secure ? "__Host-jetgo" : "lh";
+  const suffix =
+    "; Path=/; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
+  async function dispatch(route, d, token, header) {
+    if (route === "capabilities") return agent.state;
+    if (route === "browse") return market.browse(d.area, d.languages);
+    if (route === "register" || route === "login") {
+      if (route === "register") {
+        check(
+          typeof d.handle === "string" &&
+            d.handle.toLowerCase() !== "jetgo-admin",
+          "Reserved name",
+        );
+        await auth.register(d.handle, d.password);
+      }
+      const next = await auth.login(d.handle, d.password);
+      if (token) auth.logout(token);
+      header(cookie + "=" + next + suffix);
+      return auth.requireRole(next);
+    }
+    if (route === "logout") {
+      if (token) auth.logout(token);
+      header(cookie + "=; Max-Age=0" + suffix);
+      return {};
+    }
+    if (route === "me" && !token) return null;
+    const user = auth.requireRole(token);
+    if (route === "partners") return admin(user, d);
+    if (["trips", "chat", "board", "buddy"].includes(route))
+      return social.action(user, route, d);
+    if (["suggest", "translate"].includes(route))
+      return agent.run(user, route, d);
+    if (route === "draft") {
+      auth.requireRole(token, "merchant");
+      try {
+        return await translator()(d.title);
+      } catch (e) {
+        if (!(e instanceof RuleError) || !agent.state.ai) throw e;
+      }
+      return agent.run(user, "draft", { text: d.title, consent: d.consent });
+    }
+    switch (route) {
+      case "me":
+        return {
+          user,
+          canUpgrade: agent.entitlement(user),
+          ...market.dashboard(token),
+        };
+      case "preferences":
+        return market.preferences(token, d);
+      case "create":
+        return market.create(token, d);
+      case "review":
+        return market.review(token, d.id, d.approve, d.translations);
+      case "estimate":
+        return market.campaign(token, d.id);
+      case "send":
+        return market.campaign(token, d.id, true);
+      case "reserve":
+        return market.reserve(token, d.id, d.quantity);
+      case "cancel":
+        return market.cancel(token, d.code);
+      case "redeem":
+        return market.redeem(token, d.code);
+      default:
+        throw new RuleError("Unknown action");
+    }
+  }
+  async function bootstrap() {
+    if (
+      env.JETGO_ADMIN_PASSWORD &&
+      !db.prepare("SELECT 1 FROM accounts WHERE handle='jetgo-admin'").get()
+    )
+      await auth.operator.provision(
+        "jetgo-admin",
+        env.JETGO_ADMIN_PASSWORD,
+        "reviewer",
+      );
+  }
+  function cleanup() {
+    social.cleanup();
+    market.cleanup();
+    db.prepare("DELETE FROM usage_log WHERE stamp<?").run(
+      Date.now() - 30 * 86400000,
+    );
+  }
+  return { dispatch, bootstrap, cleanup, market, auth };
+}

@@ -1,0 +1,20 @@
+{
+  "name": "jetgo",
+  "type":"module","private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "npm --prefix web run build",
+    "start": "node server.mjs --demo"
+  },
+  "devDependencies": {
+    "china-division": "2.7.0",
+    "pinyin-pro": "3.29.5",
+    "prettier": "3.10.3"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+.local/
+node_modules/
+dist/
+.env*
+*.sqlite*
+.qa/
+.pilot-*.log
+skills/
+design-qa.md
+PLAN.md
+HOP-AROUND.md
+*.log
+
+.vercel
+.env*

@@ -1,0 +1,13 @@
+.local
+.qa
+.git
+.env*
+**/.env*
+node_modules
+web/node_modules
+web/dist
+.pilot-*.log
+*.sqlite*
+skills
+*.md
+test

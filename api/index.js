@@ -1,4 +1,4 @@
-import { get, put } from "@vercel/blob";
+import { get, head, put } from "@vercel/blob";
 import { DatabaseSync } from "node:sqlite";
 import {
   mkdtempSync,
@@ -13,6 +13,9 @@ import { application } from "../modules/jetgo/app.mjs";
 import { RuleError } from "../modules/storage/sqlite.mjs";
 
 const path = "jetgo/pilot-v1.sqlite";
+// The private download is an HTTP response. Use the store metadata's
+// canonical version for writes, never a newer version than we actually read.
+const version = (s) => s?.replace(/^"(.+)"$/, "$1");
 class Conflict extends Error {}
 const pending = new Map();
 function throttle(req, route) {
@@ -56,6 +59,14 @@ async function execute(route, data, session) {
           "Pilot storage capacity reached. Contact the administrator.",
         );
       try {
+        if (old && !external) {
+          const meta = await head(path);
+          if (!tag || version(meta.etag) !== version(tag)) {
+            console.warn("Snapshot changed before write", tag?.length, meta.etag?.length);
+            throw new Conflict();
+          }
+          tag = meta.etag;
+        }
         const result = await put(path, buffer, {
           access: "private",
           contentType: "application/octet-stream",
@@ -65,6 +76,8 @@ async function execute(route, data, session) {
         tag = result.etag;
         recorded = count();
       } catch (e) {
+        if (!(e instanceof Conflict))
+          console.warn("Snapshot write", e.constructor.name, tag?.length, tag?.startsWith('"'));
         if (
           !external &&
           /precondition|already exists|etag/i.test(e.name + " " + e.message)

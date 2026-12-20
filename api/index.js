@@ -15,7 +15,7 @@ import { RuleError } from "../modules/storage/sqlite.mjs";
 const path = "jetgo/pilot-v1.sqlite";
 // The private download is an HTTP response. Use the store metadata's
 // canonical version for writes, never a newer version than we actually read.
-const version = (s) => s?.replace(/^"(.+)"$/, "$1");
+const version = (s) => s?.replace(/^W\//, "").replace(/^"(.+)"$/, "$1");
 class Conflict extends Error {}
 const pending = new Map();
 function throttle(req, route) {

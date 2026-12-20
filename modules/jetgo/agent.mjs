@@ -61,10 +61,13 @@ export function aiAgent(
     if (route === "translate") {
       const source = inputLanguages.find((x) => x[0] === lang);
       check(source);
-      task =
-        "Translate from " +
-        source[1] +
-        " into Simplified Chinese (Mandarin). Output only the translation, no explanation.";
+      const reverse = data.fromMandarin === true;
+      check(!reverse || !["auto", "zh"].includes(lang), "Select your language for the reply.");
+      const direction = reverse
+        ? "from Mandarin Chinese into " + source[1]
+        : (lang === "auto" ? "from the detected language" : "from " + source[1]) +
+          " into Simplified Chinese (Mandarin)";
+      task = "Translate " + direction + ". Output only the translation, no explanation.";
     } else if (route === "suggest") {
       check(cityNames.includes(data.city));
       task =

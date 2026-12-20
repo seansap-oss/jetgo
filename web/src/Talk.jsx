@@ -16,12 +16,12 @@ import {
 } from "../../modules/translation/cards.mjs";
 import { api } from "./shared";
 
-export function Language({ lang, set }) {
+export function Language({ lang, set, reverse = false }) {
   return (
     <label>
-      Speak or type in
+      {reverse ? "Translate the reply into" : "Speak or type in"}
       <select value={lang} onChange={(e) => set(e.target.value)}>
-        {inputLanguages.map(([k, s]) => (
+        {inputLanguages.filter(([k]) => !reverse || !["auto", "zh"].includes(k)).map(([k, s]) => (
           <option key={k} value={k}>
             {s}
           </option>
@@ -55,7 +55,7 @@ export function Mic({ lang, onText }) {
     try {
       const input = new Speech();
       ref.current = input;
-      input.lang = lang === "zh" ? "zh-CN" : lang === "tl" ? "fil" : lang;
+      input.lang = lang === "zh" ? "zh-CN" : lang === "tl" ? "fil" : lang === "auto" ? navigator.language : lang;
       input.onresult = (e) => onText(e.results[0][0].transcript);
       input.onend = () => set(false);
       input.onerror = () =>
@@ -101,35 +101,42 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
     [pending, wait] = useState(false),
     [heard, record] = useState("");
   const [premium, upgrade] = useState(false);
+  const [fromMandarin, reverse] = useState(false);
+  const revision = useRef(0);
+  const target = fromMandarin ? lang : "zh-CN";
+  const targetName = fromMandarin ? inputLanguages.find(([code]) => code === lang)?.[1] : "Mandarin";
   const lessons = sources.some((s) => s[0] === lang) ? lang : "en";
-  const card = match(lang, text),
+  const card = fromMandarin ? -1 : match(lang, text),
     active = cards[quiz],
     ref = useRef(),
     count = lessons === "en" ? cards.length : 4;
   function update(s) {
+    revision.current++;
     type(s);
     set("");
     warn("");
   }
   async function convert() {
     if (!user) return open("Sign in");
+    const request = ++revision.current;
     wait(true);
     warn("");
     try {
-      set(await api("translate", { lang, text, consent: true, premium }));
+      const result = await api("translate", { lang, text, consent: true, premium, fromMandarin });
+      if (request === revision.current) set(result);
     } catch (e) {
-      warn(e.message);
+      if (request === revision.current) warn(e.message);
     } finally {
       wait(false);
     }
   }
-  const chinese = cards[card]?.[0] || out;
+  const translated = cards[card]?.[0] || out;
   return (
     <div className="workspace">
       <div className="pageTitle">
         <div>
           <small>MANDARIN · 普通话</small>
-          <h1>What do you want to say?</h1>
+          <h1>{fromMandarin ? "What did they say?" : "What do you want to say?"}</h1>
           <p>
             {inputLanguages.length - 1} source options plus automatic detection.
             Quality varies by language.
@@ -155,6 +162,10 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                 aria-pressed={n === tab}
                 onClick={() => {
                   change(n);
+                  if (fromMandarin && n !== "Translate") {
+                    reverse(false);
+                    update("");
+                  }
                   record("");
                 }}
               >
@@ -162,7 +173,17 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
               </button>
             ))}
           </div>
+          {tab === "Translate" && (
+            <button className="quiet" onClick={() => {
+              if (!fromMandarin && ["auto","zh"].includes(lang)) setLang("en");
+              reverse(!fromMandarin);
+              update("");
+            }}>
+              ⇄ {fromMandarin ? "Speak to a local" : "Translate a Mandarin reply"}
+            </button>
+          )}
           <Language
+            reverse={fromMandarin}
             lang={lang}
             set={(v) => {
               setLang(v);
@@ -176,17 +197,17 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
           {tab === "Translate" ? (
             <>
               <label>
-                Your words
+                {fromMandarin ? "Their words in Mandarin" : "Your words"}
                 <textarea
                   dir="auto"
                   maxLength={400}
                   value={text}
                   onChange={(e) => update(e.target.value)}
-                  placeholder={label(lessons, 0)}
+                  placeholder={fromMandarin ? "请在这里等。" : label(lessons, 0)}
                 />
               </label>
-              <Mic key={lang} lang={lang} onText={update} />
-              {!chinese &&
+              <Mic key={fromMandarin ? "reply" : lang} lang={fromMandarin ? "zh" : lang} onText={update} />
+              {!translated &&
                 text &&
                 card === -1 &&
                 (features.translate ? (
@@ -203,7 +224,7 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                       disabled={pending}
                       onClick={convert}
                     >
-                      {pending ? "Translating…" : "Translate into Mandarin"}
+                      {pending ? "Translating…" : "Translate into " + targetName}
                     </button>
                   </>
                 ) : (
@@ -213,14 +234,14 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                   </p>
                 ))}
               {error && <p role="alert">{error}</p>}
-              {chinese && (
+              {translated && (
                 <div className="mandarin">
-                  <h2 lang="zh">{chinese}</h2>
+                  <h2 dir="auto" lang={target}>{translated}</h2>
                   <p>
                     {cards[card]?.[1] ||
                       "Machine translation · check the meaning"}
                   </p>
-                  <button onClick={() => speak(chinese)}>
+                  <button onClick={() => speak(translated, target)}>
                     <SpeakerHigh />
                     Listen
                   </button>
@@ -231,7 +252,7 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                 </div>
               )}
               <dialog ref={ref}>
-                <h2 lang="zh">{chinese}</h2>
+                <h2 dir="auto" lang={target}>{translated}</h2>
                 <button className="plain" onClick={() => ref.current.close()}>
                   Close
                 </button>
@@ -338,6 +359,7 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                 dir="auto"
                 onClick={() => {
                   change("Translate");
+                  reverse(false);
                   update(label(lessons, i));
                   set(zh);
                   window.scrollTo(0, 0);

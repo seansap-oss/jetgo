@@ -382,15 +382,15 @@ export function App() {
     resume("");
     show(name);
   }
-  function speak(value) {
+  function speak(value, language = "zh-CN") {
     if (!window.speechSynthesis)
       return tell(
-        "Speech is unavailable on this device. Show the Chinese text instead.",
+          "Speech is unavailable on this device. Show the text instead.",
       );
     const audio = new SpeechSynthesisUtterance(value);
-    audio.lang = "zh-CN";
+    audio.lang = language === "tl" ? "fil" : language;
     audio.onerror = () =>
-      tell("No Mandarin audio available. Show the Chinese text instead.");
+      tell("No voice available for this language. Show the text instead.");
     speechSynthesis.cancel();
     speechSynthesis.speak(audio);
   }

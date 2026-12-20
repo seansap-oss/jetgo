@@ -23,6 +23,24 @@ function setup(t) {
 }
 const admin = { role: "reviewer", id: "editor" },
   member = { role: "traveler", id: "alice" };
+test("Mandarin replies require a named target and use Groq by default", async (t) => {
+  const requests = [];
+  const agent = aiAgent(setup(t), { GROQ_API_KEY: "fixture" }, undefined,
+    async (url, init) => {
+      requests.push(JSON.parse(init.body));
+      return { ok: true, json: async () => ({
+        choices: [{ message: { content: "Wait here." } }],
+        usage: { prompt_tokens: 15, completion_tokens: 3 }
+      }) };
+    });
+  const input = { text: "在这里等。", consent: true, fromMandarin: true };
+  for (const lang of ["auto", "zh", "unknown"])
+    await assert.rejects(agent.run(member, "translate", { ...input, lang }));
+  assert.equal(await agent.run(member, "translate", { ...input, lang: "en" }), "Wait here.");
+  assert.equal(requests.length, 1);
+  assert.match(requests[0].messages[0].content, /from Mandarin Chinese into English/);
+  assert.equal(agent.report()[0].price, 0);
+});
 test("all mainland regions have destination options shared with the planner", () => {
   assert.equal(regions.length, 31);
   assert.ok(cityNames.length > 330);

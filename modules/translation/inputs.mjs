@@ -6,6 +6,8 @@ const extras =
 const names = new Intl.DisplayNames(["en"], { type: "language" });
 export const inputLanguages = [
   ...sources.map(([code, title]) => [code, title]),
-  ...extras.map((code) => [code, names.of(code) || code]),
+  ...extras
+    .filter((code) => !sources.some((row) => row[0] === code))
+    .map((code) => [code, names.of(code) || code]),
   ["auto", "Detect language · any other language"],
 ];

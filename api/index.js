@@ -62,7 +62,11 @@ async function execute(route, data, session) {
         if (old && !external) {
           const meta = await head(path);
           if (!tag || version(meta.etag) !== version(tag)) {
-            console.warn("Snapshot changed before write", tag?.length, meta.etag?.length);
+            console.warn(
+              "Snapshot changed before write",
+              tag?.length,
+              meta.etag?.length,
+            );
             throw new Conflict();
           }
           tag = meta.etag;
@@ -71,13 +75,20 @@ async function execute(route, data, session) {
           access: "private",
           contentType: "application/octet-stream",
           addRandomSuffix: false,
-          ...(tag ? { ifMatch: tag, allowOverwrite: true } : { allowOverwrite: false }),
+          ...(tag
+            ? { ifMatch: tag, allowOverwrite: true }
+            : { allowOverwrite: false }),
         });
         tag = result.etag;
         recorded = count();
       } catch (e) {
         if (!(e instanceof Conflict))
-          console.warn("Snapshot write", e.constructor.name, tag?.length, tag?.startsWith('"'));
+          console.warn(
+            "Snapshot write",
+            e.constructor.name,
+            tag?.length,
+            tag?.startsWith('"'),
+          );
         if (
           !external &&
           /precondition|already exists|etag/i.test(e.name + " " + e.message)
@@ -139,13 +150,12 @@ export default async function handler(req, res) {
       translate: !!process.env.GROQ_API_KEY,
       ai: !!process.env.GROQ_API_KEY,
       gemini: !!process.env.GEMINI_API_KEY,
+      amap: !!process.env.AMAP_WEB_SERVICE_KEY,
     });
   if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.JETGO_ADMIN_PASSWORD)
-    return res
-      .status(503)
-      .json({
-        error: "Private storage is not configured for this environment.",
-      });
+    return res.status(503).json({
+      error: "Private storage is not configured for this environment.",
+    });
   for (let i = 0; i < 3; i++) {
     try {
       const { result, cookie } = await execute(
@@ -165,14 +175,15 @@ export default async function handler(req, res) {
         error.name,
         error.code || "",
         error.constructor?.name,
-        error.stack?.split("\n").filter(line => /^\s+at /.test(line)).slice(0, 5),
+        error.stack
+          ?.split("\n")
+          .filter((line) => /^\s+at /.test(line))
+          .slice(0, 5),
       );
-      return res
-        .status(503)
-        .json({
-          error:
-            "Unable to save or load right now. Please refresh before retrying.",
-        });
+      return res.status(503).json({
+        error:
+          "Unable to save or load right now. Please refresh before retrying.",
+      });
     }
   }
 }

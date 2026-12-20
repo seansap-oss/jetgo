@@ -9,7 +9,9 @@ const port = Number(process.env.PORT || 4388);
 const host = "127.0.0.1:" + port;
 const directory = ".local";
 mkdirSync(directory, { recursive: true, mode: 0o700 });
-const db = openDatabase(directory + "/pilot.sqlite");
+const db = openDatabase(
+  process.argv.includes("--memory") ? ":memory:" : directory + "/pilot.sqlite",
+);
 const local = application(db, process.env);
 const { auth, market } = local;
 await local.bootstrap();
@@ -58,26 +60,27 @@ const mime = {
   ".css": "text/css",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".webmanifest": "application/manifest+json",
 };
 createServer(async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader(
     "Permissions-Policy",
     "geolocation=(self), microphone=(self), camera=()",
   );
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' https://res.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'",
   );
   const url = req.url.split("?")[0];
   if (req.headers.host !== host) return res.writeHead(403).end();
   if (req.method === "GET") {
     const file = url === "/" ? "/index.html" : url;
     if (
-      !/^\/(?:assets\/)?[\w.-]+\.(?:html|css|js|woff2|png|webmanifest)$/.test(
+      !/^\/(?:assets\/)?[\w.-]+\.(?:html|css|js|woff2|png|webp|webmanifest)$/.test(
         file,
       )
     )

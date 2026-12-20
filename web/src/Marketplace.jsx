@@ -1,3 +1,9 @@
+import { centers } from "../../modules/journey/centers.mjs";
+import { distance } from "../../modules/journey/atlas.mjs";
+import { Hero } from "./Hero";
+import { Navigation, Menu, Offline } from "./Navigation";
+import { Directory, CitySearch } from "./Directory";
+import { ProfileEditor, ProfileReviews } from "./Profiles";
 import { cityOf, areaLabels, info } from "../../modules/journey/china.mjs";
 import { ChinaGuide, DestinationPicker, PartnerDesk } from "./China";
 import React, { useEffect, useRef, useState } from "react";
@@ -29,7 +35,14 @@ import { Talk } from "./Talk";
 import { Community } from "./Community";
 import { defaults } from "../../modules/journey/plan.mjs";
 import "./journey.css";
-const pages = ["Trip", "Translate", "Explore", "Community"];
+const pages = [
+  "Trip",
+  "Translate",
+  "Explore",
+  "Community",
+  "Businesses",
+  "Offers",
+];
 const currentPage = () =>
   pages.find((p) => location.hash === "#" + p.toLowerCase()) || "Explore";
 
@@ -51,17 +64,16 @@ function nearby(setArea, setMessage) {
         huangpu: [31.23, 121.475],
         pudong: [31.239, 121.5],
       };
-      const distances = Object.entries(places)
-        .map(([a, [y, x]]) => [
-          a,
-          Math.hypot((c.latitude - y) * 111, (c.longitude - x) * 95),
-        ])
-        .sort((a, b) => a[1] - b[1]);
-      if (distances[0][1] > 2 || c.accuracy > 1500)
-        return setMessage(
-          "Outside our three pilot centers or low accuracy. Select an area manually.",
-        );
-      setArea(distances[0][0]);
+      const point = [c.latitude, c.longitude];
+      const nearest = (table) =>
+        Object.entries(table)
+          .map(([k, v]) => [k, distance(v, point) ?? Infinity])
+          .sort((a, b) => a[1] - b[1])[0];
+      const district = nearest(places),
+        city = nearest(centers);
+      if (c.accuracy > 1500 || Math.min(city[1], district[1]) > 40)
+        return setMessage("No close match. Choose an area manually.");
+      setArea(district[1] <= 2 ? district[0] : city[0]);
       setMessage("Approximate match. Confirm the area below.");
     },
     () => setMessage("Location unavailable. Choose an area below."),
@@ -87,8 +99,8 @@ function Sheet({ title, close, children }) {
     </dialog>
   );
 }
-function Login({ run, done, langs }) {
-  const [signup, swap] = useState(false);
+function Login({ run, done, langs, business }) {
+  const [signup, swap] = useState(business);
   return (
     <form
       onSubmit={(e) => {
@@ -135,7 +147,11 @@ function Login({ run, done, langs }) {
         </label>
       )}
       <button className="primary">
-        {signup ? "Create free account" : "Sign in"}
+        {signup
+          ? business
+            ? "Create free business profile login"
+            : "Create free account"
+          : "Sign in"}
       </button>
       <button type="button" className="link" onClick={() => swap(!signup)}>
         {signup
@@ -259,6 +275,7 @@ export function App() {
       .catch(() => {});
     function back() {
       setPage(currentPage());
+      viewPlace(history.state?.place || null);
       show(history.state?.sheet || "");
       tell("");
     }
@@ -268,10 +285,26 @@ export function App() {
   function go(p) {
     if (history.state?.sheet)
       history.replaceState({}, "", location.pathname + location.hash);
+    if (page === p && history.state?.place)
+      history.replaceState({}, "", "#" + p.toLowerCase());
     if (page !== p) history.pushState({}, "", "#" + p.toLowerCase());
     setPage(p);
+    viewPlace(null);
     show("");
     tell("");
+    window.scrollTo(0, 0);
+  }
+  const [view, setView] = useState("Map"),
+    [category, setCategory] = useState(0),
+    [detail, viewPlace] = useState(null),
+    [profiles, showProfiles] = useState([]),
+    [loading, loadingProfiles] = useState(true);
+  function inspect(id) {
+    if (id) {
+      history.pushState({ place: id }, "", "#businesses");
+      viewPlace(id);
+    } else if (history.state?.place) history.back();
+    else viewPlace(null);
     window.scrollTo(0, 0);
   }
   const [user, setUser] = useState(null),
@@ -339,16 +372,27 @@ export function App() {
     if (!traveler) return;
     const timer = setInterval(
       () =>
-        refresh().catch(() => {
-          setUser(null);
-          setState({ trip: defaults() });
-          show("");
+        navigator.onLine &&
+        !document.hidden &&
+        refresh().catch((e) => {
+          if (
+            e.message === "Access denied" ||
+            e.message === "Sign in required"
+          ) {
+            setUser(null);
+            show("");
+          }
         }),
       120000,
     );
     return () => clearInterval(timer);
   }, [traveler]);
   function open(name, o) {
+    if (name === "Business profile" && !user) {
+      open("Sign in");
+      resume(name);
+      return;
+    }
     if (pages.includes(name)) {
       go(name);
       return;
@@ -365,8 +409,8 @@ export function App() {
       name &&
       !(user && !traveler && ["Reserve", "Offer alerts"].includes(name))
     ) {
-      if (sheet) history.replaceState({ sheet: dialogName }, "");
-      else history.pushState({ sheet: dialogName }, "");
+      if (sheet) history.replaceState({ sheet: dialogName, place: detail }, "");
+      else history.pushState({ sheet: dialogName, place: detail }, "");
     }
     tell("");
     setDraft(area);
@@ -385,7 +429,7 @@ export function App() {
   function speak(value, language = "zh-CN") {
     if (!window.speechSynthesis)
       return tell(
-          "Speech is unavailable on this device. Show the text instead.",
+        "Speech is unavailable on this device. Show the text instead.",
       );
     const audio = new SpeechSynthesisUtterance(value);
     audio.lang = language === "tl" ? "fil" : language;
@@ -407,44 +451,64 @@ export function App() {
     open("");
   }
   const city = cityOf(area);
+  useEffect(() => {
+    let live = true;
+    loadingProfiles(true);
+    api("profiles", { action: "public", city })
+      .then((rows) => {
+        if (live) showProfiles(rows);
+      })
+      .catch(() => {
+        if (live) showProfiles([]);
+      })
+      .finally(() => {
+        if (live) loadingProfiles(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, [city, page, user?.user?.id]);
+  const localProfiles = profiles.filter((p) => p.city === city);
   const account = user ? "Account" : "Sign in";
   return (
     <>
-      <header>
-        <div className="bar">
-          <button
-            className="brand"
-            onClick={() => {
-              setFilter(0);
-              go("Explore");
-              setArea("Shanghai");
-            }}
-          >
-            <img src={lantern} alt="" />
-            jetgo
+      <Navigation {...{ page, open, langs, account, sheet }} />
+      {page === "Businesses" && (
+        <Directory
+          {...{
+            city,
+            chooseArea,
+            view,
+            setView,
+            category,
+            setCategory,
+            open,
+            detail,
+            inspect,
+            saved,
+            toggle,
+            user,
+            state,
+            setState,
+            go,
+            offers,
+          }}
+          profiles={localProfiles}
+          loading={loading}
+        />
+      )}
+      {page === "Businesses" && !detail && (
+        <div className="quickLinks">
+          <button onClick={() => open("Offers")}>
+            <Tag />
+            Deals & reservations
           </button>
-          <nav>
-            {[...pages, "Saved"].map((n) => (
-              <button
-                key={n}
-                className={n === page ? "active" : ""}
-                onClick={() => open(n)}
-              >
-                {n}
-              </button>
-            ))}
-          </nav>
-          <div className="identity">
-            <button onClick={() => open("Languages")}>
-              {languages[langs[0]]}
-              <CaretDown />
-            </button>
-            <button onClick={() => open(user ? "Account" : "Sign in")}>
-              {account}
-            </button>
-          </div>
+          <button onClick={() => open("Offer alerts")}>
+            <Bell />
+            Offer alerts
+          </button>
         </div>
-      </header>
+      )}
       {page !== "Explore" && !sheet && msg && <p role="alert">{msg}</p>}
       {page === "Trip" && (
         <Planner
@@ -469,17 +533,31 @@ export function App() {
       )}
       {page === "Explore" && (
         <>
-          <section className="hero">
-            <div>
-              <h1>China</h1>
-              <p>Explore cities, plan trips and speak Mandarin.</p>
-              <button onClick={() => open("Location")}>
-                <MapPin weight="fill" />
-                {areas[area]} <span>·</span> <u>Change</u>
+          <Hero
+            key={area}
+            profiles={localProfiles}
+            {...{ area, open }}
+            visit={(id) => {
+              go("Businesses");
+              inspect(id);
+            }}
+          />
+          <main>
+            <div className="homeLinks">
+              <CitySearch {...{ city, chooseArea, open }} />
+              <button onClick={() => go("Businesses")}>
+                <Storefront />
+                Local businesses
+              </button>
+              <button onClick={() => go("Offers")}>
+                <Tag />
+                Local offers
+              </button>
+              <button onClick={() => open("Offer alerts")}>
+                <Bell />
+                Alerts {user?.inbox?.length || ""}
               </button>
             </div>
-          </section>
-          <main>
             <ChinaGuide
               {...{ city, chooseArea, open }}
               plan={() => {
@@ -501,6 +579,54 @@ export function App() {
                 go("Trip");
               }}
             />
+            {!sheet && msg && <p role="alert">{msg}</p>}
+            {localProfiles.filter((x) => x.video).length > 0 && (
+              <section className="highlights">
+                <h2>Local videos</h2>
+                {localProfiles
+                  .filter((x) => x.video)
+                  .slice(0, 6)
+                  .map((p) => (
+                    <div key={p.id}>
+                      <video
+                        controls
+                        preload="none"
+                        playsInline
+                        poster={p.photo}
+                        src={p.video}
+                      />
+                      <button
+                        onClick={() => {
+                          go("Businesses");
+                          inspect(p.id);
+                        }}
+                      >
+                        {p.name}
+                      </button>
+                    </div>
+                  ))}
+              </section>
+            )}
+            <footer>
+              jetgo · China pilot
+              <button onClick={() => open("Business profile")}>
+                <Storefront />
+                List your business free
+              </button>
+            </footer>
+          </main>
+        </>
+      )}
+      {page === "Offers" && (
+        <>
+          <main>
+            <button className="link" onClick={() => go("Businesses")}>
+              Local businesses
+            </button>
+            <button className="link" onClick={() => open("Location")}>
+              <MapPin />
+              {areas[area]}
+            </button>
             <div className="line">
               <h2>Offers in {city}</h2>
               <button
@@ -571,21 +697,48 @@ export function App() {
       )}
       {sheet && (
         <Sheet key={sheet} title={sheet} close={() => open("")}>
+          {sheet === "Menu" && <Menu {...{ open, account }} />}
+          {sheet === "Offline trip" && <Offline />}
+          {sheet === "Business profile" && user && (
+            <ProfileEditor {...{ city, features }} />
+          )}
           {sheet === "Sign in" && (
-            <Login
-              run={run}
-              langs={langs}
-              done={async (u) => {
-                await refresh();
-                show(u.role === "traveler" ? next || "Account" : "Account");
-              }}
-            />
+            <>
+              <Login
+                key={next}
+                run={run}
+                langs={langs}
+                business={next === "Business profile"}
+                done={async (u) => {
+                  await refresh();
+                  show(u.role === "traveler" ? next || "Account" : "Account");
+                  resume("");
+                }}
+              />
+              {next !== "Business profile" && (
+                <button
+                  className="plain"
+                  onClick={() => open("Business profile")}
+                >
+                  Sign up as a business · Free
+                </button>
+              )}
+            </>
           )}
           {sheet === "Account" && user && (
             <>
               <p>
                 Signed in as <b>{user.user.handle}</b> · {user.user.role}
               </p>
+              {user.user.role !== "reviewer" && (
+                <button
+                  className="plain"
+                  onClick={() => open("Business profile")}
+                >
+                  <Storefront />
+                  Manage business profile
+                </button>
+              )}
               {traveler ? (
                 <>
                   <button className="link" onClick={() => open("Offer alerts")}>
@@ -595,7 +748,12 @@ export function App() {
                 </>
               ) : (
                 <>
-                  {user.user.role === "reviewer" && <PartnerDesk />}
+                  {user.user.role === "reviewer" && (
+                    <>
+                      <ProfileReviews />
+                      <PartnerDesk />
+                    </>
+                  )}
                   <Business me={user} refresh={refresh} run={run} tell={tell} />
                 </>
               )}
@@ -618,10 +776,10 @@ export function App() {
           {sheet === "Location" && (
             <>
               <p>
-                GPS suggests a neighborhood near three Shanghai centers. For the
-                rest of China, choose a city below. Your coordinates stay on
-                this device. Changes Explore and Community. Alerts are a
-                separate choice.
+                GPS suggests the nearest city center or a supported Shanghai
+                neighborhood. Confirm the match. This lookup runs on your
+                device. Changes Explore and Community. Alerts are a separate
+                choice.
               </p>
               <button className="plain" onClick={() => nearby(setDraft, tell)}>
                 <NavigationArrow />
@@ -805,6 +963,28 @@ export function App() {
           )}
           {sheet === "Saved" && (
             <>
+              <h3>Saved places</h3>
+              {saved.map((id) => {
+                const data = JSON.parse(
+                  localStorage.getItem("place-" + id) || "null",
+                );
+                return (
+                  data && (
+                    <div className="line" key={id}>
+                      <button
+                        onClick={() => {
+                          setArea(remember("destination", data.city));
+                          go("Businesses");
+                          inspect(id);
+                        }}
+                      >
+                        {data.name} · {data.city}
+                      </button>
+                      <button onClick={() => toggle(id)}>Remove</button>
+                    </div>
+                  )
+                );
+              })}
               <h3>My reservations</h3>
               {!bookings.length && <p>No reservations yet.</p>}
               {bookings.map((b) => (
@@ -845,7 +1025,7 @@ export function App() {
                   <div className="line" key={o.id}>
                     <button
                       onClick={() => {
-                        go("Explore");
+                        go("Offers");
                         setArea(o.area);
                         setFilter(3);
                       }}

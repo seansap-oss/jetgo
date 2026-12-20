@@ -21,11 +21,13 @@ export function Language({ lang, set, reverse = false }) {
     <label>
       {reverse ? "Translate the reply into" : "Speak or type in"}
       <select value={lang} onChange={(e) => set(e.target.value)}>
-        {inputLanguages.filter(([k]) => !reverse || !["auto", "zh"].includes(k)).map(([k, s]) => (
-          <option key={k} value={k}>
-            {s}
-          </option>
-        ))}
+        {inputLanguages
+          .filter(([k]) => !reverse || !["auto", "zh"].includes(k))
+          .map(([k, s]) => (
+            <option key={k} value={k}>
+              {s}
+            </option>
+          ))}
       </select>
     </label>
   );
@@ -55,7 +57,14 @@ export function Mic({ lang, onText }) {
     try {
       const input = new Speech();
       ref.current = input;
-      input.lang = lang === "zh" ? "zh-CN" : lang === "tl" ? "fil" : lang === "auto" ? navigator.language : lang;
+      input.lang =
+        lang === "zh"
+          ? "zh-CN"
+          : lang === "tl"
+            ? "fil"
+            : lang === "auto"
+              ? navigator.language
+              : lang;
       input.onresult = (e) => onText(e.results[0][0].transcript);
       input.onend = () => set(false);
       input.onerror = () =>
@@ -104,7 +113,9 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
   const [fromMandarin, reverse] = useState(false);
   const revision = useRef(0);
   const target = fromMandarin ? lang : "zh-CN";
-  const targetName = fromMandarin ? inputLanguages.find(([code]) => code === lang)?.[1] : "Mandarin";
+  const targetName = fromMandarin
+    ? inputLanguages.find(([code]) => code === lang)?.[1]
+    : "Mandarin";
   const lessons = sources.some((s) => s[0] === lang) ? lang : "en";
   const card = fromMandarin ? -1 : match(lang, text),
     active = cards[quiz],
@@ -122,7 +133,13 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
     wait(true);
     warn("");
     try {
-      const result = await api("translate", { lang, text, consent: true, premium, fromMandarin });
+      const result = await api("translate", {
+        lang,
+        text,
+        consent: true,
+        premium,
+        fromMandarin,
+      });
       if (request === revision.current) set(result);
     } catch (e) {
       if (request === revision.current) warn(e.message);
@@ -136,7 +153,9 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
       <div className="pageTitle">
         <div>
           <small>MANDARIN · 普通话</small>
-          <h1>{fromMandarin ? "What did they say?" : "What do you want to say?"}</h1>
+          <h1>
+            {fromMandarin ? "What did they say?" : "What do you want to say?"}
+          </h1>
           <p>
             {inputLanguages.length - 1} source options plus automatic detection.
             Quality varies by language.
@@ -174,12 +193,17 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
             ))}
           </div>
           {tab === "Translate" && (
-            <button className="quiet" onClick={() => {
-              if (!fromMandarin && ["auto","zh"].includes(lang)) setLang("en");
-              reverse(!fromMandarin);
-              update("");
-            }}>
-              ⇄ {fromMandarin ? "Speak to a local" : "Translate a Mandarin reply"}
+            <button
+              className="quiet"
+              onClick={() => {
+                if (!fromMandarin && ["auto", "zh"].includes(lang))
+                  setLang("en");
+                reverse(!fromMandarin);
+                update("");
+              }}
+            >
+              ⇄{" "}
+              {fromMandarin ? "Speak to a local" : "Translate a Mandarin reply"}
             </button>
           )}
           <Language
@@ -203,10 +227,16 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                   maxLength={400}
                   value={text}
                   onChange={(e) => update(e.target.value)}
-                  placeholder={fromMandarin ? "请在这里等。" : label(lessons, 0)}
+                  placeholder={
+                    fromMandarin ? "请在这里等。" : label(lessons, 0)
+                  }
                 />
               </label>
-              <Mic key={fromMandarin ? "reply" : lang} lang={fromMandarin ? "zh" : lang} onText={update} />
+              <Mic
+                key={fromMandarin ? "reply" : lang}
+                lang={fromMandarin ? "zh" : lang}
+                onText={update}
+              />
               {!translated &&
                 text &&
                 card === -1 &&
@@ -224,7 +254,9 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                       disabled={pending}
                       onClick={convert}
                     >
-                      {pending ? "Translating…" : "Translate into " + targetName}
+                      {pending
+                        ? "Translating…"
+                        : "Translate into " + targetName}
                     </button>
                   </>
                 ) : (
@@ -236,7 +268,9 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
               {error && <p role="alert">{error}</p>}
               {translated && (
                 <div className="mandarin">
-                  <h2 dir="auto" lang={target}>{translated}</h2>
+                  <h2 dir="auto" lang={target}>
+                    {translated}
+                  </h2>
                   <p>
                     {cards[card]?.[1] ||
                       "Machine translation · check the meaning"}
@@ -252,7 +286,9 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
                 </div>
               )}
               <dialog ref={ref}>
-                <h2 dir="auto" lang={target}>{translated}</h2>
+                <h2 dir="auto" lang={target}>
+                  {translated}
+                </h2>
                 <button className="plain" onClick={() => ref.current.close()}>
                   Close
                 </button>
@@ -351,7 +387,8 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
         <section className="panel">
           <h2>At the airport</h2>
           <p>
-            Four essentials in 30 languages. Extra phrases use English prompts.
+            Four essentials in {sources.length} languages. Extra phrases use
+            English prompts.
           </p>
           {cards.map(([zh, pinyin], i) => (
             <div key={zh} className="phraseRow">

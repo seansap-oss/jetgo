@@ -1,5 +1,7 @@
-export {areaLabels as areas} from "../../modules/journey/china.mjs";
+import { inputLanguages } from "../../modules/translation/inputs.mjs";
+export { areaLabels as areas } from "../../modules/journey/china.mjs";
 export const languages = {
+  ...Object.fromEntries(inputLanguages.filter(([id]) => id !== "auto")),
   en: "English",
   ru: "Русский",
   de: "Deutsch",

@@ -174,8 +174,8 @@ test("resale board ownership and expiry", (t) => {
   advance(7 * 86400000);
   assert.equal(b("board").length, 0);
 });
-test("all 30 input languages match four essential phrase prompts", () => {
-  assert.equal(new Set(sources.map((x) => x[0])).size, 30);
+test("all 38 prepared languages match four essential phrase prompts", () => {
+  assert.equal(new Set(sources.map((x) => x[0])).size, 38);
   for (const [lang] of sources)
     for (let i = 0; i < 4; i++) assert.equal(match(lang, label(lang, i)), i);
   assert.equal(match("ru", "unrecognized"), -1);

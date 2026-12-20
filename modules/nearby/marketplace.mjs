@@ -146,7 +146,7 @@ export function marketplace(db, requireRole, clock = Date.now) {
       );
       check(row && row.owner !== actor.id, "No pending offer");
       const copy = JSON.parse(row.copy);
-      for (const lang of ["en", "de", "ru"])
+      for (const lang of languages.filter((v) => v !== "zh"))
         if (translations[lang]) copy[lang] = label(translations[lang]);
       const state = approve === true ? "live" : "rejected";
       if (state === "live")

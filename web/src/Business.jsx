@@ -1,24 +1,42 @@
 import React from "react";
-import { api, types, time } from "./shared";
+import { api, types, time, languages } from "./shared";
 
 function titles(data) {
   return Object.fromEntries(
-    ["en", "zh", "ru", "de"].map((lang) => [lang, data.get(lang)]),
+    Object.keys(languages)
+      .filter((lang) => data.get(lang))
+      .map((lang) => [lang, data.get(lang)]),
   );
 }
 function wording({ copy = {} }) {
-  return ["zh", "en", "ru", "de"].map((lang, i) => (
-    <label key={lang}>
-      {["Chinese original", "English", "Russian", "German"][i]}
-      <input
-        maxLength={80}
-        name={lang}
-        defaultValue={copy[lang]}
-        readOnly={i === 0 && !!copy.zh}
-        required={i === 0}
-      />
-    </label>
-  ));
+  const core = ["zh", "en", "ru", "de"];
+  return (
+    <>
+      {core.map((lang, i) => (
+        <label key={lang}>
+          {["Chinese original", "English", "Russian", "German"][i]}
+          <input
+            maxLength={80}
+            name={lang}
+            defaultValue={copy[lang]}
+            readOnly={i === 0 && !!copy.zh}
+            required={i === 0}
+          />
+        </label>
+      ))}
+      <details>
+        <summary>More offer languages</summary>
+        {Object.entries(languages)
+          .filter(([id]) => !core.includes(id))
+          .map(([id, name]) => (
+            <label key={id}>
+              {name}
+              <input name={id} maxLength={80} defaultValue={copy[id]} />
+            </label>
+          ))}
+      </details>
+    </>
+  );
 }
 export function Business({ me, run, refresh, tell }) {
   const act = (route, data) =>

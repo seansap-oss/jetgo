@@ -447,18 +447,37 @@ function Panel({ mode, user, lang, setLang, features, city }) {
                 </b>
                 <p>{s.note}</p>
                 {s.lat !== null && (
-                  <a
-                    href={
-                      "https://www.google.com/maps/search/?api=1&query=" +
-                      s.lat +
-                      "," +
-                      s.lng
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {s.lat}, {s.lng} · Open in Google Maps ↗
-                  </a>
+                  <>
+                    <a
+                      href={
+                        "https://api.map.baidu.com/marker?" +
+                        new URLSearchParams({
+                          location: s.lat + "," + s.lng,
+                          coord_type: "wgs84",
+                          title: "jetgo",
+                          content: "Shared location",
+                          output: "html",
+                          src: "webapp.jetgo.travel",
+                        })
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open in Baidu Maps ↗
+                    </a>
+                    <a
+                      href={
+                        "https://www.google.com/maps/search/?api=1&query=" +
+                        s.lat +
+                        "," +
+                        s.lng
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {s.lat}, {s.lng} · Open in Google Maps ↗
+                    </a>
+                  </>
                 )}
                 <p>
                   Last update {time(s.stamp)} · expires {time(s.until)}{" "}
@@ -554,6 +573,9 @@ export function Community({
   const [mode, choose] = useState("chat");
   return (
     <div className="workspace">
+      <button className="link" onClick={() => open("Businesses")}>
+        Find local businesses in {city} ↗
+      </button>
       <div className="pageTitle">
         <div>
           <small>{city} · CHINA</small>

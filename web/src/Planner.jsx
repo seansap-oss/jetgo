@@ -1,3 +1,6 @@
+import { DayMap, RouteTabs, saveOffline } from "./DayMap";
+import { Directions } from "./Atlas";
+import { directions } from "../../modules/journey/atlas.mjs";
 import { hasHighlights, info } from "../../modules/journey/china.mjs";
 import React, { useEffect, useState } from "react";
 import {
@@ -25,13 +28,8 @@ import {
 import { Mic, Language } from "./Talk";
 import { api } from "./shared";
 
-function link(destination, city, airport = "") {
-  const params = new URLSearchParams({
-    api: "1",
-    destination: destination + ", " + city + ", China",
-  });
-  if (airport) params.set("origin", airport);
-  return "https://www.google.com/maps/dir/?" + params;
+function link(destination, city) {
+  return directions(city, destination).AMap;
 }
 function download(t) {
   const url = URL.createObjectURL(
@@ -215,7 +213,12 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
     error("");
     try {
       propose(
-        await api("suggest", { city: t.city, text: draft, consent: true, premium }),
+        await api("suggest", {
+          city: t.city,
+          text: draft,
+          consent: true,
+          premium,
+        }),
       );
     } catch (e) {
       error(e.message);
@@ -240,7 +243,17 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
                   e.preventDefault();
                   const value = new FormData(e.target).get("title").trim();
                   if (value) {
-                    patch({ edits: { ...t.edits, [item.key]: value } });
+                    if (item.key.includes(":pin")) {
+                      const n = item.key.at(-1).charCodeAt(0) - 97;
+                      patch({
+                        routes: {
+                          ...t.routes,
+                          [day.date]: t.routes[day.date].map((r, i) =>
+                            i === n ? { name: value, point: null } : r,
+                          ),
+                        },
+                      });
+                    } else patch({ edits: { ...t.edits, [item.key]: value } });
                     edit("");
                   }
                 }}
@@ -258,18 +271,11 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
               <>
                 <b>{item.label}</b>
                 {item.place && (
-                  <a
-                    href={link(
-                      item.place,
-                      t.city,
-                      item.key.endsWith(":transfer") ? t.airport : "",
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <MapPin />
-                    Directions ↗
-                  </a>
+                  <Directions
+                    city={t.city}
+                    name={item.place}
+                    from={item.key.endsWith(":transfer") ? t.airport : ""}
+                  />
                 )}
               </>
             )}
@@ -335,13 +341,20 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
         </button>
         {features.ai ? (
           <>
-              {features.gemini && user?.canUpgrade && (
-                <label>
-                  <input type="checkbox" checked={premium} onChange={e => upgrade(e.target.checked)} />
-                  Use Gemini · 2× estimated model cost · no live charges
-                </label>
-              )}
-              <p>Send this note and city to {premium ? "Gemini" : "Groq"} for an editable suggestion.</p>
+            {features.gemini && user?.canUpgrade && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={premium}
+                  onChange={(e) => upgrade(e.target.checked)}
+                />
+                Use Gemini · 2× estimated model cost · no live charges
+              </label>
+            )}
+            <p>
+              Send this note and city to {premium ? "Gemini" : "Groq"} for an
+              editable suggestion.
+            </p>
             <button
               className="quiet"
               disabled={busy || !draft.trim()}
@@ -380,7 +393,8 @@ export function Planner({
   setLang,
 }) {
   const { trip: t, id } = state,
-    [day, index] = useState(0),
+    [day, index] = useState(state.day || 0),
+    [map, setMap] = useState(!!state.map),
     [plans, store] = useState([]),
     [notice, say] = useState(""),
     [busy, wait] = useState(false);
@@ -389,6 +403,17 @@ export function Planner({
     active = days[day] || days[0],
     problem = validate(t);
   function patch(fields) {
+    if (fields.city && fields.city !== t.city)
+      fields = {
+        ...fields,
+        routes: {},
+        edits: {},
+        hotelPoint: null,
+        hotel: "",
+        ...fields,
+      };
+    if (Object.hasOwn(fields, "hotel") && !Object.hasOwn(fields, "hotelPoint"))
+      fields.hotelPoint = null;
     if (fields.checklist && !user)
       checks.forEach((_, i) =>
         localStorage.setItem(
@@ -458,6 +483,28 @@ export function Planner({
       </label>
     );
   }
+  if (map && !problem)
+    return (
+      <div className="workspace mapPage">
+        {notice && <p role="status">{notice}</p>}
+        <DayMap
+          key={active.date}
+          day={active}
+          {...{
+            t,
+            days,
+            index,
+            patch,
+            user,
+            open,
+            features,
+            manage,
+            busy,
+            setMap,
+          }}
+        />
+      </div>
+    );
   return (
     <div className="workspace">
       <div className="pageTitle">
@@ -474,6 +521,23 @@ export function Planner({
           </h1>
         </div>
         <div className="chips">
+          {!problem && <RouteTabs map={map} setMap={setMap} />}
+          <button
+            disabled={!!problem}
+            className="quiet"
+            onClick={() => {
+              if (
+                confirm(
+                  "Save the itinerary, hotel and airport on this device until you remove them in the menu?",
+                )
+              ) {
+                saveOffline(t);
+                say("Saved on this device. Open Menu → Offline trip.");
+              }
+            }}
+          >
+            Save offline
+          </button>
           <button
             className="quiet"
             disabled={!!problem}
@@ -685,9 +749,8 @@ export function Planner({
             <p>
               Times and suggestions are estimates. Check routes, opening hours,
               visas and bookings with the operator or authority. We assume one
-              arrival and departure point. Directions open Google Maps
-              externally and may be unavailable in mainland China. Keep the
-              address handy for a local map app.
+              arrival and departure point. Use AMap first, then Baidu or Google
+              if needed. Keep the address handy for a local map app.
             </p>
           </section>
         </div>

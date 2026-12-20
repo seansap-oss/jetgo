@@ -1,3 +1,4 @@
+import { directions } from "../../modules/journey/atlas.mjs";
 import React, { useState, useEffect } from "react";
 import {
   ArrowUpRight,
@@ -158,10 +159,7 @@ export function ChinaGuide({ city, chooseArea, open, plan }) {
                 target="_blank"
                 rel="noreferrer"
                 key={name}
-                href={
-                  "https://www.google.com/maps/search/?api=1&query=" +
-                  encodeURIComponent(name + ", " + city + ", China")
-                }
+                href={directions(city, name).AMap}
               >
                 {name}
                 <ArrowUpRight />

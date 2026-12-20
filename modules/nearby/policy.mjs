@@ -1,3 +1,4 @@
+import { inputLanguages } from "../translation/inputs.mjs";
 import { areaLabels } from "../journey/china.mjs";
 import { check } from "../storage/sqlite.mjs";
 
@@ -8,7 +9,9 @@ export const plans = Object.freeze({
   premium: 5000,
   custom: 10000,
 });
-export const languages = ["en", "zh", "ru", "de"];
+export const languages = inputLanguages
+  .map((x) => x[0])
+  .filter((x) => x !== "auto");
 export const categories = [
   "breakfast",
   "restaurant",
@@ -63,7 +66,7 @@ export function localize(offer, preferences) {
       currency: "CNY",
     }).format(amount),
     benefit:
-      { zh: "优惠", en: "Save", de: "Rabatt", ru: "Скидка" }[lang] +
+      ({ zh: "优惠", en: "Save", de: "Rabatt", ru: "Скидка" }[lang] || "−") +
       " " +
       offer.discount +
       "%",

@@ -1,3 +1,4 @@
+import { validRoutes } from "./atlas.mjs";
 import { directoryStops } from "./china.mjs";
 // China dates are calendar keys, independent of the browser's time zone.
 export const today = () =>
@@ -153,6 +154,7 @@ export function validate(t) {
     )
   )
     return "Check reminder dates and descriptions.";
+  if (!validRoutes(t)) return "Check your saved map stops.";
   return "";
 }
 export function parseBooking(text) {
@@ -297,6 +299,41 @@ export function buildDays(t) {
     if (first && !tight && !items.some((i) => i.key.endsWith(":transfer")))
       warning =
         "Arrival is close to your return time. Check your transfer manually.";
+    const custom = t.routes?.[date];
+    if (custom) {
+      const fixed = items.filter((r) =>
+        /:(arrive|transfer|back|leave|depart)$/.test(r.key),
+      );
+      const start = Math.max(
+        late ? 690 : 540,
+        first ? clock(t.arrival) + 150 : 0,
+      );
+      const step = Math.min(
+        120,
+        Math.floor((cutoff - start) / Math.max(1, custom.length)),
+      );
+      if (step < 45 && custom.length)
+        warning =
+          "Not enough time for the selected stops. Review your return and departure before leaving.";
+      custom.forEach((r, i) => {
+        const n = start + i * Math.max(1, step);
+        if (n < cutoff)
+          fixed.push({
+            key: date + ":pin" + String.fromCharCode(97 + i),
+            time: hhmm(n),
+            label: r.name,
+            place: r.name,
+          });
+        else
+          warning =
+            "Some map stops don't fit before your return or departure. They are excluded from the timeline and calendar.";
+      });
+      items.splice(
+        0,
+        items.length,
+        ...fixed.sort((a, b) => a.time.localeCompare(b.time)),
+      );
+    }
     days.push({ date, items, warning });
   }
   return days;

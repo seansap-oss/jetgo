@@ -62,12 +62,25 @@ export function aiAgent(
       const source = inputLanguages.find((x) => x[0] === lang);
       check(source);
       const reverse = data.fromMandarin === true;
-      check(!reverse || !["auto", "zh"].includes(lang), "Select your language for the reply.");
+      check(
+        !reverse || !["auto", "zh"].includes(lang),
+        "Select your language for the reply.",
+      );
       const direction = reverse
         ? "from Mandarin Chinese into " + source[1]
-        : (lang === "auto" ? "from the detected language" : "from " + source[1]) +
-          " into Simplified Chinese (Mandarin)";
-      task = "Translate " + direction + ". Output only the translation, no explanation.";
+        : (lang === "auto"
+            ? "from the detected language"
+            : "from " + source[1]) + " into Simplified Chinese (Mandarin)";
+      task =
+        "Translate " +
+        direction +
+        ". Output only the translation, no explanation.";
+    } else if (route === "describe") {
+      task =
+        "Draft a welcoming factual business description in the supplied language, using only the facts in the brief. No invented details, addresses, prices or benefits. Output plain text under 350 characters.";
+    } else if (route === "order") {
+      task =
+        "Order the supplied visit indices for a convenient one-day journey. Keep all visits. Output only a JSON array of indices starting at 0, without explanation.";
     } else if (route === "suggest") {
       check(cityNames.includes(data.city));
       task =

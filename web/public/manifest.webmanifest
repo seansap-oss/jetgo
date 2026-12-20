@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "jetgo · Travel China",
+  "short_name": "jetgo",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff9ee",
+  "theme_color": "#fff9ee",
+  "icons": [
+    {
+      "src": "/jetgo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/jetgo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Trip",
+      "url": "/#trip"
+    },
+    {
+      "name": "Translate",
+      "url": "/#translate"
+    },
+    {
+      "name": "Local businesses",
+      "url": "/#businesses"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { amap } from "../journey/amap.mjs";
+import { profiles } from "../nearby/profiles.mjs";
 import { identity } from "../identity/accounts.mjs";
 import { marketplace } from "../nearby/marketplace.mjs";
 import { community } from "../community/service.mjs";
@@ -10,12 +12,17 @@ export function application(db, env, checkpoint, secure = false) {
     market = marketplace(db, auth.requireRole),
     social = community(db);
   const agent = aiAgent(db, env, checkpoint),
-    admin = partners(db, agent);
+    admin = partners(db, agent),
+    listing = profiles(db, agent);
+  const routeCheck = amap(db, env.AMAP_WEB_SERVICE_KEY, checkpoint);
   const cookie = secure ? "__Host-jetgo" : "lh";
   const suffix =
     "; Path=/; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
   async function dispatch(route, d, token, header) {
-    if (route === "capabilities") return agent.state;
+    if (route === "capabilities")
+      return { ...agent.state, amap: !!env.AMAP_WEB_SERVICE_KEY };
+    if (route === "profiles")
+      return listing(d.action === "public" ? null : auth.requireRole(token), d);
     if (route === "browse") return market.browse(d.area, d.languages);
     if (route === "register" || route === "login") {
       if (route === "register") {
@@ -38,10 +45,11 @@ export function application(db, env, checkpoint, secure = false) {
     }
     if (route === "me" && !token) return null;
     const user = auth.requireRole(token);
+    if (route === "route") return routeCheck(user, d);
     if (route === "partners") return admin(user, d);
     if (["trips", "chat", "board", "buddy"].includes(route))
       return social.action(user, route, d);
-    if (["suggest", "translate"].includes(route))
+    if (["suggest", "translate", "order"].includes(route))
       return agent.run(user, route, d);
     if (route === "draft") {
       auth.requireRole(token, "merchant");

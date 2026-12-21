@@ -1,3 +1,4 @@
+import { ticker } from "../nearby/ticker.mjs";
 import { stories } from "../community/stories.mjs";
 import { gateway } from "../security/gateway.mjs";
 import { supportLink } from "../translation/attachments.mjs";
@@ -41,6 +42,12 @@ export function application(db, env, checkpoint, secure = false) {
         ["search", "click"].includes(d.action) || !token
           ? null
           : auth.requireRole(token),
+      );
+    if (route === "ticker")
+      return ticker(
+        db,
+        d.action === "public" ? null : auth.requireRole(token),
+        d,
       );
     if (route === "profiles") {
       const user = d.action === "public" ? null : auth.requireRole(token);

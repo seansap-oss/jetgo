@@ -1,0 +1,159 @@
+.jgRelease {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+  padding: 25px 12px 108px;
+  color: #475458;
+  font-size: 14px;
+}
+.jgRelease div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.jgRelease b {
+  background: #ffe6ce;
+  color: #893608;
+  border-radius: 18px;
+  padding: 4px 9px;
+}
+.jgRelease img {
+  object-fit: contain;
+}
+.jgSettings,
+.jgHelp,
+.jgLesson[open] {
+  display: grid;
+  gap: 12px;
+}
+.jgSettings {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  min-width: 0;
+}
+.jgSettings legend {
+  font-weight: 800;
+}
+.jgResults {
+  display: grid;
+  max-height: 265px;
+  overflow: auto;
+}
+.jgResults button {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.jgResults [aria-pressed="true"],
+.jgLesson [aria-pressed="true"] {
+  background: #ddf5ee;
+}
+.jgGallery {
+  display: flex;
+  gap: 9px;
+  overflow: auto;
+  margin-bottom: 12px;
+}
+.jgGallery button img {
+  height: 72px;
+  width: 82px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.jgGallery [aria-pressed="true"] {
+  border: 3px solid var(--jade);
+  border-radius: 12px;
+}
+.jgHelp video {
+  width: 100%;
+  border-radius: 14px;
+}
+.jgHelp summary,
+.jgLesson summary {
+  font-weight: 800;
+  color: var(--jade);
+  padding: 10px 0;
+}
+.jgLesson {
+  background: #fff9ee;
+  padding: 10px 16px;
+  border: 1px solid #f7dfc1;
+  border-radius: 18px;
+  margin: 10px 0 20px;
+}
+.jgLesson select {
+  width: 80%;
+}
+.jgLesson .jgLine {
+  margin: 0;
+}
+.jgStage {
+  background: #e6f4ea;
+  border-radius: 20px;
+  padding: 12px;
+  text-align: center;
+}
+.jgStage span {
+  font-size: 43px;
+}
+.jgStage p {
+  font-weight: 650;
+}
+.jgFriend {
+  transform-origin: center;
+}
+.jgPhrase {
+  font-size: 22px;
+  color: #005a50;
+}
+.jgPhrase svg {
+  flex-shrink: 0;
+}
+.jgInline .cartography .leaflet-tooltip {
+  width: max-content;
+  max-width: min(65vw, 260px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jgFriend {
+    animation: hello 0.8s ease-in-out 2;
+  }
+  @keyframes hello {
+    50% {
+      transform: translateY(-4px) rotate(-7deg);
+    }
+  }
+}
+
+.cnAdmin .panel fieldset.jgSettings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.cnAdmin .panel fieldset.jgSettings > * {
+  margin: 0;
+  grid-column: 1/-1;
+}
+.jgResults button {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.learning .jgStage svg {
+  width: 94px;
+  height: 84px;
+  display: inline-block;
+}
+.learning .jgLesson button[aria-pressed="true"] {
+  opacity: 1;
+  background: #075e51;
+  color: white;
+}
+.jgVideo {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}

@@ -64,6 +64,7 @@ CREATE TABLE business_profiles(
  id TEXT PRIMARY KEY, owner TEXT UNIQUE REFERENCES accounts(id), version TEXT, draft TEXT,
  published TEXT, city TEXT, status TEXT, updated bigint);
 CREATE INDEX listing_city ON business_profiles(city);
+CREATE TABLE ticker_settings(id bigint PRIMARY KEY,body TEXT NOT NULL);
 CREATE TABLE listing_views(id TEXT,day bigint,views bigint,PRIMARY KEY(id,day));
 CREATE TABLE uploads(id TEXT PRIMARY KEY,owner TEXT,mime TEXT,bytes bigint,stamp bigint,state TEXT);
 CREATE TABLE desk_conversations(id TEXT PRIMARY KEY,guest TEXT REFERENCES accounts(id),host TEXT REFERENCES accounts(id),listing TEXT,title TEXT,kind TEXT,stay TEXT,status TEXT,updated bigint);

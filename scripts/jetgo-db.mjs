@@ -68,7 +68,7 @@ async function main() {
       console.log(grants);
       if (
         grants.username !== "jetgo_server" ||
-        Number(grants.total) !== 42 ||
+        Number(grants.total) !== 43 ||
         grants.total !== grants.secured ||
         Number(grants.exposed)
       )

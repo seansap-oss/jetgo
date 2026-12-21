@@ -392,7 +392,7 @@ export function Inbox({ user, open, initial, features, lang, setLang }) {
                 {stay.city} · {stay.address}
                 <p>{stay.terms}</p>
                 <small>
-                  Pilot record only. No payment or external reservation.
+                  Request recorded in Jetgo. No payment or external reservation.
                 </small>
               </div>
             )}

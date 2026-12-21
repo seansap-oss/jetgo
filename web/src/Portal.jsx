@@ -384,6 +384,7 @@ function China({
   );
 }
 
+import { CampaignEditor } from "./Campaigns";
 function Admin(props) {
   const [tab, select] = useState("Overview"),
     [status, show] = useState(null),
@@ -395,6 +396,7 @@ function Admin(props) {
   }, [tab]);
   const nav = [
     "Overview",
+    "Campaigns",
     "Partners",
     "Partner mail",
     "Listings",
@@ -417,6 +419,7 @@ function Admin(props) {
       </aside>
       <section>
         <p role="status">{err}</p>
+        {tab === "Campaigns" && <CampaignEditor />}
         {tab === "Overview" && status && (
           <>
             <small>CHINA / OPERATIONS</small>
@@ -568,7 +571,7 @@ export default function Portal(props) {
             <h1>Welcome guests in their language.</h1>
             <button onClick={() => open("Business profile")}>
               <Storefront />
-              {user ? "Edit your listing" : "List your business free"}
+              {user ? "Edit your listing" : "Create a business profile"}
             </button>
           </div>
           <div className="cnGrid">
@@ -589,8 +592,7 @@ export default function Portal(props) {
               <h2>Rooms & guest chat</h2>
               <p>
                 Set rates in yuan, stock per night and cancellation terms. A
-                request becomes a stay in this pilot only after your
-                confirmation.
+                request becomes a stay only after your confirmation.
               </p>
               <button onClick={() => open("Inbox")}>Guest requests →</button>
             </section>

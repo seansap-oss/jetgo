@@ -1,4 +1,5 @@
 import { Contact } from "./Stay";
+import { labelFor } from "./hybrid";
 import React, { useEffect, useState, useRef } from "react";
 import {
   MapTrifold,
@@ -109,6 +110,7 @@ export function CitySearch({ city, chooseArea, open }) {
   );
 }
 export function Place({
+  langs,
   onThread,
   p,
   onBack,
@@ -123,6 +125,10 @@ export function Place({
 }) {
   const [copy, say] = useState(""),
     [date, pick] = useState("");
+  const pictures = [
+    ...new Set([p.photo, ...(p.gallery || [])].filter(Boolean)),
+  ];
+  const [image, choose] = useState(0);
   const matching = state.trip.city === p.city;
   const t = matching
     ? state.trip
@@ -173,22 +179,47 @@ export function Place({
       </button>
       <div className="placeLayout">
         <div>
-          {p.photo && (
+          {!!pictures.length && (
             <img
               className="cover"
-              src={p.photo}
+              src={pictures[image] || pictures[0]}
               referrerPolicy="no-referrer"
               alt={p.name}
             />
           )}
+          {pictures.length > 1 && (
+            <div className="jgGallery">
+              {pictures.map((url, i) => (
+                <button
+                  key={url}
+                  aria-pressed={image === i}
+                  onClick={() => choose(i)}
+                >
+                  <img
+                    src={url}
+                    referrerPolicy="no-referrer"
+                    alt={"Photo " + (i + 1)}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
           {p.video && (
             <video controls playsInline preload="none" src={p.video} />
           )}
-          {!p.photo && !p.video && <Atlas city={p.city} rows={[p]} />}
+          {(p.point || (!pictures.length && !p.video)) && (
+            <div className="jgInline">
+              <Atlas
+                city={p.city}
+                rows={[{ ...p, name: labelFor(p, langs), label: true }]}
+                selected={0}
+              />
+            </div>
+          )}
         </div>
         <section>
           <div className="line">
-            <h1>{p.name}</h1>
+            <h1>{labelFor(p, langs)}</h1>
             <button aria-label="Save place" aria-pressed={saved} onClick={save}>
               <Heart weight={saved ? "fill" : "regular"} />
             </button>
@@ -201,6 +232,12 @@ export function Place({
             <small>Sample listing · illustrative location and prices</small>
           )}
           <p>{p.description}</p>
+          {p.specialty && (
+            <p>
+              <b>Specialty</b> · {p.specialty}
+            </p>
+          )}
+          {p.range && <p>{p.range}</p>}
           {days.length > 1 && (
             <label>
               Add to{" "}
@@ -558,7 +595,7 @@ export function Directory(props) {
         {view === "Map" && (
           <Atlas
             city={city}
-            rows={rows}
+            rows={rows.map((p) => ({ ...p, name: labelFor(p, props.langs) }))}
             selected={rows.findIndex((p) => p.id === selected)}
             onSelect={pick}
           />

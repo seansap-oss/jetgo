@@ -1,3 +1,8 @@
+import { release } from "./release";
+import { Help } from "./Help";
+import "./release.css";
+import { campaigns, Ticker, Copyright, Listing } from "./Campaigns";
+import { examples } from "../../modules/nearby/campaigns.mjs";
 import AccountSecurity from "./AccountSecurity";
 import { centers } from "../../modules/journey/centers.mjs";
 import { distance } from "../../modules/journey/atlas.mjs";
@@ -338,6 +343,10 @@ export function App() {
       history.replaceState({}, "", location.pathname + location.hash);
     if (page === p && history.state?.place)
       history.replaceState({}, "", "#" + p.toLowerCase());
+    if (page === p && location.hash.startsWith("#listing/")) {
+      history.replaceState({}, "", "#explore");
+      routeTo("#explore");
+    }
     if (page !== p) history.pushState({}, "", "#" + p.toLowerCase());
     setPage(p);
     viewPlace(null);
@@ -512,6 +521,36 @@ export function App() {
     open("");
   }
   const city = cityOf(area);
+  const [ticker, configure] = useState(null);
+  useEffect(() => {
+    let current = true;
+    if (page === "Explore" || sheet === "How to use Jetgo")
+      api("ticker", { action: "public" })
+        .then((v) => {
+          if (current) configure(v);
+        })
+        .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [page, city, sheet === "How to use Jetgo"]);
+  const feed = campaigns(city, ticker);
+  const [route, routeTo] = useState(location.hash);
+  useEffect(() => {
+    const sync = () => {
+      routeTo(location.hash);
+      if (location.hash.startsWith("#listing/")) window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const example = examples.find(
+    (p) =>
+      "#listing/" + p.id === route &&
+      route === location.hash &&
+      !feed.options.hidden.includes(p.id),
+  );
+
   useEffect(() => {
     let live = true;
     loadingProfiles(true);
@@ -530,6 +569,12 @@ export function App() {
     };
   }, [city, page, user?.user?.id]);
   const localProfiles = profiles.filter((p) => p.city === city);
+  if (
+    feed.pinned &&
+    !feed.pinned.sample &&
+    !localProfiles.some((p) => p.id === feed.pinned.id)
+  )
+    localProfiles.unshift(feed.pinned);
   const loginDraft = useRef(null);
   useEffect(() => {
     if (page !== "Translate") loginDraft.current = null;
@@ -569,6 +614,7 @@ export function App() {
       )}
       {page === "Businesses" && (
         <Directory
+          langs={langs}
           onThread={onThread}
           {...{
             city,
@@ -642,9 +688,21 @@ export function App() {
           }}
         />
       )}
-      {page === "Explore" && (
+      {page === "Explore" && example && (
+        <Listing
+          langs={langs}
+          key={example.id}
+          ad={example}
+          back={() => {
+            history.replaceState({}, "", "#explore");
+            routeTo("#explore");
+          }}
+        />
+      )}
+      {page === "Explore" && !example && (
         <>
           <Hero
+            campaigns={feed.hero}
             key={area}
             profiles={localProfiles}
             {...{ city, user, open, chooseArea, requestShare }}
@@ -669,7 +727,22 @@ export function App() {
             }}
           />
           <main>
+            <Ticker
+              key={"ticker-" + city}
+              feed={feed}
+              visit={(id) => {
+                go("Businesses");
+                inspect(id);
+              }}
+            />
             <Discover
+              visit={(id) => {
+                go("Businesses");
+                inspect(id);
+              }}
+              langs={langs}
+              key={city}
+              campaigns={feed.near}
               {...{ city, chooseArea, open, full, user }}
               change={(v) => mode(remember("full", v))}
               profiles={localProfiles}
@@ -739,13 +812,6 @@ export function App() {
                 </section>
               )}
             </details>
-            <footer>
-              jetgo · China pilot
-              <button onClick={() => open("Business profile")}>
-                <Storefront />
-                List your business free
-              </button>
-            </footer>
           </main>
         </>
       )}
@@ -818,7 +884,7 @@ export function App() {
               )
             )}
             <footer>
-              jetgo · China test release. No live bookings or charges.
+              No live bookings or charges.
               <button onClick={() => open(user ? "Account" : "Sign in")}>
                 <Storefront />
                 Partner & admin sign in
@@ -827,8 +893,26 @@ export function App() {
           </main>
         </>
       )}
+      <footer className="jgRelease">
+        <div>
+          <img src={lantern} width="26" height="32" alt="" />
+          <Copyright
+            open={(name) => {
+              open(name);
+              resume("Admin");
+            }}
+          />{" "}
+          <b>v{release.version}</b>
+        </div>
+        {import.meta.env.VITE_JETGO_RELEASE_NOTES !== "off" && (
+          <small>{release.note}</small>
+        )}
+      </footer>
       {sheet && (
         <Sheet key={sheet} title={sheet} close={() => open("")}>
+          {sheet === "How to use Jetgo" && (
+            <Help open={open} videos={ticker?.options?.videos} />
+          )}
           {sheet === "Updates" && (
             <>
               <div className="cnTools">
@@ -863,6 +947,12 @@ export function App() {
                   if (u.security?.required && !u.security.enabled) {
                     show("Account");
                     resume("");
+                    return;
+                  }
+                  if (next === "Admin") {
+                    resume("");
+                    if (u.role === "reviewer") go("Admin");
+                    else show("Account");
                     return;
                   }
                   if (
@@ -1037,8 +1127,11 @@ export function App() {
               }}
             >
               <p>
-                Choose the order for offer translations. The original Chinese
-                stays available. App menus remain in English.
+                Hybrid labels · Pick up to three languages for offers and
+                listing pins. A single choice adds English by default, or
+                Chinese if you choose English. Choose Russian, Chinese and
+                English to see all three where translations are available.
+                Street names and menus keep their original language.
               </p>
               {["First choice", "Second choice", "Third choice"].map(
                 (label, i) => (

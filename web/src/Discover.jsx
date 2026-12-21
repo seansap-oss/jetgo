@@ -1,3 +1,5 @@
+import { labelFor } from "./hybrid";
+import { Filters, Expand } from "./Campaigns";
 import { Atlas } from "./Atlas";
 import { places as pins } from "../../modules/journey/atlas.mjs";
 import React, { useState } from "react";
@@ -20,6 +22,9 @@ const sections = [
 ];
 const defaults = { order: sections, hidden: [], mode: "Grid" };
 export function Discover({
+  visit,
+  langs,
+  campaigns = [],
   city,
   chooseArea,
   open,
@@ -38,15 +43,35 @@ export function Discover({
     city === "Beijing"
       ? ["Summer Palace", "Beihai Park", "Temple of Heaven"]
       : cities[city] || [];
+  const [category, filter] = useState("All"),
+    [expanded, expand] = useState(false),
+    [inline, toggle] = useState(false);
   const places = [
+    ...campaigns,
     ...profiles
-      .filter((p) => p.photo)
-      .map((p) => ({ name: p.name, photo: p.photo, point: p.point })),
+      .filter((p) => p.photo || p.gallery?.length)
+      .map((p) => ({
+        name: p.name,
+        category:
+          {
+            cafe: "Food",
+            food: "Food",
+            street: "Food",
+            hotel: "Stays",
+            hostel: "Stays",
+            park: "Parks",
+            guide: "Tours",
+          }[p.type] || "Sights",
+        ...p,
+        listing: true,
+        photo: p.photo || p.gallery?.[0],
+        point: p.point,
+      })),
     ...names.map((name, i) => ({
       name,
       index: city === "Beijing" ? [1, 2, 11][i] : [9, 11, 10][i % 3],
     })),
-  ];
+  ].filter((p) => category === "All" || (p.category || "Sights") === category);
   const mode = full ? layout.mode : "Grid";
   return (
     <div className="jgHome">
@@ -78,16 +103,27 @@ export function Discover({
           <section key={s}>
             <div className="jgLine">
               <h2>Near you</h2>
-              <button onClick={map}>
+              <button
+                onClick={() => (mode === "Map" ? map() : toggle(!inline))}
+              >
                 Map <ArrowUpRight />
               </button>
             </div>
-            {mode === "Map" && (
+            <Filters
+              value={category}
+              change={(v) => {
+                filter(v);
+                pick(-1);
+              }}
+            />
+            {!places.length && <p>No matching listings in {city} yet.</p>}
+            {(mode === "Map" || inline) && (
               <div className="jgInline">
                 <Atlas
                   city={city}
                   rows={places.map((p, i) => ({
                     ...p,
+                    name: labelFor(p, langs),
                     id: String(i),
                     point: p.point || pins[city]?.[p.name],
                   }))}
@@ -96,8 +132,19 @@ export function Discover({
                 />
                 {places[selected] && (
                   <a
-                    href={directions(city, places[selected].name).AMap}
-                    target="_blank"
+                    onClick={
+                      places[selected].listing
+                        ? (e) => {
+                            e.preventDefault();
+                            visit(places[selected].id);
+                          }
+                        : undefined
+                    }
+                    href={
+                      places[selected].href ||
+                      directions(city, places[selected].name).AMap
+                    }
+                    target={places[selected].href ? "_self" : "_blank"}
                     rel="noreferrer"
                   >
                     {places[selected].name} ↗
@@ -105,23 +152,47 @@ export function Discover({
                 )}
               </div>
             )}
-            <div className={"jgPlaces " + mode}>
-              {places.map(({ name, index, photo }, i) => (
-                <a
-                  key={i}
-                  href={directions(city, name).AMap}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {photo ? (
-                    <img src={photo} alt="" referrerPolicy="no-referrer" />
-                  ) : (
-                    <Scene index={index ?? 11} />
-                  )}
-                  <b>{name}</b>
-                </a>
-              ))}
+            <div className={"jgPlaces " + (expanded ? "jgExpanded" : mode)}>
+              {places.map(
+                ({ name, index, photo, href, price, listing, id }, i) => (
+                  <a
+                    key={i}
+                    onClick={
+                      listing
+                        ? (e) => {
+                            e.preventDefault();
+                            visit(id);
+                          }
+                        : undefined
+                    }
+                    href={
+                      listing
+                        ? "#businesses"
+                        : href || directions(city, name).AMap
+                    }
+                    target={href ? "_self" : "_blank"}
+                    rel="noreferrer"
+                  >
+                    {photo ? (
+                      <img src={photo} alt="" referrerPolicy="no-referrer" />
+                    ) : (
+                      <Scene index={index ?? 11} />
+                    )}
+                    {href && <small className="jgSample">Sample</small>}
+                    <b>
+                      {name}
+                      {href && <span> ¥{price}</span>}
+                    </b>
+                  </a>
+                ),
+              )}
             </div>
+            {places.length > 1 && (
+              <Expand expanded={expanded} change={expand} />
+            )}
+            <button className="jgShortcut" onClick={map}>
+              Business map ↗
+            </button>
           </section>
         ) : s === sections[1] ? (
           <Arrival

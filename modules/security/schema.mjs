@@ -10,6 +10,8 @@ const shapes = new Map();
 const str = z.string().max(500);
 const obj = z.record(z.string().max(80), z.json());
 const fieldsByKey = {
+  gallery: z.array(z.string().max(260)).max(8),
+  names: obj,
   area: str.nullable(),
   id: z.union([str, z.int()]).nullable(),
   query: obj,
@@ -73,7 +75,7 @@ define(
 );
 define(
   "profiles",
-  "name zh address hours description city type point price languages amenities rooms photo video version approve sponsored text consent id " +
+  "name zh address hours description specialty range gallery names city type point price languages amenities rooms photo video version approve sponsored text consent id " +
     Object.keys(networks).join(" "),
   "public review queue view describe mine submit unpublish",
 );
@@ -109,6 +111,7 @@ shapes.set(
     content: z.string().max(3200000).optional(),
   }),
 );
+define("ticker", "copy text category type city", "search save public");
 define("browse", "area languages");
 define("preferences", "languages enabled languageOnly categories area");
 define(

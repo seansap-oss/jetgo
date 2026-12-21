@@ -166,6 +166,7 @@ export function Menu({ open, account, admin }) {
     <div className="burgerList">
       {[
         ["Explore", "Explore China", Compass],
+        ["How to use Jetgo", "How to use Jetgo", Globe],
         ["Share a post", "Share a post", UsersThree],
         ["China", "Arrivals & borders", MapPin],
         ["Personal", "Jetgo Personal", UserCircle],

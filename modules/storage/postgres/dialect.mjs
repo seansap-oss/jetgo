@@ -85,6 +85,7 @@ export const tables = [
   "staff_log",
   "business_profiles",
   "listing_views",
+  "ticker_settings",
   "uploads",
   "desk_conversations",
   "desk_messages",

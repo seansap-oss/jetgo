@@ -20,6 +20,8 @@ function validateProfile(d) {
     address: clean("address", 140, true),
     hours: clean("hours", 100, true),
     description: clean("description", 500, true),
+    specialty: clean("specialty", 180),
+    range: clean("range", 90),
     city: clean("city"),
     type: clean("type"),
     point: d.point || null,
@@ -69,10 +71,53 @@ function validateProfile(d) {
     );
     record[key] = url.href;
   }
+  if (d.gallery) {
+    check(
+      Array.isArray(d.gallery) && d.gallery.length <= 8,
+      "Use at most eight extra photos",
+    );
+    record.gallery = [
+      ...new Set(
+        d.gallery.filter(Boolean).map((value) => {
+          let u;
+          try {
+            u = new URL(value);
+          } catch {}
+          check(
+            u?.protocol === "https:" &&
+              !u.username &&
+              !u.password &&
+              !u.port &&
+              ["res.cloudinary.com", "images.unsplash.com"].includes(
+                u.hostname,
+              ) &&
+              value.length <= 260,
+            "Use public Cloudinary or Unsplash HTTPS photo links",
+          );
+          return u.href;
+        }),
+      ),
+    ];
+  }
+  if (d.names) {
+    const pairs = Object.entries(d.names);
+    check(
+      pairs.length <= 10 &&
+        pairs.every(
+          ([lang, value]) =>
+            /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(lang) &&
+            typeof value === "string" &&
+            value.length <= 80,
+        ),
+      "Check translated names",
+    );
+    record.names = Object.fromEntries(pairs);
+  }
   return record;
 }
 export function profiles(db, agent) {
-  db.exec(`CREATE TABLE IF NOT EXISTS business_profiles(
+  db.exec(`CREATE TABLE IF NOT EXISTS ticker_settings(id INTEGER PRIMARY KEY,body TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS business_profiles(
  id TEXT PRIMARY KEY, owner TEXT UNIQUE REFERENCES accounts(id), version TEXT, draft TEXT,
  published TEXT, city TEXT, status TEXT, updated INTEGER);
  CREATE INDEX IF NOT EXISTS listing_city ON business_profiles(city);

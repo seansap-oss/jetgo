@@ -41,7 +41,7 @@ export function Atlas({
   const [warning, say] = useState("");
   events.current = { onSelect, onPin };
   const signature = JSON.stringify(
-    rows.map((r) => [r.id, r.name, r.point, r.price]),
+    rows.map((r) => [r.id, r.name, r.point, r.price, r.sample]),
   );
   useEffect(() => {
     const map = L.map(el.current, {
@@ -157,7 +157,7 @@ export function Atlas({
       const tooltip = document.createElement("b");
       tooltip.textContent = r.name;
       marker.bindTooltip(tooltip, {
-        permanent: false,
+        permanent: rows.length === 1 && Boolean(r.sample || r.label),
         direction: "bottom",
         offset: [0, 13],
       });

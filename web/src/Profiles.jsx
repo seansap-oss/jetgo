@@ -1,6 +1,6 @@
 import { RoomEditor, RoomInfo } from "./Stay";
 import React, { useEffect, useState } from "react";
-import { api } from "./shared";
+import { api, languages } from "./shared";
 import { cityNames } from "../../modules/journey/china.mjs";
 import { businessTypes, networks } from "../../modules/journey/atlas.mjs";
 import { Atlas } from "./Atlas";
@@ -128,12 +128,58 @@ export function ProfileEditor({ city, features }) {
         {record && " · " + record.visits + " signed-in opens in 30 days"}
       </p>
       <p>
-        Use fictional details for this pilot. A reviewer approves public
-        profiles. Merchant campaigns need separate authorization.
+        A reviewer approves public profiles. Merchant campaigns need separate
+        authorization.
       </p>
       <fieldset className="profileFields" disabled={busy}>
         {field("name", "Business name", 80, true)}
         {field("zh", "Chinese name", 80)}
+        <details>
+          <summary>Additional translated names</summary>
+          {Object.keys(p.names || {}).map((l) => (
+            <label key={l}>
+              {languages[l]}
+              <input
+                maxLength={80}
+                value={p.names[l]}
+                onChange={(e) =>
+                  edit({ ...p, names: { ...p.names, [l]: e.target.value } })
+                }
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const names = { ...p.names };
+                  delete names[l];
+                  edit({ ...p, names });
+                }}
+              >
+                Remove
+              </button>
+            </label>
+          ))}
+          <select
+            aria-label="Add translated name"
+            value=""
+            disabled={Object.keys(p.names || {}).length >= 10}
+            onChange={(e) => {
+              if (e.target.value)
+                edit({ ...p, names: { ...p.names, [e.target.value]: "" } });
+            }}
+          >
+            <option value="">Add a language</option>
+            {Object.keys(languages)
+              .filter(
+                (l) =>
+                  !["en", "zh"].includes(l) && !Object.hasOwn(p.names || {}, l),
+              )
+              .map((l) => (
+                <option value={l} key={l}>
+                  {languages[l]}
+                </option>
+              ))}
+          </select>
+        </details>
         <label>
           City
           <select
@@ -172,6 +218,8 @@ export function ProfileEditor({ city, features }) {
         )}
         {field("hours", "Opening hours", 100, true)}
         {field("price", "Optional starting price in CNY", 10)}
+        {field("range", "Price range · e.g. ¥15–35 per person", 90)}
+        {field("specialty", "Specialty or signature experience", 180)}
         <label>
           About your business
           <textarea
@@ -222,6 +270,17 @@ export function ProfileEditor({ city, features }) {
             "Cover photo · Cloudinary or Unsplash HTTPS URL",
             260,
           )}
+          <label>
+            Gallery · up to eight extra Cloudinary or Unsplash links, one per
+            line
+            <textarea
+              rows={4}
+              value={(p.gallery || []).join("\n")}
+              onChange={(e) =>
+                edit({ ...p, gallery: e.target.value.split("\n") })
+              }
+            />
+          </label>
           {field("video", "Video · Cloudinary HTTPS URL", 260)}
           {Object.keys(networks).map((k) => field(k, k + " URL", 260))}
         </details>
@@ -262,6 +321,19 @@ export function ProfileReviews() {
             {p.point?.join(", ")}
           </p>
           <p>{p.description}</p>
+          <p>
+            {p.specialty} {p.range}
+          </p>
+          {Object.entries(p.names || {}).map(([l, name]) => (
+            <p key={l}>
+              {l} · {name}
+            </p>
+          ))}
+          {p.gallery?.map((url, i) => (
+            <a key={url} href={url} target="_blank" rel="noreferrer">
+              Photo {i + 1} ↗{" "}
+            </a>
+          ))}
           <RoomInfo p={p} />
           {["photo", "video", ...Object.keys(networks)]
             .filter((k) => p[k])

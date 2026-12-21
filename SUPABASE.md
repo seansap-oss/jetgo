@@ -4,7 +4,7 @@ The Vercel runtime stays on the pilot store until JETGO_DATABASE_URL is installe
 
 ## Controls
 
-The private jetgo schema has 41 application tables and one cutover marker. RLS and explicit privileges allow a backend role to query the schema. Application services enforce individual traveler, merchant and reviewer scopes. A stolen backend credential would have broad access. Anonymous and authenticated Supabase clients have no grant. No public or auth schema objects are changed. Keep jetgo outside the exposed PostgREST schemas.
+The private jetgo schema has 42 application tables and one cutover marker. RLS and explicit privileges allow a backend role to query the schema. Application services enforce individual traveler, merchant and reviewer scopes. A stolen backend credential would have broad access. Anonymous and authenticated Supabase clients have no grant. No public or auth schema objects are changed. Keep jetgo outside the exposed PostgREST schemas.
 
 The server uses verified TLS, a bounded pool, serializable transactions and savepoints for repository writes. A worker keeps synchronous repository calls off the request event loop. A provider checkpoint commits before an external call. Serialization failures are retried only before that point. Vercel Blob still holds rate-limit reservations, attachments and encrypted backups. The local demo remains independent. Session records and pending authenticator setups expire during cutover. Previously enrolled MFA depends on the existing vault key.
 

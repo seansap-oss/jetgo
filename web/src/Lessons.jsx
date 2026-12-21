@@ -1,3 +1,4 @@
+import { Scenarios } from "./Scenarios";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Fire,
@@ -153,6 +154,7 @@ export default function Lessons({
   const done = round ? Math.min(5, round.at + Number(!!feedback)) : 0;
   return (
     <section className="panel learning">
+      <Scenarios {...{ speak, usePhrase }} />
       <div className="learnBar">
         <strong>
           <Icon weight="duotone" />{" "}

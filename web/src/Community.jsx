@@ -620,7 +620,7 @@ export function Community({
             <p>Free · 10 city or direct messages daily</p>
             <p>Plus · 50 and direct messaging</p>
             <p>Premium · 200 and the Insiders group</p>
-            <p>Custom pilot · 500 daily</p>
+            <p>Custom · 500 daily</p>
             <small>
               No charges. Plans are assigned by a local operator. Daily limits
               reset at midnight in China. Block unwanted contacts in chat.

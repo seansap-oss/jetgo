@@ -135,6 +135,7 @@ function incoming() {
   };
 }
 export function Hero({
+  campaigns = [],
   city,
   profiles,
   open,
@@ -208,6 +209,7 @@ export function Hero({
       ...media(p.url),
       photo: p.photo || media(p.url).photo,
     })),
+    ...campaigns,
     ...profiles
       .filter((p) => p.sponsored && (p.photo || p.video))
       .map((p) => ({ ...p, ad: true })),
@@ -420,7 +422,13 @@ export function Hero({
         )}
         <div className="jgCopy">
           <small>
-            {p.ad ? "Sponsored · " + city : p.handle ? "@" + p.handle : ""}
+            {p.sample
+              ? "Sample offer · " + city
+              : p.ad
+                ? "Sponsored · " + city
+                : p.handle
+                  ? "@" + p.handle
+                  : ""}
           </small>
           {!p.video && (
             <>
@@ -428,6 +436,7 @@ export function Hero({
               <strong>{p.text}</strong>
             </>
           )}
+          {p.sample && <a href={p.href}>View sample · ¥{p.price}</a>}
           {p.url && (
             <a href={p.url} rel="noreferrer" target="_blank">
               {p.handle ? "Open original ↗" : "Directions ↗"}

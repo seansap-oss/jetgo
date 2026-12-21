@@ -13,7 +13,10 @@ mkdirSync(directory, { recursive: true, mode: 0o700 });
 const db = openDatabase(
   process.argv.includes("--memory") ? ":memory:" : directory + "/pilot.sqlite",
 );
-const local = application(db, process.env);
+const env = { ...process.env };
+if (!env.JETGO_VAULT_KEY && process.argv.includes("--memory"))
+  env.JETGO_VAULT_KEY = randomBytes(32).toString("base64url");
+const local = application(db, env);
 const { auth, market } = local;
 await local.bootstrap();
 local.cleanup();
@@ -121,7 +124,7 @@ createServer(async (req, res) => {
       raw += chunk;
       check(
         (bytes += Buffer.byteLength(chunk)) <=
-          (url === "/api/assist"
+          (["/api/assist", "/api/media"].includes(url)
             ? 3610000
             : url === "/api/scan"
               ? 1110000

@@ -1,3 +1,4 @@
+import { latest } from "../storage/recovery.mjs";
 import { body, sensitive } from "./schema.mjs";
 import { audit } from "./audit.mjs";
 import { check, RuleError, write } from "../storage/sqlite.mjs";
@@ -32,6 +33,9 @@ export function gateway(db, auth, dispatch, secure) {
         "refresh",
         "logout",
         "logoutAll",
+        "enroll",
+        "activate",
+        "password",
         "create",
         "review",
         "send",
@@ -39,6 +43,7 @@ export function gateway(db, auth, dispatch, secure) {
         "cancel",
         "redeem",
         "preferences",
+        "securityReport",
         "media",
         "assist",
         "scan",
@@ -72,13 +77,17 @@ export function gateway(db, auth, dispatch, secure) {
       if (route === "login" || route === "refresh") {
         const pair =
           route === "login"
-            ? await auth.signIn(d.handle, d.password, ctx.ip)
+            ? await auth.signIn(d.handle, d.password, ctx.ip, d.otp)
             : auth.refresh(ctx.refresh);
         if (route === "login") auth.logout(token, ctx.refresh);
         actor = auth.requireRole(pair.access);
         emit(pair);
         status = "ok";
-        return { ...actor, session: auth.expiry(pair.access) };
+        return {
+          ...actor,
+          security: auth.factor.status(actor),
+          session: auth.expiry(pair.access),
+        };
       }
       if (route === "logout") {
         write(db, () => auth.logout(token, ctx.refresh));
@@ -98,6 +107,53 @@ export function gateway(db, auth, dispatch, secure) {
         status = "ok";
         return {};
       }
+      if (["enroll", "activate", "password"].includes(route)) {
+        check(actor, "Sign in required");
+        if (route === "password") {
+          await auth.changePassword(actor, token, d.next, d.otp);
+          emit();
+          status = "ok";
+          return {};
+        }
+        if (route === "enroll") {
+          const setup = await auth.factor.begin(actor, token, d.otp);
+          status = "ok";
+          return setup;
+        }
+        auth.factor.limit(actor.id);
+        const result = write(db, () => {
+          const codes = auth.factor.finish(actor, token, d.otp);
+          auth.revoke(actor.id);
+          const pair = auth.issue(actor);
+          emit(pair);
+          return { codes, session: auth.expiry(pair.access) };
+        });
+        status = "ok";
+        return result;
+      }
+      const security = actor && auth.factor.status(actor);
+      if (security?.required && !security.enabled) {
+        if (route === "me")
+          return { user: actor, security, session: auth.expiry(token) };
+        check(
+          ["touch", "capabilities", "browse"].includes(route) ||
+            (route === "profiles" && d.action === "public") ||
+            (route === "travel" && ["search", "click"].includes(d.action)),
+          "Finish authenticator setup in Account first.",
+        );
+      }
+      if (route === "securityReport") {
+        auth.requireRole(token, "reviewer");
+        return {
+          last: secure ? await latest() : null,
+          alerting: !!process.env.JETGO_ALERT_URL,
+          events: db
+            .prepare(
+              "SELECT timestamp,resource_type,action,status FROM audit_logs ORDER BY rowid DESC LIMIT 12",
+            )
+            .all(),
+        };
+      }
       if (route === "touch") {
         auth.touch(token);
         return auth.expiry(token);
@@ -105,7 +161,7 @@ export function gateway(db, auth, dispatch, secure) {
       const value = await dispatch(route, d, token);
       status = "ok";
       return route === "me" && value
-        ? { ...value, session: auth.expiry(token) }
+        ? { ...value, security, session: auth.expiry(token) }
         : value;
     } finally {
       if (

@@ -1,8 +1,15 @@
+import { permit } from "../modules/security/leases.mjs";
+import { backup } from "../modules/storage/recovery.mjs";
+import { alert, authorized } from "../modules/security/monitor.mjs";
 import { context, throttle, report } from "../modules/security/http.mjs";
 import { environment, body } from "../modules/security/schema.mjs";
 if (process.env.VERCEL_ENV === "production") environment(process.env);
 import { supportLink } from "../modules/translation/attachments.mjs";
-import { mediaReady } from "../modules/jetgo/media.mjs";
+import {
+  ready as mediaReady,
+  deliver,
+  purge,
+} from "../modules/security/media.mjs";
 import { search } from "../modules/booking/service.mjs";
 import { execute, Conflict } from "../modules/storage/snapshot.mjs";
 import { RuleError } from "../modules/storage/sqlite.mjs";
@@ -11,6 +18,30 @@ export default async function handler(req, res) {
   const ctx = context(req, res, true);
   ctx.refresh = req.cookies?.["__Host-jetgo-r"];
   const route = req.query.op;
+  if (route === "maintenance" && req.method === "GET") {
+    if (!authorized(req.headers.authorization, process.env.CRON_SECRET))
+      return res.status(403).json({ error: "Forbidden", request_id: ctx.id });
+    try {
+      const result = await backup(process.env.JETGO_VAULT_KEY, ctx.id);
+      await purge();
+      return res.json(result);
+    } catch (e) {
+      report(ctx, e);
+      await alert("backup-failed", ctx.id);
+      return res
+        .status(503)
+        .json({ error: "Backup unavailable", request_id: ctx.id });
+    }
+  }
+  if (route === "asset" && req.method === "GET") {
+    try {
+      return await deliver(req, res);
+    } catch {
+      if (!res.headersSent) return res.status(503).end();
+      res.destroy();
+      return;
+    }
+  }
   if (route === "health" && req.method === "GET") return res.json({ ok: true });
   const fail = (code, error) =>
     res.status(code).json({ error, request_id: ctx.id });
@@ -39,7 +70,7 @@ export default async function handler(req, res) {
     !/^\w{1,22}$/.test(route) ||
     req.body?.constructor !== Object ||
     Buffer.byteLength(JSON.stringify(req.body)) >
-      (route === "assist"
+      (["assist", "media"].includes(route)
         ? 3610000
         : route === "scan"
           ? 1110000
@@ -51,12 +82,19 @@ export default async function handler(req, res) {
       .status(400)
       .json({ request_id: ctx.id, error: "Check the request." });
   if (throttle(ctx, route))
-    return res
-      .status(429)
-      .json({
-        request_id: ctx.id,
-        error: "Too many requests. Please try again later.",
-      });
+    return res.status(429).json({
+      request_id: ctx.id,
+      error: "Too many requests. Please try again later.",
+    });
+  if (process.env.VERCEL_ENV === "production" && route !== "logout") {
+    try {
+      if (!(await permit(ctx.ip)))
+        return fail(429, "Request limit reached. Please wait a minute.");
+    } catch (e) {
+      report(ctx, e);
+      return fail(503, "Request protection temporarily unavailable.");
+    }
+  }
   let data;
   try {
     data = body(route, req.body);
@@ -82,22 +120,18 @@ export default async function handler(req, res) {
     try {
       return res.json(search(data.query, process.env));
     } catch (error) {
-      return res
-        .status(400)
-        .json({
-          request_id: ctx.id,
-          error:
-            error instanceof RuleError ? error.message : "Check your search.",
-        });
+      return res.status(400).json({
+        request_id: ctx.id,
+        error:
+          error instanceof RuleError ? error.message : "Check your search.",
+      });
     }
   }
   if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.JETGO_ADMIN_PASSWORD)
-    return res
-      .status(503)
-      .json({
-        request_id: ctx.id,
-        error: "Private storage is not configured for this environment.",
-      });
+    return res.status(503).json({
+      request_id: ctx.id,
+      error: "Private storage is not configured for this environment.",
+    });
   for (let i = 0; i < 3; i++) {
     try {
       const { result, cookie } = await execute(
@@ -115,13 +149,12 @@ export default async function handler(req, res) {
           .status(400)
           .json({ request_id: ctx.id, error: error.message });
       report(ctx, error);
-      return res
-        .status(503)
-        .json({
-          request_id: ctx.id,
-          error:
-            "Unable to save or load right now. Please refresh before retrying.",
-        });
+      await alert("request-failed", ctx.id);
+      return res.status(503).json({
+        request_id: ctx.id,
+        error:
+          "Unable to save or load right now. Please refresh before retrying.",
+      });
     }
   }
 }

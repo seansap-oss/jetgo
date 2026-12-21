@@ -29,33 +29,37 @@ export function ProfileEditor({ city, features }) {
       return say("Choose an image under 5 MB or MP4 under 20 MB.");
     if (
       !confirm(
-        "Upload this public business file to Cloudinary? Only use media you have rights to share.",
+        "Upload this file for private scanning and public listing review? Only use media you have rights to share.",
       )
     )
       return;
     wait(true);
     try {
-      const auth = await api("media", { kind }),
-        form = new FormData();
-      for (const [k, v] of Object.entries(auth.fields)) form.append(k, v);
-      form.append("file", file);
-      const response = await fetch(auth.url, {
-        method: "POST",
-        body: form,
-        redirect: "error",
-        signal: AbortSignal.timeout(90000),
+      const { id, block } = await api("media", {
+        action: "begin",
+        size: file.size,
+        mime: format,
       });
-      const value = await response.json();
-      if (
-        !response.ok ||
-        !value.secure_url?.startsWith("https://res.cloudinary.com/")
-      )
-        throw Error("Upload rejected. Check your file and media settings.");
+      for (let offset = 0; offset < file.size; offset += block) {
+        const content = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(",")[1]);
+          reader.onerror = () => reject(Error("Cannot read file"));
+          reader.readAsDataURL(file.slice(offset, offset + block));
+        });
+        await api("media", {
+          action: "part",
+          part: offset / block,
+          id,
+          content,
+        });
+      }
+      const value = await api("media", { action: "finish", id });
       edit((old) => ({
         ...old,
-        [image ? "photo" : "video"]: value.secure_url,
+        [image ? "photo" : "video"]: value.url,
       }));
-      say("Uploaded. Submit the new listing for review.");
+      say("Scanned and uploaded. Submit the new listing for review.");
     } catch (e) {
       say(e.message);
     } finally {

@@ -1,3 +1,4 @@
+import AccountSecurity from "./AccountSecurity";
 import { centers } from "../../modules/journey/centers.mjs";
 import { distance } from "../../modules/journey/atlas.mjs";
 import { Hero } from "./Hero";
@@ -124,7 +125,7 @@ function Login({ run, done, langs, business }) {
             swap(false);
             return;
           }
-          if (submitted && !business)
+          if (submitted && !business && user.role === "traveler")
             await api("preferences", {
               languages: [...new Set([submitted, ...langs])].slice(0, 3),
               enabled: false,
@@ -159,6 +160,12 @@ function Login({ run, done, langs, business }) {
           autoComplete={signup ? "new-password" : "current-password"}
         />
       </label>
+      {!signup && (
+        <label>
+          Authenticator or recovery code (if enabled)
+          <input name="otp" maxLength={20} autoComplete="one-time-code" />
+        </label>
+      )}
       {signup && (
         <label>
           First offer language
@@ -804,6 +811,11 @@ export function App() {
                 business={next === "Business profile"}
                 done={async (u) => {
                   await refresh();
+                  if (u.security?.required && !u.security.enabled) {
+                    show("Account");
+                    resume("");
+                    return;
+                  }
                   if (
                     [
                       "Book",
@@ -837,44 +849,65 @@ export function App() {
               <p>
                 Signed in as <b>{user.user.handle}</b> · {user.user.role}
               </p>
-              <div className="cnTools">
-                <button onClick={() => open("Personal")}>Personal</button>
-                <button onClick={() => open("Business")}>Business</button>
-                <button onClick={() => open("Inbox")}>Messages & stays</button>
-                {user.user.role === "reviewer" && (
-                  <button className="primary" onClick={() => open("Admin")}>
-                    Admin workspace
-                  </button>
-                )}
-              </div>
-              {user.user.role !== "reviewer" && (
-                <button
-                  className="plain"
-                  onClick={() => open("Business profile")}
-                >
-                  <Storefront />
-                  Manage business profile
-                </button>
-              )}
-              {traveler ? (
+              <AccountSecurity
+                staff={user.user.role === "reviewer"}
+                security={user.security}
+                refresh={refresh}
+              />
+              {(!user.security?.required || user.security.enabled) && (
                 <>
-                  <button className="link" onClick={() => open("Offer alerts")}>
-                    Manage offer alerts
-                  </button>
-                  <button onClick={() => open("Saved")}>My reservations</button>
-                </>
-              ) : (
-                <>
-                  {user.user.role === "reviewer" && (
+                  <div className="cnTools">
+                    <button onClick={() => open("Personal")}>Personal</button>
+                    <button onClick={() => open("Business")}>Business</button>
+                    <button onClick={() => open("Inbox")}>
+                      Messages & stays
+                    </button>
+                    {user.user.role === "reviewer" && (
+                      <button className="primary" onClick={() => open("Admin")}>
+                        Admin workspace
+                      </button>
+                    )}
+                  </div>
+                  {user.user.role !== "reviewer" && (
+                    <button
+                      className="plain"
+                      onClick={() => open("Business profile")}
+                    >
+                      <Storefront />
+                      Manage business profile
+                    </button>
+                  )}
+                  {traveler ? (
                     <>
-                      <ProfileReviews />
-                      <React.Suspense fallback={null}>
-                        <Earnings />
-                      </React.Suspense>
-                      <PartnerDesk />
+                      <button
+                        className="link"
+                        onClick={() => open("Offer alerts")}
+                      >
+                        Manage offer alerts
+                      </button>
+                      <button onClick={() => open("Saved")}>
+                        My reservations
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      {user.user.role === "reviewer" && (
+                        <>
+                          <ProfileReviews />
+                          <React.Suspense fallback={null}>
+                            <Earnings />
+                          </React.Suspense>
+                          <PartnerDesk />
+                        </>
+                      )}
+                      <Business
+                        me={user}
+                        refresh={refresh}
+                        run={run}
+                        tell={tell}
+                      />
                     </>
                   )}
-                  <Business me={user} refresh={refresh} run={run} tell={tell} />
                 </>
               )}
               <button

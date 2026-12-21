@@ -108,10 +108,12 @@ export async function api(name, body = {}) {
   if (!["login", "logout", "register", "capabilities"].includes(name))
     await ensure();
   const result = await post(name, body);
-  if (name === "logout" || name === "logoutAll") clear();
+  if (name === "logout" || name === "logoutAll" || name === "password") clear();
   if (result?.session && ["me", "login"].includes(name))
     remember({ ...result.session, owner: result.user?.id || result.id });
   if (name === "me" && !result && times) clear();
+  if (name === "activate" && times)
+    remember({ ...result.session, owner: times.owner });
   if (name === "touch" && times) remember({ ...result, owner: times.owner });
   return result;
 }

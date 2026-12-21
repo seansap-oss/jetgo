@@ -9,7 +9,7 @@
     "test": "node --test test/*.test.mjs",
     "build": "npm --prefix web run build",
     "start": "node server.mjs --demo",
-    "lint": "eslint modules api server.mjs web/src scripts/security-scan.mjs test",
+    "lint": "eslint modules api server.mjs web/src scripts/security-scan.mjs scripts/scanner.mjs scripts/restore.mjs test",
     "typecheck": "tsc --noEmit",
     "audit": "npm audit --audit-level=high && npm --prefix web audit --audit-level=high",
     "secrets": "node scripts/security-scan.mjs",
@@ -26,7 +26,9 @@
   },
   "dependencies": {
     "@vercel/blob": "3.0.0",
+    "otpauth": "^9.6.0",
     "pinyin-pro": "3.29.5",
+    "qrcode": "^1.5.4",
     "zod": "^4.6.7"
   }
 }

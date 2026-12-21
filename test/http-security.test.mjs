@@ -5,6 +5,9 @@ function call(op, changes = {}) {
   const res = {
     headers: {},
     code: 200,
+    end() {
+      return this;
+    },
     setHeader(k, v) {
       this.headers[k] = v;
     },
@@ -64,4 +67,9 @@ test("liveness, untrusted origins, unknown actions and safe JSON errors", async 
       .code,
     400,
   );
+});
+
+test("maintenance and protected asset routes reject anonymous requests", async () => {
+  for (const op of ["maintenance", "asset"])
+    assert.equal((await call(op, { method: "GET" })).code, 403);
 });

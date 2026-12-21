@@ -1,7 +1,7 @@
 /** @param {string} route @param {{action?:string}} d */
 export function sensitive(route, d) {
   return (
-    ["logoutAll", "send", "redeem"].includes(route) ||
+    ["password", "enroll", "logoutAll", "send", "redeem"].includes(route) ||
     /** @type {Record<string,string[]>} */ ({
       partners: ["tier", "merchant"],
       profiles: ["unpublish"],

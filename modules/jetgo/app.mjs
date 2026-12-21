@@ -1,6 +1,6 @@
 import { gateway } from "../security/gateway.mjs";
 import { supportLink } from "../translation/attachments.mjs";
-import { authorizeMedia, mediaReady } from "./media.mjs";
+import { privateMedia, ready as mediaReady } from "../security/media.mjs";
 import { mailbox } from "./mail.mjs";
 import { desk } from "./desk.mjs";
 import { bookings } from "../booking/service.mjs";
@@ -14,13 +14,14 @@ import { partners } from "./partners.mjs";
 import { check, RuleError } from "../storage/sqlite.mjs";
 import { translator } from "../translation/draft.mjs";
 export function application(db, env, checkpoint, secure = false) {
-  const auth = identity(db),
+  const auth = identity(db, Date.now, env.JETGO_VAULT_KEY),
     market = marketplace(db, auth.requireRole),
     social = community(db);
   const agent = aiAgent(db, env, checkpoint),
     travel = bookings(db, env, checkpoint, agent),
     admin = partners(db, agent),
     listing = profiles(db, agent);
+  const assets = privateMedia(db, env, checkpoint);
   const inbox = desk(db),
     mail = mailbox(db, env, checkpoint);
   const routeCheck = amap(db, env.AMAP_WEB_SERVICE_KEY, checkpoint);
@@ -40,12 +41,18 @@ export function application(db, env, checkpoint, secure = false) {
           ? null
           : auth.requireRole(token),
       );
-    if (route === "profiles")
-      return listing(d.action === "public" ? null : auth.requireRole(token), d);
+    if (route === "profiles") {
+      const user = d.action === "public" ? null : auth.requireRole(token);
+      if (d.action === "submit") assets.review(user, d);
+      const result = await listing(user, d);
+      if (Array.isArray(result)) return result.map(assets.view);
+      if (result?.draft) assets.view(result.draft);
+      return result;
+    }
     if (route === "browse") return market.browse(d.area, d.languages);
     if (route === "me" && !token) return null;
     const user = auth.requireRole(token);
-    if (route === "media") return authorizeMedia(db, env, user, d.kind);
+    if (route === "media") return assets.upload(user, d);
     if (route === "mail") return mail(user, d);
     if (route === "desk") return inbox(user, d);
     if (route === "route") return routeCheck(user, d);
@@ -115,6 +122,7 @@ export function application(db, env, checkpoint, secure = false) {
   }
   function cleanup() {
     auth.cleanup();
+    db.prepare("DELETE FROM factor_setup WHERE until<=?").run(Date.now());
     social.cleanup();
     market.cleanup();
     db.prepare("DELETE FROM usage_log WHERE stamp<?").run(

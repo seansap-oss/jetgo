@@ -49,6 +49,13 @@ function validateProfile(d) {
       url?.protocol === "https:" && !url.username && !url.password && !url.port,
       "Use a public HTTPS link for " + key,
     );
+    if (
+      ["photo", "video"].includes(key) &&
+      /^https:\/\/jetgo\.vercel\.app\/api\/asset\?id=[0-9a-f-]{36}$/.test(value)
+    ) {
+      record[key] = value;
+      continue;
+    }
     const hosts =
       key === "photo"
         ? ["images.unsplash.com", "res.cloudinary.com"]

@@ -93,7 +93,17 @@ define("chat", "city room handle text id", "block unblock send report");
 define("board", "city price name id", "post remove");
 define("buddy", "city point handle id minutes note", "update share stop");
 define("route", "city mode start end consent");
-define("media", "kind");
+shapes.set(
+  "media",
+  z.object({
+    action: z.enum(["begin", "part", "finish"]),
+    id: z.uuid().optional(),
+    mime: str.optional(),
+    size: z.int().positive().optional(),
+    part: z.int().nonnegative().optional(),
+    content: z.string().max(3200000).optional(),
+  }),
+);
 define("browse", "area languages");
 define("preferences", "languages enabled languageOnly categories area");
 define(
@@ -109,7 +119,12 @@ define(
   "interpret meaning scan package suggest translate order assist",
   "text lang language consent premium fromMandarin city reply kind media image reference target source",
 );
-shapes.set("login", credentials);
+const otp = z.string().max(20).optional();
+shapes.set("login", credentials.extend({ otp }));
+shapes.set("enroll", z.object({ otp }));
+shapes.set("securityReport", z.strictObject({}));
+shapes.set("activate", z.object({ otp: z.string().regex(/^\d{6}$/) }));
+shapes.set("password", z.object({ otp, next: z.string().min(15).max(256) }));
 shapes.set("register", credentials);
 import { sensitive } from "./policy.mjs";
 export { sensitive };
@@ -167,6 +182,11 @@ export function environment(env) {
     !z
       .object({
         BLOB_READ_WRITE_TOKEN: z.string().trim().min(1),
+        JETGO_VAULT_KEY: z
+          .string()
+          .trim()
+          .regex(/^[\w-]{43}$/),
+        CRON_SECRET: z.string().trim().min(32),
         JETGO_ADMIN_PASSWORD: z.string().min(15).max(256),
       })
       .safeParse(env).success

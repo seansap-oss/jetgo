@@ -13,6 +13,9 @@
     "modules/security/policy.mjs",
     "modules/security/http.mjs",
     "modules/security/audit.mjs",
-    "modules/security/types.ts"
+    "modules/security/types.ts",
+    "modules/security/leases.mjs",
+    "modules/security/vault.mjs",
+    "modules/security/monitor.mjs"
   ]
 }

@@ -18,6 +18,7 @@ export function context(req, res, secure) {
 }
 /** @param {import("./types.js").RequestContext} ctx @param {string} route */
 export function throttle(ctx, route) {
+  if (route === "logout") return false;
   const now = Date.now(),
     auth = ["login", "register"].includes(route);
   for (const [k, b] of buckets) if (now >= b.end) buckets.delete(k);

@@ -1,3 +1,4 @@
+import { factors } from "./factors.mjs";
 import {
   randomBytes,
   randomUUID,
@@ -44,7 +45,7 @@ function validate(password) {
   );
 }
 
-export function identity(db, clock = Date.now) {
+export function identity(db, clock = Date.now, vault) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS accounts(
       id TEXT PRIMARY KEY, handle TEXT UNIQUE NOT NULL, salt BLOB NOT NULL, verifier BLOB NOT NULL,
@@ -55,6 +56,7 @@ export function identity(db, clock = Date.now) {
       name TEXT PRIMARY KEY, until INTEGER NOT NULL, count INTEGER NOT NULL);
   `);
   const family = sessions(db, clock);
+  const factor = factors(db, vault, clock);
   async function create(handle, password, role, blind = false) {
     const name = normalize(handle);
     validate(password);
@@ -123,14 +125,31 @@ export function identity(db, clock = Date.now) {
       );
     return account;
   }
-  async function signIn(handle, password, ip) {
+  async function signIn(handle, password, ip, code) {
     const account = await verify(handle, password, ip);
+    factor.verify(account, code);
     return write(db, () => family.issue(account));
   }
   return {
     ...family,
+    factor,
     verify,
     signIn,
+    async changePassword(user, token, next, code) {
+      validate(next);
+      const salt = randomBytes(16),
+        verifier = await modern(next, salt);
+      family.requireRole(token, user.role);
+      factor.verify(user, code);
+      write(db, () => {
+        db.prepare("UPDATE accounts SET salt=?,verifier=? WHERE id=?").run(
+          salt,
+          verifier,
+          user.id,
+        );
+        family.revoke(user.id);
+      });
+    },
     async signup(handle, password, ip) {
       const now = clock();
       db.prepare("DELETE FROM attempts WHERE until<=?").run(now);

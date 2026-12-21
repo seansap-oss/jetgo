@@ -5,15 +5,23 @@ import { Crosshair, NavigationArrow, MapPin } from "@phosphor-icons/react";
 import { centers } from "../../modules/journey/centers.mjs";
 import { directions, validPoint } from "../../modules/journey/atlas.mjs";
 import { info } from "../../modules/journey/china.mjs";
+import {
+  asiaCities,
+  isAsiaCity,
+  googleMapsUrl,
+} from "../../modules/journey/asia.mjs";
 export function Directions({ city, name, mode, from }) {
-  const links = directions(city, name, mode, from);
+  const links = isAsiaCity(city)
+    ? { "Google Maps": googleMapsUrl(city, name) }
+    : directions(city, name, mode, from);
+  const local = info[city]?.zh || asiaCities[city]?.zh || "";
   return (
     <details className="direct">
       <summary>
         <NavigationArrow /> Directions
       </summary>
       <small>
-        {info[city]?.zh} · {name}
+        {local} · {name}
       </small>
       <div>
         {Object.entries(links).map(([key, url]) => (
@@ -110,7 +118,8 @@ export function Atlas({
         animate: false,
       });
     else if (centers[city]) map.setView(centers[city], 12);
-    else map.setView([34, 105], 4);
+    else if (asiaCities[city]?.point) map.setView(asiaCities[city].point, 12);
+    else map.setView([20, 110], 4);
     const lines = [];
     if (route)
       rows.forEach((r, i) => {
@@ -251,9 +260,12 @@ export function Atlas({
       >
         <Crosshair />
       </button>
-      {(warning || (!centers[city] && !rows.some((r) => r.point))) && (
+      {(warning ||
+        (!centers[city] &&
+          !asiaCities[city]?.point &&
+          !rows.some((r) => r.point))) && (
         <span className="mapwarning">
-          {warning || "Zoom to your area or open the destination in AMap."}
+          {warning || "Zoom to your area or open the destination in your maps app."}
         </span>
       )}
     </div>

@@ -119,6 +119,134 @@
   background: white;
   border-radius: 14px;
 }
+.asiaPickerBanner,
+.asiaArrivalMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff7ec;
+  border: 1px solid #f0dac0;
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin: 10px 0;
+}
+.asiaPickerBanner img,
+.asiaArrivalMeta img {
+  width: 68px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.asiaPickerBanner div,
+.asiaArrivalMeta div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.asiaPickerBanner small,
+.asiaArrivalMeta small {
+  color: #5b4331;
+  font-size: 13px;
+}
+.pickerThumb {
+  width: 34px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.asiaStepTip {
+  margin: 2px 0 8px 26px;
+  font-size: 13px;
+  color: #52605f;
+  line-height: 1.45;
+}
+.asiaPhraseWrap {
+  margin: 10px 0;
+  border: 1px solid #e7ddd0;
+  border-radius: 14px;
+  background: #fcfaf6;
+  overflow: hidden;
+}
+.asiaPhraseToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 11px 14px;
+  font-weight: 800;
+  color: #0e4f47;
+  background: transparent;
+}
+.asiaPhraseToggle span {
+  flex: 1;
+  text-align: left;
+}
+.asiaPhraseList {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.asiaPhraseRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: white;
+  border: 1px solid #ece3d7;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.asiaPhraseRow div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.asiaPhraseRow small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a33700;
+  font-weight: 800;
+}
+.asiaPhraseRow strong {
+  font-size: 16px;
+  color: #172132;
+}
+.asiaPhraseRow span {
+  font-size: 13px;
+  color: #52605f;
+}
+.asiaPhraseRow em {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  color: #0e4f47;
+}
+.asiaPhraseRow button {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff3e6;
+  color: #c74100;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.asiaGuideLink {
+  color: #0e4f47;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.asiaGuideLink:hover {
+  text-decoration: underline;
+}
 .sources span {
   display: block;
   margin-top: 5px;

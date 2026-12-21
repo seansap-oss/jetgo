@@ -14,6 +14,12 @@ import { api } from "./shared";
 import { cities } from "../../modules/journey/plan.mjs";
 import { directions } from "../../modules/journey/atlas.mjs";
 import { cityNames } from "../../modules/journey/china.mjs";
+import {
+  asiaCities,
+  asiaGuides,
+  isAsiaCity,
+  googleMapsUrl,
+} from "../../modules/journey/asia.mjs";
 
 const scenes = {
   Beijing: 0,
@@ -202,8 +208,17 @@ export function Hero({
       window.removeEventListener("popstate", back);
     };
   }, [vertical]);
+  const asiaCity = isAsiaCity(city) ? asiaCities[city] : null;
+  const asiaGuide = asiaCity ? asiaGuides[asiaCity.country] : null;
   const slides = [
-    { name: "China", text: "Explore " + city, index: scenes[city] ?? 11 },
+    asiaCity
+      ? {
+          name: asiaCity.country + " · " + asiaCity.region,
+          text: "Explore " + city + " · " + asiaCity.zh,
+          photo: asiaCity.photo,
+          url: googleMapsUrl(city, city),
+        }
+      : { name: "China", text: "Explore " + city, index: scenes[city] ?? 11 },
     ...posts.map((p) => ({
       ...p,
       ...media(p.url),
@@ -213,12 +228,26 @@ export function Hero({
     ...profiles
       .filter((p) => p.sponsored && (p.photo || p.video))
       .map((p) => ({ ...p, ad: true })),
-    ...(cities[city] || []).slice(0, 3).map((name, i) => ({
-      name,
-      index: city === "Beijing" ? [11, 1, 2][i] : [9, 11, 10][i],
-      url: directions(city, name).AMap,
-    })),
-    { name: "Arrival guide", video: "/arrivals-v1.mp4", guide: true },
+    ...(asiaCity
+      ? asiaCity.highlights.map((h) => ({
+          name: h.name,
+          text: city + " · " + h.category,
+          photo: asiaCity.photo,
+          url: googleMapsUrl(city, h.name),
+        }))
+      : (cities[city] || []).slice(0, 3).map((name, i) => ({
+          name,
+          index: city === "Beijing" ? [11, 1, 2][i] : [9, 11, 10][i],
+          url: directions(city, name).AMap,
+        }))),
+    asiaGuide
+      ? {
+          name: "Arrival guide · " + asiaCity.airport,
+          text: asiaGuide.currency + " · " + asiaGuide.language + " phrases",
+          photo: asiaGuide.photo,
+          url: asiaGuide.entryUrl,
+        }
+      : { name: "Arrival guide", video: "/arrivals-v1.mp4", guide: true },
   ];
   const index = pos % slides.length,
     p = slides[index],

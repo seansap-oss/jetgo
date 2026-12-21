@@ -30,6 +30,10 @@ import {
   directions,
 } from "../../modules/journey/atlas.mjs";
 import { info, cityNames } from "../../modules/journey/china.mjs";
+import {
+  asiaCities,
+  asiaCityNames,
+} from "../../modules/journey/asia.mjs";
 import { defaults, buildDays } from "../../modules/journey/plan.mjs";
 import { demo, guides } from "./samples";
 import { api } from "./shared";
@@ -46,16 +50,40 @@ const norm = (s) => s.trim().toLowerCase().replace(/[’']/g, "");
 export function CitySearch({ city, chooseArea, open }) {
   const [query, set] = useState(""),
     [show, flip] = useState(false);
-  const matches = cityNames
-    .filter((c) =>
-      norm(c + " " + info[c].zh + " " + info[c].region).includes(norm(query)),
-    )
+  const allCities = [
+    ...asiaCityNames.map((c) => ({
+      name: c,
+      zh: asiaCities[c].zh,
+      region: asiaCities[c].region,
+      country: asiaCities[c].country,
+      photo: asiaCities[c].photo,
+    })),
+    ...cityNames.map((c) => ({
+      name: c,
+      zh: info[c].zh,
+      region: info[c].region,
+      country: "China",
+      photo: null,
+    })),
+  ];
+  const currentLocal = info[city]?.zh || asiaCities[city]?.zh || "";
+  const q = norm(query);
+  const matches = (
+    q
+      ? allCities.filter((c) =>
+          norm(c.name + " " + c.zh + " " + c.region + " " + c.country).includes(q),
+        )
+      : [
+          ...allCities.filter((c) =>
+            ["Shanghai", "Beijing", "Tokyo", "Bangkok", "Hanoi", "Siem Reap", "Luang Prabang"].includes(c.name),
+          ),
+        ]
+  )
     .sort(
       (a, b) =>
-        Number(!norm(a).startsWith(norm(query))) -
-        Number(!norm(b).startsWith(norm(query))),
+        Number(!norm(a.name).startsWith(q)) - Number(!norm(b.name).startsWith(q)),
     )
-    .slice(0, 8);
+    .slice(0, 10);
   function choose(c) {
     if (!c) return;
     chooseArea(c);
@@ -70,7 +98,7 @@ export function CitySearch({ city, chooseArea, open }) {
       }}
       onSubmit={(e) => {
         e.preventDefault();
-        if (query) choose(matches[0]);
+        if (query) choose(matches[0]?.name);
         else open("Location");
       }}
     >
@@ -78,7 +106,7 @@ export function CitySearch({ city, chooseArea, open }) {
       <input
         aria-label="Search location"
         autoComplete="off"
-        placeholder={city + " · " + info[city]?.zh}
+        placeholder={city + (currentLocal ? " · " + currentLocal : "")}
         value={query}
         onFocus={() => flip(true)}
         onChange={(e) => {
@@ -98,10 +126,15 @@ export function CitySearch({ city, chooseArea, open }) {
       </button>
       {show && (
         <div className="suggestions">
-          {!matches.length && <p>Try a different city or province.</p>}
+          {!matches.length && <p>Try a city, country, or region.</p>}
           {matches.map((c) => (
-            <button key={c} type="button" onClick={() => choose(c)}>
-              {c} · {info[c].zh}
+            <button key={c.name} type="button" onClick={() => choose(c.name)}>
+              <span>
+                {c.name} · {c.zh}
+              </span>
+              <small style={{ marginLeft: "auto", opacity: 0.65 }}>
+                {c.country}
+              </small>
             </button>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import { search } from "../modules/booking/service.mjs";
 import { get, head, put } from "@vercel/blob";
 import { DatabaseSync } from "node:sqlite";
 import {
@@ -150,8 +151,23 @@ export default async function handler(req, res) {
       translate: !!process.env.GROQ_API_KEY,
       ai: !!process.env.GROQ_API_KEY,
       gemini: !!process.env.GEMINI_API_KEY,
+      stays:
+        !!process.env.DUFFEL_ACCESS_TOKEN && process.env.DUFFEL_STAYS === "1",
       amap: !!process.env.AMAP_WEB_SERVICE_KEY,
     });
+  // Guest searches need no session, storage reads or third-party requests.
+  if (route === "travel" && req.body.action === "search") {
+    try {
+      return res.json(search(req.body.query, process.env));
+    } catch (error) {
+      return res
+        .status(400)
+        .json({
+          error:
+            error instanceof RuleError ? error.message : "Check your search.",
+        });
+    }
+  }
   if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.JETGO_ADMIN_PASSWORD)
     return res.status(503).json({
       error: "Private storage is not configured for this environment.",

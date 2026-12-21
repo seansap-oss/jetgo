@@ -1,3 +1,4 @@
+import { bookings } from "../booking/service.mjs";
 import { amap } from "../journey/amap.mjs";
 import { profiles } from "../nearby/profiles.mjs";
 import { identity } from "../identity/accounts.mjs";
@@ -12,6 +13,7 @@ export function application(db, env, checkpoint, secure = false) {
     market = marketplace(db, auth.requireRole),
     social = community(db);
   const agent = aiAgent(db, env, checkpoint),
+    travel = bookings(db, env, checkpoint, agent),
     admin = partners(db, agent),
     listing = profiles(db, agent);
   const routeCheck = amap(db, env.AMAP_WEB_SERVICE_KEY, checkpoint);
@@ -20,7 +22,18 @@ export function application(db, env, checkpoint, secure = false) {
     "; Path=/; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
   async function dispatch(route, d, token, header) {
     if (route === "capabilities")
-      return { ...agent.state, amap: !!env.AMAP_WEB_SERVICE_KEY };
+      return {
+        ...agent.state,
+        stays: !!env.DUFFEL_ACCESS_TOKEN && env.DUFFEL_STAYS === "1",
+        amap: !!env.AMAP_WEB_SERVICE_KEY,
+      };
+    if (route === "travel")
+      return travel(
+        d,
+        ["search", "click"].includes(d.action) || !token
+          ? null
+          : auth.requireRole(token),
+      );
     if (route === "profiles")
       return listing(d.action === "public" ? null : auth.requireRole(token), d);
     if (route === "browse") return market.browse(d.area, d.languages);
@@ -49,7 +62,7 @@ export function application(db, env, checkpoint, secure = false) {
     if (route === "partners") return admin(user, d);
     if (["trips", "chat", "board", "buddy"].includes(route))
       return social.action(user, route, d);
-    if (["suggest", "translate", "order"].includes(route))
+    if (["package", "suggest", "translate", "order"].includes(route))
       return agent.run(user, route, d);
     if (route === "draft") {
       auth.requireRole(token, "merchant");

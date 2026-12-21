@@ -1,6 +1,6 @@
 {
   "id": "/",
-  "name": "jetgo · Travel China",
+  "name": "jetgo · Travel companion",
   "short_name": "jetgo",
   "start_url": "/",
   "scope": "/",
@@ -20,6 +20,7 @@
     }
   ],
   "shortcuts": [
+    { "name": "Book", "url": "/#book" },
     {
       "name": "Trip",
       "url": "/#trip"

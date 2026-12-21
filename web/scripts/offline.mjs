@@ -4,6 +4,7 @@ const root = "dist/client";
 const files = [
   "/",
   "/index.html",
+  "/india.webp",
   "/jetgo-192.png",
   "/jetgo-512.png",
   "/manifest.webmanifest",

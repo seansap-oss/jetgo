@@ -383,6 +383,7 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
   );
 }
 export function Planner({
+  onBook,
   state,
   setState,
   user,
@@ -521,6 +522,11 @@ export function Planner({
           </h1>
         </div>
         <div className="chips">
+          {!problem && (
+            <button className="quiet" onClick={() => onBook(t)}>
+              Find hotels
+            </button>
+          )}
           {!problem && <RouteTabs map={map} setMap={setMap} />}
           <button
             disabled={!!problem}

@@ -75,6 +75,9 @@ export function aiAgent(
         "Translate " +
         direction +
         ". Output only the translation, no explanation.";
+    } else if (route === "package") {
+      task =
+        "Suggest a compact independent itinerary for this journey, in the traveler’s language. Use short day headings, local transport and meal ideas. No invented schedules, prices, reservations, availability or entry rules. Stay under 800 characters.";
     } else if (route === "describe") {
       task =
         "Draft a welcoming factual business description in the supplied language, using only the facts in the brief. No invented details, addresses, prices or benefits. Output plain text under 350 characters.";

@@ -35,7 +35,10 @@ import { Talk } from "./Talk";
 import { Community } from "./Community";
 import { defaults } from "../../modules/journey/plan.mjs";
 import "./journey.css";
+const Book = React.lazy(() => import("./Book"));
+const Earnings = React.lazy(() => import("./Earnings"));
 const pages = [
+  "Book",
   "Trip",
   "Translate",
   "Explore",
@@ -259,6 +262,7 @@ function Offer({ o, open, speak, save, saved, booked }) {
   );
 }
 export function App() {
+  const [booking, setBooking] = useState(null);
   const [page, setPage] = useState(currentPage),
     [state, setState] = useState(() => ({
       trip: {
@@ -394,6 +398,7 @@ export function App() {
       return;
     }
     if (pages.includes(name)) {
+      if (name === "Book" && page !== "Book") setBooking(null);
       go(name);
       return;
     }
@@ -510,8 +515,17 @@ export function App() {
         </div>
       )}
       {page !== "Explore" && !sheet && msg && <p role="alert">{msg}</p>}
+      {page === "Book" && (
+        <React.Suspense fallback={<main>Loading travel search…</main>}>
+          <Book {...{ user, open, features, booking, langs }} />
+        </React.Suspense>
+      )}
       {page === "Trip" && (
         <Planner
+          onBook={(t) => {
+            setBooking(t);
+            go("Book");
+          }}
           {...{ state, setState, user, go, open, features, lang, setLang }}
         />
       )}
@@ -711,7 +725,9 @@ export function App() {
                 business={next === "Business profile"}
                 done={async (u) => {
                   await refresh();
-                  show(u.role === "traveler" ? next || "Account" : "Account");
+                  if (page === "Book" && !next) open("");
+                  else
+                    show(u.role === "traveler" ? next || "Account" : "Account");
                   resume("");
                 }}
               />
@@ -751,6 +767,9 @@ export function App() {
                   {user.user.role === "reviewer" && (
                     <>
                       <ProfileReviews />
+                      <React.Suspense fallback={null}>
+                        <Earnings />
+                      </React.Suspense>
                       <PartnerDesk />
                     </>
                   )}

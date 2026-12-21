@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
   List,
+  AirplaneTilt,
   Globe,
   CaretDown,
   Compass,
@@ -22,10 +23,10 @@ import { languages } from "./shared";
 import { fmt } from "../../modules/journey/plan.mjs";
 const tabs = [
   ["Explore", Compass],
+  ["Book", AirplaneTilt],
   ["Trip", MapTrifold],
   ["Translate", Translate],
   ["Community", UsersThree],
-  ["Saved", BookmarkSimple],
 ];
 export function Navigation({ page, open, langs, account, sheet }) {
   const [expand, show] = useState(false),
@@ -62,12 +63,9 @@ export function Navigation({ page, open, langs, account, sheet }) {
         <nav aria-label="Primary">
           {tabs.map(([n, Icon]) => {
             const active =
-              n === "Saved"
-                ? sheet === "Saved"
-                : sheet !== "Saved" &&
-                  (page === n ||
-                    (n === "Explore" &&
-                      ["Businesses", "Offers"].includes(page)));
+              !sheet &&
+              (n === page ||
+                (n === "Explore" && ["Businesses", "Offers"].includes(page)));
             if (n !== "Explore")
               return (
                 <button
@@ -146,6 +144,8 @@ export function Menu({ open, account }) {
     <div className="burgerList">
       {[
         ["Explore", "Explore China", Compass],
+        ["Book", "Travel search & history", AirplaneTilt],
+        ["Saved", "Saved places & offers", BookmarkSimple],
         ["Businesses", "Local businesses", Storefront],
         ["Offers", "Local offers", Ticket],
         ["Offer alerts", "Offer alerts", Bell],

@@ -2,6 +2,10 @@
 
 A China travel planning and translation pilot with a bilingual destination directory, opt-in offers, city rooms, private trip plans and a partner desk. This release is for testing with fictional accounts. No payments, external messages or real reservations are processed.
 
+## Booking pilot
+
+Open [Book](https://jetgo.vercel.app/#book) for India and international travel searches. See the [readiness report](LAUNCH-READINESS.md) for configuration, test coverage and the commercial launch checklist. The airport selector uses a snapshot of public-domain [OurAirports data](https://ourairports.com/data/). The airport file contains municipality, name, country code, latitude and longitude by IATA code. A scheduled-service flag is a directory filter and cannot guarantee flights on a selected date.
+
 ## Local development
 
 Use Node 24 and run npm ci in both the root and web directories, npm test, npm run build and npm start. The loopback server runs on port 4388. Local SQLite, logs, demo credentials, QA captures and Vercel control files are excluded from Git. Staff access is provisioned separately from public traveler registration.

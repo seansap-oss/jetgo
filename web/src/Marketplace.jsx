@@ -701,6 +701,14 @@ export function App() {
       )}
       {page === "Explore" && !example && (
         <>
+          <Ticker
+            key={"ticker-" + city}
+            feed={feed}
+            visit={(id) => {
+              go("Businesses");
+              inspect(id);
+            }}
+          />
           <Hero
             campaigns={feed.hero}
             key={area}
@@ -727,14 +735,6 @@ export function App() {
             }}
           />
           <main>
-            <Ticker
-              key={"ticker-" + city}
-              feed={feed}
-              visit={(id) => {
-                go("Businesses");
-                inspect(id);
-              }}
-            />
             <Discover
               visit={(id) => {
                 go("Businesses");

@@ -18,11 +18,11 @@ const defaults = {
   videos: [],
   ticker: true,
   speed: 5,
-  background: "#ffe4c3",
-  color: "#662a07",
+  background: "#073f35",
+  color: "#ffffff",
   emoji: "🔔",
   hidden: [],
-  style: "Rounded",
+  style: "Square",
 };
 export function campaigns(city, config) {
   const options = { ...defaults, ...config?.options };

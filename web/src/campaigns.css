@@ -11,12 +11,20 @@
   min-height: 42px;
   font-weight: 750;
 }
+.jetHeader + .jgTicker {
+  padding-inline: max(12px, calc((100% - 1540px) / 2));
+  font-size: clamp(14px, 1.15vw, 17px);
+}
 .jgTicker a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-block: 7px;
   color: inherit;
   text-decoration: none;
   flex: 1;
 }
 .jgTicker button {
+  color: inherit;
   min-width: 38px;
 }
 .jgFilters {

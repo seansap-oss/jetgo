@@ -13,3 +13,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 Preserve the approved three connected layouts. Keep the Explore China and Local businesses split, linked map and results, numbered day route and return, and the business storefront with a fixed five-item phone bar. Keep samples separate from live listings.
 
 Default to photo-led Simple with city search beside Simple/Full. Keep horizontal hero, draggable vertical viewer menu, and five existing tabs. Preserve manual sharing alongside installed share target.
+
+Keep the city ticker directly below the header and above the hero in both Explore layouts. Preserve admin colour choices.

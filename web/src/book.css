@@ -86,17 +86,144 @@
   align-items: center;
   gap: 14px;
 }
-.bkTabs {
+.bkTabsWrap {
+  position: relative;
   border-bottom: 1px solid #e8e3da;
+}
+.bkTabsWrap.hasOverflow .bkTabs {
+  padding-right: 46px;
+}
+.bkTabsWrap.hasOverflow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 1px;
+  width: 56px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ffffff00 0%, #ffffffe6 55%, #ffffff 100%);
+}
+.bkTabs {
   justify-content: space-between;
   overflow-x: auto;
-  scrollbar-width: thin;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   gap: 23px;
+}
+.bkTabs::-webkit-scrollbar {
+  display: none;
 }
 .bkTabs button {
   min-height: 70px;
   border-bottom: 3px solid transparent;
   font-size: clamp(15px, 1.25vw, 20px);
+  flex: 0 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.bkTabsMore {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff3e6;
+  border: 1px solid #f0cfb0;
+  color: #c74100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px #56310f1a;
+}
+.bkTabsMore:hover {
+  background: #ffe4c8;
+  color: #a93600;
+}
+.bkModeBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #17213270;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+.bkModeDialog {
+  width: 100%;
+  max-width: 460px;
+  background: white;
+  border-radius: 22px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 20px 50px #17213240;
+  border: 1px solid var(--line);
+}
+.bkModeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.bkModeHead h3 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.bkModeHead button {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: #f6f4ef;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bkModeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.bkModeGrid button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start;
+  padding: 14px 16px;
+  min-height: 54px;
+  border-radius: 14px;
+  background: #fbf8f3;
+  border: 1px solid #ece6dc;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.bkModeGrid button[aria-pressed="true"] {
+  background: #fff1e4;
+  border-color: var(--accent);
+  color: #c74100;
+}
+.bkModeGrid svg {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+@media (min-width: 600px) {
+  .bkModeBackdrop {
+    align-items: center;
+  }
+  .bkModeGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .bkTabs button[aria-pressed="true"] {
   color: #c74100;
@@ -253,12 +380,74 @@
   letter-spacing: -0.04em;
   margin-bottom: 14px;
 }
-.bkPopular > div {
+.bkPopularHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.bkPopularHead h2 {
+  margin-bottom: 0;
+}
+.bkCountries {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.bkCountries::-webkit-scrollbar {
+  display: none;
+}
+.bkCountries button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #f5efe6;
+  border: 1px solid #e8dfd2;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bkCountries button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.bkCountryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #fff7ec;
+  border: 1px solid #f2dfc6;
+  font-size: 14px;
+  color: #5b3b1e;
+}
+.bkCountryBar button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid #e7cbb0;
+  color: #c74100;
+  font-size: 13px;
+  font-weight: 700;
+}
+.bkPopular .bkRouteGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
-.bkPopular button {
+.bkPopular .bkRouteGrid button {
   background: #fce7cf;
   border-radius: 16px;
   text-align: left;
@@ -266,13 +455,13 @@
   padding: 22px;
   font-size: clamp(16px, 1.5vw, 21px);
 }
-.bkPopular button:nth-child(2) {
+.bkPopular .bkRouteGrid button:nth-child(3n + 2) {
   background: #ddefea;
 }
-.bkPopular button:nth-child(3) {
+.bkPopular .bkRouteGrid button:nth-child(3n + 3) {
   background: #e5edf7;
 }
-.bkPopular button > svg {
+.bkPopular .bkRouteGrid button > svg {
   font-size: 1.6em;
   opacity: 0.68;
 }
@@ -345,10 +534,10 @@
   .bkHero p {
     max-width: 17em;
   }
-  .bkPopular button {
+  .bkPopular .bkRouteGrid button {
     padding: 16px;
   }
-  .bkPopular button > svg {
+  .bkPopular .bkRouteGrid button > svg {
     display: none;
   }
 }
@@ -461,11 +650,11 @@
   .bkPopular {
     padding: 5px;
   }
-  .bkPopular > div {
+  .bkPopular .bkRouteGrid {
     grid-template-columns: 1fr;
     gap: 9px;
   }
-  .bkPopular button > svg {
+  .bkPopular .bkRouteGrid button > svg {
     display: block;
   }
   .bkPopular small {

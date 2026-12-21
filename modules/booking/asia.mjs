@@ -1,0 +1,95 @@
+export const asiaCountries = [
+  {
+    code: "CN",
+    name: "China",
+    currency: "CNY",
+    esim: "china",
+    cities: ["Shanghai", "Beijing", "Chengdu", "Xi'an", "Guangzhou", "Hangzhou", "Kunming", "Shenzhen"],
+    hubs: ["PVG", "PEK", "TFU", "CAN", "SZX", "KMG"],
+    note: "Mainland China · Rail, stays, flights & eSIM",
+  },
+  {
+    code: "IN",
+    name: "India",
+    currency: "INR",
+    esim: "india",
+    cities: ["Delhi", "Mumbai", "Bengaluru", "Kolkata", "Chennai", "Hyderabad", "Goa", "Imphal"],
+    hubs: ["DEL", "BOM", "BLR", "CCU", "MAA", "HYD", "GOI", "IMF"],
+    note: "India · Rail, buses, stays, flights & eSIM",
+  },
+  {
+    code: "TH",
+    name: "Thailand",
+    currency: "THB",
+    esim: "thailand",
+    cities: ["Bangkok", "Chiang Mai", "Phuket", "Krabi", "Pattaya", "Ayutthaya", "Koh Samui", "Chiang Rai"],
+    hubs: ["BKK", "DMK", "CNX", "HKT", "KBV", "USM"],
+    note: "Thailand · 33 airports, 12Go buses/trains, stays & eSIM",
+  },
+  {
+    code: "VN",
+    name: "Vietnam",
+    currency: "VND",
+    esim: "vietnam",
+    cities: ["Ho Chi Minh City", "Hanoi", "Da Nang", "Hoi An", "Nha Trang", "Phu Quoc", "Hue", "Da Lat"],
+    hubs: ["SGN", "HAN", "DAD", "CXR", "PQC", "HUI"],
+    note: "Vietnam · 22 airports, 12Go buses/trains, stays & eSIM",
+  },
+  {
+    code: "JP",
+    name: "Japan",
+    currency: "JPY",
+    esim: "japan",
+    cities: ["Tokyo", "Osaka", "Kyoto", "Sapporo", "Fukuoka", "Okinawa", "Hiroshima", "Nagoya"],
+    hubs: ["HND", "NRT", "KIX", "CTS", "FUK", "OKA"],
+    note: "Japan · 83 airports, stays, activities & eSIM",
+  },
+  {
+    code: "KH",
+    name: "Cambodia",
+    currency: "KHR",
+    esim: "cambodia",
+    cities: ["Siem Reap", "Phnom Penh", "Sihanoukville", "Kampot", "Battambang"],
+    hubs: ["SAI", "PNH", "KOS"],
+    note: "Cambodia · Flights, 12Go buses/transfers, stays & eSIM",
+  },
+  {
+    code: "LA",
+    name: "Laos",
+    currency: "LAK",
+    esim: "laos",
+    cities: ["Luang Prabang", "Vientiane", "Vang Vieng", "Pakse", "Nong Khiaw"],
+    hubs: ["VTE", "LPQ", "PKZ"],
+    note: "Laos · China-Laos rail links, flights, stays & eSIM",
+  },
+];
+
+export const asiaDestinationNames = [
+  ...new Set(
+    asiaCountries
+      .filter((c) => c.code !== "CN")
+      .flatMap((c) => c.cities),
+  ),
+];
+
+export const asiaRoutes = [
+  ["Shanghai", "Kunming", "PVG", "KMG", "China"],
+  ["Beijing", "Shenzhen", "PEK", "SZX", "China"],
+  ["Chengdu", "Guangzhou", "TFU", "CAN", "China"],
+  ["Imphal", "Delhi", "IMF", "DEL", "India"],
+  ["Mumbai", "Dubai", "BOM", "DXB", "India"],
+  ["Bengaluru", "Bangkok", "BLR", "BKK", "India"],
+  ["Bangkok", "Chiang Mai", "BKK", "CNX", "Thailand"],
+  ["Bangkok", "Phuket", "BKK", "HKT", "Thailand"],
+  ["Shanghai", "Bangkok", "PVG", "BKK", "Thailand"],
+  ["Ho Chi Minh City", "Hanoi", "SGN", "HAN", "Vietnam"],
+  ["Hanoi", "Da Nang", "HAN", "DAD", "Vietnam"],
+  ["Bangkok", "Ho Chi Minh City", "BKK", "SGN", "Vietnam"],
+  ["Tokyo", "Osaka", "HND", "KIX", "Japan"],
+  ["Tokyo", "Sapporo", "NRT", "CTS", "Japan"],
+  ["Shanghai", "Tokyo", "PVG", "NRT", "Japan"],
+  ["Bangkok", "Siem Reap", "BKK", "SAI", "Cambodia"],
+  ["Phnom Penh", "Siem Reap", "PNH", "SAI", "Cambodia"],
+  ["Vientiane", "Luang Prabang", "VTE", "LPQ", "Laos"],
+  ["Bangkok", "Vientiane", "BKK", "VTE", "Laos"],
+];

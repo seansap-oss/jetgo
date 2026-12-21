@@ -294,7 +294,15 @@ export function links(q, env = {}) {
       add(
         "Airalo",
         "https://www.airalo.com/" +
-          (["india", "china"].includes(q.to.toLowerCase())
+          ([
+            "india",
+            "china",
+            "thailand",
+            "vietnam",
+            "japan",
+            "cambodia",
+            "laos",
+          ].includes(q.to.toLowerCase())
             ? q.to.toLowerCase() + "-esim"
             : ""),
         "Confirm country, device compatibility and validity.",

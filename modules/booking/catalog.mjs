@@ -10,6 +10,10 @@ export const currencies = [
   "AED",
   "SGD",
   "THB",
+  "JPY",
+  "VND",
+  "KHR",
+  "LAK",
   "CAD",
 ];
 export const cabins = ["economy", "premium_economy", "business", "first"];

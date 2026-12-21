@@ -17,6 +17,8 @@ import {
   Plus,
   Sparkle,
   ClockCounterClockwise,
+  CaretRight,
+  X,
 } from "@phosphor-icons/react";
 import {
   airports,
@@ -27,6 +29,11 @@ import {
   summary,
   dayAfter,
 } from "../../modules/booking/catalog.mjs";
+import {
+  asiaCountries,
+  asiaDestinationNames,
+  asiaRoutes,
+} from "../../modules/booking/asia.mjs";
 import { api, languages } from "./shared";
 import "./book.css";
 const icons = [AirplaneTilt, Bed, Train, Bus, Car, Ticket, SimCard];
@@ -61,6 +68,20 @@ const hubs = [
   "GOI",
   "DXB",
   "PVG",
+  "PEK",
+  "BKK",
+  "CNX",
+  "HKT",
+  "SGN",
+  "HAN",
+  "DAD",
+  "HND",
+  "NRT",
+  "KIX",
+  "SAI",
+  "PNH",
+  "VTE",
+  "LPQ",
 ];
 function Airport({ label, value, onChange, optional }) {
   const [expanded, set] = useState(false),
@@ -208,13 +229,17 @@ function outbound(provider, query) {
     }),
   }).catch(() => {});
 }
-const prompts = [
-  ["Shanghai", "Kunming", "PVG", "KMG"],
-  ["Beijing", "Shenzhen", "PEK", "SZX"],
-  ["Chengdu", "Guangzhou", "TFU", "CAN"],
-  ["Imphal", "Delhi", "IMF", "DEL"],
-  ["Mumbai", "Dubai", "BOM", "DXB"],
-  ["Bengaluru", "Bangkok", "BLR", "BKK"],
+const allDestinations = [...new Set([...cityNames, ...asiaDestinationNames])];
+const featuredRoutes = [
+  asiaRoutes[0],
+  asiaRoutes[1],
+  asiaRoutes[3],
+  asiaRoutes[6],
+  asiaRoutes[9],
+  asiaRoutes[12],
+  asiaRoutes[15],
+  asiaRoutes[17],
+  asiaRoutes[5],
 ];
 export default function Book({
   user,
@@ -234,10 +259,15 @@ export default function Book({
     [items, save] = useState([]),
     [prices, price] = useState(null),
     [advice, plan] = useState(""),
-    [brief, edit] = useState("");
+    [brief, edit] = useState(""),
+    [modesOpen, setModesOpen] = useState(false),
+    [tabsOverflow, setTabsOverflow] = useState(false),
+    [countryFilter, setCountryFilter] = useState("All Asia");
   const form = useRef(),
     results = useRef(),
     history = useRef(),
+    tabsRef = useRef(),
+    tabRefs = useRef([]),
     owner = user?.user?.id;
   const p = q.product,
     flight = p === "Flights",
@@ -336,7 +366,7 @@ export default function Book({
           required
           maxLength="72"
           list={
-            rail ? "bkStations" : p === "eSIM" ? undefined : "cnDestinations"
+            rail ? "bkStations" : p === "eSIM" ? "esimCountries" : "cnDestinations"
           }
           value={q[key]}
           onFocus={(e) => e.target.select()}
@@ -375,43 +405,108 @@ export default function Book({
       jump(results);
     });
   }
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const measure = () =>
+      setTabsOverflow(el.scrollWidth > el.clientWidth + 2);
+    measure();
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(measure)
+        : null;
+    if (ro) ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+  useEffect(() => {
+    const idx = products.indexOf(p);
+    const btn = tabRefs.current[idx];
+    if (btn && tabsRef.current) {
+      btn.scrollIntoView({
+        behavior: "smooth",
+        inline: "nearest",
+        block: "nearest",
+      });
+    }
+  }, [p]);
+  useEffect(() => {
+    if (!modesOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setModesOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [modesOpen]);
+  const visibleRoutes =
+    countryFilter === "All Asia"
+      ? featuredRoutes
+      : asiaRoutes.filter((r) => r[4] === countryFilter);
+  const selectedCountry = asiaCountries.find((c) => c.name === countryFilter);
   const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   const text = result ? summary(result.query) : "";
   return (
     <main className="bookPage">
       <section className="bkHero chinaArt">
         <div>
-          <span>CHINA & BEYOND</span>
+          <span>CHINA, ASIA & BEYOND</span>
           <h1>
             Where <em>next?</em>
           </h1>
-          <p>Find a room, a local ride or your next train.</p>
+          <p>Find a room, a local ride or your next train across Asia.</p>
         </div>
       </section>
       <form className="bkPanel" ref={form} onSubmit={look}>
         <fieldset disabled={busy}>
           <datalist id="cnDestinations">
-            {cityNames.map((n) => (
+            {allDestinations.map((n) => (
               <option key={n} value={n} />
             ))}
           </datalist>
-          <div className="bkTabs">
-            {products.map((name, i) => {
-              const Icon = icons[i];
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={p === name}
-                  onClick={() => {
-                    if (p !== name) pick(name);
-                  }}
-                >
-                  <Icon weight={p === name ? "fill" : "regular"} />
-                  {name}
-                </button>
-              );
-            })}
+          <datalist id="esimCountries">
+            {asiaCountries.map((c) => (
+              <option key={c.code} value={c.name} />
+            ))}
+          </datalist>
+          <div className={tabsOverflow ? "bkTabsWrap hasOverflow" : "bkTabsWrap"}>
+            <div className="bkTabs" ref={tabsRef} role="tablist" aria-label="Booking options">
+              {products.map((name, i) => {
+                const Icon = icons[i];
+                return (
+                  <button
+                    key={name}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={p === name}
+                    aria-pressed={p === name}
+                    onClick={() => {
+                      if (p !== name) pick(name);
+                    }}
+                  >
+                    <Icon weight={p === name ? "fill" : "regular"} />
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
+            {tabsOverflow && (
+              <button
+                type="button"
+                className="bkTabsMore"
+                aria-label="Show all booking options"
+                aria-expanded={modesOpen}
+                aria-haspopup="dialog"
+                onClick={() => setModesOpen(true)}
+              >
+                <CaretRight weight="bold" />
+              </button>
+            )}
           </div>
           <div className="bkBar">
             {flight ? (
@@ -799,12 +894,46 @@ export default function Book({
         </section>
       ) : (
         <section className="bkPopular">
-          <h2>Routes to explore</h2>
-          <div>
-            {prompts.map(([a, b, from, to], i) => (
+          <div className="bkPopularHead">
+            <h2>Routes to explore</h2>
+            <div className="bkCountries" role="tablist" aria-label="Filter routes by country">
+              {["All Asia", ...asiaCountries.map((c) => c.name)].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  role="tab"
+                  aria-selected={countryFilter === name}
+                  aria-pressed={countryFilter === name}
+                  onClick={() => setCountryFilter(name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+          {selectedCountry && (
+            <div className="bkCountryBar">
+              <span>{selectedCountry.note}</span>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  pick("eSIM", {
+                    to: selectedCountry.name,
+                    currency: selectedCountry.currency,
+                  });
+                  jump(form);
+                }}
+              >
+                {selectedCountry.name} eSIM <ArrowRight />
+              </button>
+            </div>
+          )}
+          <div className="bkRouteGrid">
+            {visibleRoutes.map(([a, b, from, to, country]) => (
               <button
                 disabled={busy}
-                key={a}
+                key={from + "-" + to}
                 onClick={() => {
                   pick("Flights", {
                     legs: [{ from, to, date: dayAfter(today(), 7) }],
@@ -814,7 +943,7 @@ export default function Book({
               >
                 <span>
                   <small>
-                    {from} · {to}
+                    {country} · {from} · {to}
                   </small>
                   {a} <ArrowRight /> {b}
                 </span>
@@ -823,6 +952,53 @@ export default function Book({
             ))}
           </div>
         </section>
+      )}
+      {modesOpen && (
+        <div
+          className="bkModeBackdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModesOpen(false);
+          }}
+        >
+          <div
+            className="bkModeDialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="All booking options"
+          >
+            <div className="bkModeHead">
+              <h3>All booking options</h3>
+              <button
+                type="button"
+                aria-label="Close booking options"
+                onClick={() => setModesOpen(false)}
+              >
+                <X weight="bold" />
+              </button>
+            </div>
+            <div className="bkModeGrid">
+              {products.map((name, i) => {
+                const Icon = icons[i];
+                const active = p === name;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (p !== name) pick(name);
+                      setModesOpen(false);
+                    }}
+                  >
+                    <Icon weight={active ? "fill" : "regular"} />
+                    <span>{name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       )}
       {owner && (
         <section className="bkResults" ref={history}>

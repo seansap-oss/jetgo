@@ -334,6 +334,12 @@ export function PartnerDesk() {
         {field("category", "Category", [
           "Hotel",
           "Agency",
+          "Hostel",
+          "SIM",
+          "Entertainment",
+          "Guide",
+          "Wellness",
+          "Café",
           "Restaurant",
           "Shopping",
           "Transport",

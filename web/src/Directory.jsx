@@ -1,3 +1,4 @@
+import { Contact } from "./Stay";
 import React, { useEffect, useState, useRef } from "react";
 import {
   MapTrifold,
@@ -108,6 +109,7 @@ export function CitySearch({ city, chooseArea, open }) {
   );
 }
 export function Place({
+  onThread,
   p,
   onBack,
   save,
@@ -220,6 +222,9 @@ export function Place({
               name={p.guide ? p.name : p.address + " " + p.name}
             />
           </div>
+          {!p.sample && !p.guide && (
+            <Contact {...{ p, user, open, onThread }} />
+          )}
           {coupon && (
             <button className="coupon" onClick={() => open("Reserve", coupon)}>
               <Ticket />

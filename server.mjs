@@ -60,6 +60,8 @@ const mime = {
   ".css": "text/css",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4",
   ".webp": "image/webp",
   ".webmanifest": "application/manifest+json",
 };
@@ -73,14 +75,14 @@ createServer(async (req, res) => {
   );
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' https://res.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; connect-src 'self' https://api.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'",
   );
   const url = req.url.split("?")[0];
   if (req.headers.host !== host) return res.writeHead(403).end();
   if (req.method === "GET") {
     const file = url === "/" ? "/index.html" : url;
     if (
-      !/^\/(?:assets\/)?[\w.-]+\.(?:html|css|js|woff2|png|webp|webmanifest)$/.test(
+      !/^\/(?:assets\/)?[\w.-]+\.(?:html|css|js|woff2|png|webp|mp3|mp4|webmanifest)$/.test(
         file,
       )
     )

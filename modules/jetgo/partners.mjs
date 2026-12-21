@@ -16,6 +16,32 @@ export function partners(db, agent) {
     check(user.role === "reviewer", "Admin access required");
     const find = (id) =>
       db.prepare("SELECT * FROM partners WHERE id=?").get(field(id));
+    if (d.action === "groupDraft") {
+      check(
+        Array.isArray(d.ids) &&
+          d.ids.length > 0 &&
+          d.ids.length <= 20 &&
+          d.consent === true,
+        "Check audience",
+      );
+      const rows = d.ids.map(find);
+      check(
+        rows.every(
+          (x) => x?.consent === "Opted in" && x.stage !== "Do not contact",
+        ),
+        "Review contact permissions",
+      );
+      const categories = [...new Set(rows.map((x) => x.category))].join(", ");
+      const cities = [...new Set(rows.map((x) => areaLabels[x.area]))];
+      return agent.run(user, "partner", {
+        consent: true,
+        text:
+          "Shared invitation, no names. Offer a free jetgo business profile and multilingual enquiries. Ask for eligible rates and coupon terms. Industries " +
+          categories +
+          ". Region " +
+          (cities.length === 1 ? cities[0] : "China"),
+      });
+    }
     if (d.action === "draft") {
       const row = find(d.id);
       check(
@@ -48,6 +74,12 @@ export function partners(db, agent) {
           [
             "Hotel",
             "Agency",
+            "Hostel",
+            "SIM",
+            "Entertainment",
+            "Guide",
+            "Wellness",
+            "Café",
             "Restaurant",
             "Shopping",
             "Transport",

@@ -37,7 +37,14 @@ import { defaults } from "../../modules/journey/plan.mjs";
 import "./journey.css";
 const Book = React.lazy(() => import("./Book"));
 const Earnings = React.lazy(() => import("./Earnings"));
+const Portal = React.lazy(() => import("./Portal"));
 const pages = [
+  "China",
+  "Business",
+  "Personal",
+  "Admin",
+  "Library",
+  "Inbox",
   "Book",
   "Trip",
   "Translate",
@@ -262,7 +269,16 @@ function Offer({ o, open, speak, save, saved, booked }) {
   );
 }
 export function App() {
-  const [booking, setBooking] = useState(null);
+  const [booking, setBooking] = useState(null),
+    [conversation, thread] = useState(null);
+  const onThread = (r) => {
+    thread({ ...r, owner: user.user.id });
+    go("Inbox");
+  };
+  const bookChina = (city, product = "Hotels", from) => {
+    setBooking({ city, product, from });
+    go("Book");
+  };
   const [page, setPage] = useState(currentPage),
     [state, setState] = useState(() => ({
       trip: {
@@ -398,6 +414,7 @@ export function App() {
       return;
     }
     if (pages.includes(name)) {
+      if (name === "Inbox") thread(null);
       if (name === "Book" && page !== "Book") setBooking(null);
       go(name);
       return;
@@ -478,8 +495,35 @@ export function App() {
   return (
     <>
       <Navigation {...{ page, open, langs, account, sheet }} />
+      {["China", "Business", "Personal", "Admin", "Library", "Inbox"].includes(
+        page,
+      ) && (
+        <React.Suspense fallback={<main>Loading…</main>}>
+          <Portal
+            key={page + (user?.user?.id || "guest")}
+            initial={
+              conversation?.owner === user?.user?.id ? conversation : null
+            }
+            {...{
+              page,
+              open,
+              city,
+              chooseArea,
+              bookChina,
+              profiles: localProfiles,
+              user,
+              features,
+              lang,
+              setLang,
+              langs,
+              onThread,
+            }}
+          />
+        </React.Suspense>
+      )}
       {page === "Businesses" && (
         <Directory
+          onThread={onThread}
           {...{
             city,
             chooseArea,
@@ -517,7 +561,7 @@ export function App() {
       {page !== "Explore" && !sheet && msg && <p role="alert">{msg}</p>}
       {page === "Book" && (
         <React.Suspense fallback={<main>Loading travel search…</main>}>
-          <Book {...{ user, open, features, booking, langs }} />
+          <Book {...{ user, open, features, booking, langs, city, onThread }} />
         </React.Suspense>
       )}
       {page === "Trip" && (
@@ -571,6 +615,13 @@ export function App() {
                 <Bell />
                 Alerts {user?.inbox?.length || ""}
               </button>
+            </div>
+            <div className="cnShort">
+              <button onClick={() => open("China")}>
+                China arrivals & borders →
+              </button>
+              <button onClick={() => bookChina(city)}>Stay in {city}</button>
+              <button onClick={() => open("Library")}>Offline Mandarin</button>
             </div>
             <ChinaGuide
               {...{ city, chooseArea, open }}
@@ -711,7 +762,12 @@ export function App() {
       )}
       {sheet && (
         <Sheet key={sheet} title={sheet} close={() => open("")}>
-          {sheet === "Menu" && <Menu {...{ open, account }} />}
+          {sheet === "Menu" && (
+            <Menu
+              admin={user?.user?.role === "reviewer"}
+              {...{ open, account }}
+            />
+          )}
           {sheet === "Offline trip" && <Offline />}
           {sheet === "Business profile" && user && (
             <ProfileEditor {...{ city, features }} />
@@ -725,7 +781,18 @@ export function App() {
                 business={next === "Business profile"}
                 done={async (u) => {
                   await refresh();
-                  if (page === "Book" && !next) open("");
+                  if (
+                    [
+                      "Book",
+                      "Inbox",
+                      "China",
+                      "Business",
+                      "Admin",
+                      "Personal",
+                    ].includes(page) &&
+                    !next
+                  )
+                    open("");
                   else
                     show(u.role === "traveler" ? next || "Account" : "Account");
                   resume("");
@@ -746,6 +813,16 @@ export function App() {
               <p>
                 Signed in as <b>{user.user.handle}</b> · {user.user.role}
               </p>
+              <div className="cnTools">
+                <button onClick={() => open("Personal")}>Personal</button>
+                <button onClick={() => open("Business")}>Business</button>
+                <button onClick={() => open("Inbox")}>Messages & stays</button>
+                {user.user.role === "reviewer" && (
+                  <button className="primary" onClick={() => open("Admin")}>
+                    Admin workspace
+                  </button>
+                )}
+              </div>
               {user.user.role !== "reviewer" && (
                 <button
                   className="plain"

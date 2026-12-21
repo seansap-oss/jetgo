@@ -1,3 +1,5 @@
+import { Contact } from "./Stay";
+import { cityNames } from "../../modules/journey/china.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import {
   AirplaneTilt,
@@ -161,16 +163,14 @@ function fresh(product, seed) {
   return {
     product,
     date,
-    from: product === "Trains" ? "NDLS" : "Delhi",
-    to:
-      seed?.city ||
-      (product === "Trains" ? "JP" : product === "eSIM" ? "India" : "Jaipur"),
+    from: seed?.from || (seed?.city === "Beijing" ? "Shanghai" : "Beijing"),
+    to: product === "eSIM" ? "China" : seed?.city || "Shanghai",
     end: seed?.end > date ? seed.end : dayAfter(date, 3),
-    currency: seed ? "CNY" : "INR",
+    currency: "CNY",
     adults: 1,
     rooms: 1,
     cabin: "economy",
-    legs: [{ from: "DEL", to: "BOM", date }],
+    legs: [{ from: "PEK", to: "SHA", date }],
   };
 }
 function Choice({ label, value, choices, onChange }) {
@@ -208,13 +208,24 @@ function outbound(provider, query) {
   }).catch(() => {});
 }
 const prompts = [
+  ["Shanghai", "Kunming", "PVG", "KMG"],
+  ["Beijing", "Shenzhen", "PEK", "SZX"],
+  ["Chengdu", "Guangzhou", "TFU", "CAN"],
   ["Imphal", "Delhi", "IMF", "DEL"],
   ["Mumbai", "Dubai", "BOM", "DXB"],
   ["Bengaluru", "Bangkok", "BLR", "BKK"],
 ];
-export default function Book({ user, open, features, booking, langs }) {
+export default function Book({
+  user,
+  open,
+  features,
+  booking,
+  langs,
+  city,
+  onThread,
+}) {
   const [q, set] = useState(() =>
-      fresh(booking ? "Hotels" : "Flights", booking),
+      fresh(booking?.product || "Hotels", booking || { city }),
     ),
     [result, show] = useState(null),
     [busy, wait] = useState(false),
@@ -232,6 +243,23 @@ export default function Book({ user, open, features, booking, langs }) {
     hotel = p === "Hotels",
     rail = p === "Trains",
     multi = q.legs?.length > 1;
+  const [local, list] = useState(null);
+  useEffect(() => {
+    let active = true;
+    list(null);
+    if (result && hotel && cityNames.includes(result.query.to))
+      api("profiles", { action: "public", city: result.query.to })
+        .then((rows) => {
+          if (active)
+            list(
+              rows.filter((r) => ["hotel", "hostel", "bnb"].includes(r.type)),
+            );
+        })
+        .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [result]);
   const mode = multi ? "Multi-city" : q.end !== "" ? "Round trip" : "One way";
   const jump = (ref) =>
     requestAnimationFrame(() =>
@@ -278,7 +306,7 @@ export default function Book({ user, open, features, booking, langs }) {
   }
   function pick(product, params = {}) {
     change({
-      ...fresh(product),
+      ...fresh(product, { city }),
       adults: q.adults,
       currency: q.currency,
       near: "",
@@ -306,7 +334,9 @@ export default function Book({ user, open, features, booking, langs }) {
         <input
           required
           maxLength="72"
-          list={rail ? "bkStations" : undefined}
+          list={
+            rail ? "bkStations" : p === "eSIM" ? undefined : "cnDestinations"
+          }
           value={q[key]}
           onFocus={(e) => e.target.select()}
           onChange={(e) =>
@@ -348,17 +378,22 @@ export default function Book({ user, open, features, booking, langs }) {
   const text = result ? summary(result.query) : "";
   return (
     <main className="bookPage">
-      <section className="bkHero">
+      <section className="bkHero chinaArt">
         <div>
-          <span>INDIA & BEYOND</span>
+          <span>CHINA & BEYOND</span>
           <h1>
             Where <em>next?</em>
           </h1>
-          <p>From a train to Jaipur to a flight across the world.</p>
+          <p>Find a room, a local ride or your next train.</p>
         </div>
       </section>
       <form className="bkPanel" ref={form} onSubmit={look}>
         <fieldset disabled={busy}>
+          <datalist id="cnDestinations">
+            {cityNames.map((n) => (
+              <option key={n} value={n} />
+            ))}
+          </datalist>
           <div className="bkTabs">
             {products.map((name, i) => {
               const Icon = icons[i];
@@ -405,7 +440,7 @@ export default function Book({ user, open, features, booking, langs }) {
             ) : (
               <strong>
                 {rail
-                  ? "Indian Railways & international routes"
+                  ? "China Railway & international routes"
                   : p === "eSIM"
                     ? "Mobile data abroad"
                     : hotel
@@ -527,6 +562,9 @@ export default function Book({ user, open, features, booking, langs }) {
           {rail && (
             <>
               <datalist id="bkStations">
+                {cityNames.map((n) => (
+                  <option key={n} value={n} />
+                ))}
                 {Object.entries(stations).map(([code, name]) => (
                   <option key={code} value={code}>
                     {name}
@@ -606,6 +644,21 @@ export default function Book({ user, open, features, booking, langs }) {
       )}
       {result ? (
         <section ref={results} className="bkResults">
+          {local?.length > 0 && (
+            <>
+              <h2>Jetgo stays · {result.query.to}</h2>
+              {local.map((p) => (
+                <article className="cnRoom" key={p.id}>
+                  <h3>{p.name}</h3>
+                  <p>{p.address}</p>
+                  <Contact
+                    {...{ p, open, user, onThread }}
+                    seed={result.query}
+                  />
+                </article>
+              ))}
+            </>
+          )}
           <h2>{p} · Choose a provider</h2>
           <strong>{text}</strong>
           <p>

@@ -1,3 +1,4 @@
+import { facilities } from "../jetgo/desk.mjs";
 import { randomUUID } from "node:crypto";
 import { check, write } from "../storage/sqlite.mjs";
 import { cityNames } from "../journey/china.mjs";
@@ -13,6 +14,7 @@ function validateProfile(d) {
     return v.trim();
   };
   const record = {
+    ...facilities(d),
     name: clean("name", 80, true),
     zh: clean("zh", 80),
     address: clean("address", 140, true),

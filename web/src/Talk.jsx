@@ -160,6 +160,9 @@ export function Talk({ features, user, open, speak, lang, setLang }) {
             {inputLanguages.length - 1} source options plus automatic detection.
             Quality varies by language.
           </p>
+          <button className="quiet" onClick={() => open("Library")}>
+            Offline Mandarin · 521 phrases
+          </button>
           {features.gemini && user?.canUpgrade && (
             <label>
               <input

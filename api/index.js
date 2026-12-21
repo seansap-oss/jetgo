@@ -1,3 +1,4 @@
+import { mediaReady } from "../modules/jetgo/media.mjs";
 import { search } from "../modules/booking/service.mjs";
 import { get, head, put } from "@vercel/blob";
 import { DatabaseSync } from "node:sqlite";
@@ -148,6 +149,7 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: "Please wait a minute." });
   if (route === "capabilities")
     return res.json({
+      media: mediaReady(process.env),
       translate: !!process.env.GROQ_API_KEY,
       ai: !!process.env.GROQ_API_KEY,
       gemini: !!process.env.GEMINI_API_KEY,
@@ -160,12 +162,10 @@ export default async function handler(req, res) {
     try {
       return res.json(search(req.body.query, process.env));
     } catch (error) {
-      return res
-        .status(400)
-        .json({
-          error:
-            error instanceof RuleError ? error.message : "Check your search.",
-        });
+      return res.status(400).json({
+        error:
+          error instanceof RuleError ? error.message : "Check your search.",
+      });
     }
   }
   if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.JETGO_ADMIN_PASSWORD)

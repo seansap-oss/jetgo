@@ -15,3 +15,5 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 if ("serviceWorker" in navigator && import.meta.env.PROD)
   navigator.serviceWorker.register("/sw.js").catch(() => {});
+
+import "./portal.css";

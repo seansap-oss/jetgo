@@ -1,5 +1,7 @@
 # jetgo
 
+See the [China pilot guide](CHINA-PILOT.md) for the current traveler, business, administration and offline workflows.
+
 A China travel planning and translation pilot with a bilingual destination directory, opt-in offers, city rooms, private trip plans and a partner desk. This release is for testing with fictional accounts. No payments, external messages or real reservations are processed.
 
 ## Booking pilot

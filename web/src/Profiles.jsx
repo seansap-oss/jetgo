@@ -1,3 +1,4 @@
+import { RoomEditor, RoomInfo } from "./Stay";
 import React, { useEffect, useState } from "react";
 import { api } from "./shared";
 import { cityNames } from "../../modules/journey/china.mjs";
@@ -8,6 +9,46 @@ export function ProfileEditor({ city, features }) {
     [record, show] = useState(),
     [msg, say] = useState(""),
     [busy, wait] = useState(false);
+  async function upload(file, kind) {
+    if (!file) return;
+    const image = kind === "image";
+    if (file.size > (image ? 5 : 20) * 1048576)
+      return say("Choose an image under 5 MB or MP4 under 20 MB.");
+    if (
+      !confirm(
+        "Upload this public business file to Cloudinary? Only use media you have rights to share.",
+      )
+    )
+      return;
+    wait(true);
+    try {
+      const auth = await api("media", { kind }),
+        form = new FormData();
+      for (const [k, v] of Object.entries(auth.fields)) form.append(k, v);
+      form.append("file", file);
+      const response = await fetch(auth.url, {
+        method: "POST",
+        body: form,
+        redirect: "error",
+        signal: AbortSignal.timeout(90000),
+      });
+      const value = await response.json();
+      if (
+        !response.ok ||
+        !value.secure_url?.startsWith("https://res.cloudinary.com/")
+      )
+        throw Error("Upload rejected. Check your file and media settings.");
+      edit((old) => ({
+        ...old,
+        [image ? "photo" : "video"]: value.secure_url,
+      }));
+      say("Uploaded. Submit the new listing for review.");
+    } catch (e) {
+      say(e.message);
+    } finally {
+      wait(false);
+    }
+  }
   function field(k, n, maxLength, required = false) {
     return (
       <label key={k}>
@@ -134,8 +175,31 @@ export function ProfileEditor({ city, features }) {
             Help me write with Groq
           </button>
         )}
+        <RoomEditor {...{ p, edit }} />
         <details>
           <summary>Photos, video and social links</summary>
+          {features.media ? (
+            <>
+              <label>
+                Public cover · 5 MB
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => upload(e.target.files[0], "image")}
+                />
+              </label>
+              <label>
+                Public video · MP4, 20 MB
+                <input
+                  type="file"
+                  accept="video/mp4"
+                  onChange={(e) => upload(e.target.files[0], "video")}
+                />
+              </label>
+            </>
+          ) : (
+            <p>Use hosted links below. Direct uploads are currently off.</p>
+          )}
           {field(
             "photo",
             "Cover photo · Cloudinary or Unsplash HTTPS URL",
@@ -181,6 +245,7 @@ export function ProfileReviews() {
             {p.point?.join(", ")}
           </p>
           <p>{p.description}</p>
+          <RoomInfo p={p} />
           {["photo", "video", ...Object.keys(networks)]
             .filter((k) => p[k])
             .map((k) => (

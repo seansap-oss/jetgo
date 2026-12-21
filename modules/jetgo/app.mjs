@@ -1,3 +1,6 @@
+import { authorizeMedia, mediaReady } from "./media.mjs";
+import { mailbox } from "./mail.mjs";
+import { desk } from "./desk.mjs";
 import { bookings } from "../booking/service.mjs";
 import { amap } from "../journey/amap.mjs";
 import { profiles } from "../nearby/profiles.mjs";
@@ -16,6 +19,8 @@ export function application(db, env, checkpoint, secure = false) {
     travel = bookings(db, env, checkpoint, agent),
     admin = partners(db, agent),
     listing = profiles(db, agent);
+  const inbox = desk(db),
+    mail = mailbox(db, env, checkpoint);
   const routeCheck = amap(db, env.AMAP_WEB_SERVICE_KEY, checkpoint);
   const cookie = secure ? "__Host-jetgo" : "lh";
   const suffix =
@@ -24,6 +29,7 @@ export function application(db, env, checkpoint, secure = false) {
     if (route === "capabilities")
       return {
         ...agent.state,
+        media: mediaReady(env),
         stays: !!env.DUFFEL_ACCESS_TOKEN && env.DUFFEL_STAYS === "1",
         amap: !!env.AMAP_WEB_SERVICE_KEY,
       };
@@ -58,6 +64,9 @@ export function application(db, env, checkpoint, secure = false) {
     }
     if (route === "me" && !token) return null;
     const user = auth.requireRole(token);
+    if (route === "media") return authorizeMedia(db, env, user, d.kind);
+    if (route === "mail") return mail(user, d);
+    if (route === "desk") return inbox(user, d);
     if (route === "route") return routeCheck(user, d);
     if (route === "partners") return admin(user, d);
     if (["trips", "chat", "board", "buddy"].includes(route))

@@ -114,6 +114,13 @@ export function Navigation({ page, open, langs, account, sheet }) {
                         <small>Cities, sights & travel guides</small>
                       </span>
                     </button>
+                    <button onClick={() => link("China")}>
+                      <MapPin />
+                      <span>
+                        Arrivals & borders
+                        <small>Stays, stations & transfers</small>
+                      </span>
+                    </button>
                     <button onClick={() => link("Businesses")}>
                       <Storefront />
                       <span>
@@ -138,12 +145,18 @@ export function Navigation({ page, open, langs, account, sheet }) {
     </header>
   );
 }
-export function Menu({ open, account }) {
+export function Menu({ open, account, admin }) {
   const [tip, say] = useState("");
   return (
     <div className="burgerList">
       {[
         ["Explore", "Explore China", Compass],
+        ["China", "Arrivals & borders", MapPin],
+        ["Personal", "Jetgo Personal", UserCircle],
+        ["Inbox", "Messages & stays", Bell],
+        ["Business", "Jetgo Business", Storefront],
+        ...(admin ? [["Admin", "Jetgo Admin", List]] : []),
+        ["Library", "Offline Mandarin", CloudArrowDown],
         ["Book", "Travel search & history", AirplaneTilt],
         ["Saved", "Saved places & offers", BookmarkSimple],
         ["Businesses", "Local businesses", Storefront],

@@ -1,3 +1,4 @@
+import { info } from "../journey/china.mjs";
 import { check } from "../storage/sqlite.mjs";
 import {
   airports,
@@ -206,13 +207,50 @@ export function links(q, env = {}) {
         mode = rail ? "train" : p === "Buses" ? "bus" : "taxi",
         a = slug(q.from, rail),
         b = slug(q.to, rail);
-      if (rail)
+      const chinese = [q.from, q.to].some(
+        (v) =>
+          Object.hasOwn(info, v) ||
+          /[\u4e00-\u9fff]/.test(v) ||
+          ["Hong Kong", "Macau", "Mohan", "Vientiane"].includes(v),
+      );
+      if (chinese && !rail) {
+        const point = Object.hasOwn(info, q.from) ? info[q.from].zh : q.from;
+        add(
+          "AMap",
+          "https://uri.amap.com/search?" +
+            new URLSearchParams({
+              keyword:
+                point + (p === "Buses" ? " 汽车客运站" : " 出租车候车点"),
+              src: "jetgo",
+            }),
+          "Find departure points in China. Confirm pickup, routes and price with the operator.",
+        );
+      }
+      if (rail && !Object.hasOwn(stations, q.from))
+        add(
+          "China Railway 12306",
+          "https://www.12306.cn/en/index.html",
+          "Mainland China · Enter your stations and dates on the official site.",
+        );
+      if (rail && !Object.hasOwn(stations, q.from))
+        add(
+          "Trip.com trains",
+          "https://www.trip.com/trains/china/",
+          "Check China routes and station names.",
+        );
+      if (rail && !chinese)
         add(
           "IRCTC",
           "https://www.irctc.co.in/nget/train-search",
           "India · Enter station codes and date on IRCTC.",
         );
-      if (p === "Buses")
+      if (p === "Transfers")
+        add(
+          "Trip.com transfers",
+          "https://www.trip.com/airport-transfers/",
+          "Select an airport and pickup point.",
+        );
+      if (p === "Buses" && !chinese)
         add(
           "redBus",
           "https://www.redbus.in/",
@@ -240,6 +278,12 @@ export function links(q, env = {}) {
       break;
     }
     case "Activities":
+      add(
+        "Klook",
+        "https://www.klook.com/en-US/search/result/?" +
+          new URLSearchParams({ query: q.to }),
+        "Verify date, admission rules and tickets.",
+      );
       add(
         "GetYourGuide",
         "https://www.getyourguide.com/s/?" + new URLSearchParams({ q: q.to }),

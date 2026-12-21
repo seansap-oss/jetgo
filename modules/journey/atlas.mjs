@@ -17,6 +17,9 @@ export const businessTypes = {
   transport: "Transport",
   cinema: "Cinema",
   game: "Gaming",
+  sim: "SIM & eSIM",
+  agency: "Travel agency",
+  driver: "Private driver",
   other: "Other",
 };
 export const networks = {
@@ -27,6 +30,8 @@ export const networks = {
   Snapchat: ["snapchat.com"],
   Douyin: ["douyin.com"],
   WeChat: ["weixin.qq.com", "wechat.com"],
+  Xiaohongshu: ["xiaohongshu.com", "xhslink.com"],
+  YouTube: ["youtube.com", "youtu.be"],
   Bilibili: ["bilibili.com"],
 };
 export const validPoint = (p) =>

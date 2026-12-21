@@ -20,6 +20,7 @@
     }
   ],
   "shortcuts": [
+    {"name":"Offline Mandarin","url":"/#library"},
     { "name": "Book", "url": "/#book" },
     {
       "name": "Trip",

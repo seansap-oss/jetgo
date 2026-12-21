@@ -18,7 +18,11 @@ window.addEventListener("beforeinstallprompt", (e) => {
   window.jetInstall = e;
 });
 if ("serviceWorker" in navigator && import.meta.env.PROD)
-  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  navigator.serviceWorker
+    .register("/sw.js")
+    .then(() => navigator.serviceWorker.ready)
+    .then((r) => r.active?.postMessage("warm-shell"))
+    .catch(() => {});
 
 import "./portal.css";
 import "./discover.css";

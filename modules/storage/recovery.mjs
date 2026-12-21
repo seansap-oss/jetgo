@@ -72,6 +72,7 @@ export async function backup(
   id,
   store = { get, put },
   now = Date.now(),
+  exported,
 ) {
   async function download(name) {
     const r = await store.get(name, {
@@ -91,7 +92,7 @@ export async function backup(
       abortSignal: AbortSignal.timeout(7000),
     });
   }
-  const data = await download("jetgo/pilot-v1.sqlite");
+  const data = exported ?? (await download("jetgo/pilot-v1.sqlite"));
   const { events } = inspectCopy(data);
   const day = Math.floor(now / 86400000),
     target = "jetgo/backups/day-" + (day % 14) + ".bin";
@@ -113,11 +114,12 @@ export async function backup(
   const report = {
     verified: new Date(now).toISOString(),
     size: data.length,
+    engine: exported ? "postgres" : "sqlite",
     slot: day % 14,
     failures,
   };
   await save("jetgo/security/latest.json", Buffer.from(JSON.stringify(report)));
-  if (data.length > 9437184) await alert("storage-high", id);
+  if (!exported && data.length > 9437184) await alert("storage-high", id);
   if (failures >= 20) await alert("login-failures", id);
   return report;
 }

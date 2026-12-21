@@ -188,8 +188,17 @@ export default function AccountSecurity({ security, refresh, staff }) {
               </p>
               {report.last && (
                 <>
-                  <meter value={report.last.size} max={12582912} />{" "}
-                  {Math.ceil(report.last.size / 1024)} KB of 12 MB
+                  {report.last.engine === "postgres" ? (
+                    <p>
+                      Supabase · {Math.ceil(report.last.size / 1024)} KB logical
+                      backup
+                    </p>
+                  ) : (
+                    <>
+                      <meter value={report.last.size} max={12582912} />{" "}
+                      {Math.ceil(report.last.size / 1024)} KB of 12 MB
+                    </>
+                  )}
                   {Date.now() - Date.parse(report.last.verified) >
                     48 * 3600000 && <strong> Backup overdue</strong>}
                 </>

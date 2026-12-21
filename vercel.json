@@ -6,7 +6,8 @@
   "outputDirectory": "web/dist/client",
   "functions": {
     "api/index.js": {
-      "maxDuration": 40
+      "maxDuration": 40,
+      "includeFiles": "modules/**/*"
     }
   },
   "rewrites": [

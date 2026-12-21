@@ -41,6 +41,16 @@ export async function execute(route, data, session, ctx) {
     db.exec(
       "PRAGMA busy_timeout=3000; PRAGMA journal_mode=DELETE; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON",
     );
+    if (
+      db
+        .prepare(
+          "SELECT 1 FROM sqlite_master WHERE type='table' AND name='jetgo_frozen'",
+        )
+        .get()
+    )
+      throw new RuleError(
+        "Database migration in progress. Please try again shortly.",
+      );
     const count = () => db.prepare("SELECT total_changes() n").get().n;
     async function save() {
       if (tag && recorded === count()) return;

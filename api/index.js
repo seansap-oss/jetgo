@@ -1,3 +1,8 @@
+import { executePostgres } from "../modules/storage/postgres/runtime.mjs";
+import { database } from "../modules/storage/postgres/client.mjs";
+import { exportPilot } from "../modules/storage/postgres/transfer.mjs";
+const postgres = Boolean(process.env.JETGO_DATABASE_URL);
+const dispatch = postgres ? executePostgres : execute;
 import { permit } from "../modules/security/leases.mjs";
 import { backup } from "../modules/storage/recovery.mjs";
 import { alert, authorized } from "../modules/security/monitor.mjs";
@@ -22,7 +27,18 @@ export default async function handler(req, res) {
     if (!authorized(req.headers.authorization, process.env.CRON_SECRET))
       return res.status(403).json({ error: "Forbidden", request_id: ctx.id });
     try {
-      const result = await backup(process.env.JETGO_VAULT_KEY, ctx.id);
+      let snapshot;
+      if (postgres) {
+        await executePostgres("maintenance", {}, undefined, ctx);
+        snapshot = await exportPilot(database());
+      }
+      const result = await backup(
+        process.env.JETGO_VAULT_KEY,
+        ctx.id,
+        undefined,
+        Date.now(),
+        snapshot,
+      );
       await purge();
       return res.json(result);
     } catch (e) {
@@ -134,7 +150,7 @@ export default async function handler(req, res) {
     });
   for (let i = 0; i < 3; i++) {
     try {
-      const { result, cookie } = await execute(
+      const { result, cookie } = await dispatch(
         route,
         data,
         req.cookies?.["__Host-jetgo"],

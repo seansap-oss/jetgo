@@ -8,14 +8,25 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "build": "npm --prefix web run build",
-    "start": "node server.mjs --demo"
+    "start": "node server.mjs --demo",
+    "lint": "eslint modules api server.mjs web/src scripts/security-scan.mjs test",
+    "typecheck": "tsc --noEmit",
+    "audit": "npm audit --audit-level=high && npm --prefix web audit --audit-level=high",
+    "secrets": "node scripts/security-scan.mjs",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm --prefix web run test:sites && npm run secrets && npm run audit"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "china-division": "2.7.0",
-    "prettier": "3.10.3"
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@vercel/blob": "3.0.0",
     "pinyin-pro": "3.29.5",
-    "@vercel/blob": "3.0.0"
+    "zod": "^4.6.7"
   }
 }

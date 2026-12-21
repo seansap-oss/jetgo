@@ -119,11 +119,13 @@ export function mailbox(db, env, checkpoint, request = fetch) {
           ? "Check provider"
           : "Rejected";
     } catch {}
-    db.prepare("UPDATE outgoing SET state=? WHERE id=?").run(state, id);
-    if (state === "Accepted")
-      db.prepare(
-        "UPDATE partners SET stage='Contacted',updated=? WHERE id=? AND stage='Lead' AND consent='Opted in'",
-      ).run(now, d.id);
+    write(db, () => {
+      db.prepare("UPDATE outgoing SET state=? WHERE id=?").run(state, id);
+      if (state === "Accepted")
+        db.prepare(
+          "UPDATE partners SET stage='Contacted',updated=? WHERE id=? AND stage='Lead' AND consent='Opted in'",
+        ).run(now, d.id);
+    });
     return { state };
   };
 }

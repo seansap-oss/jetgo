@@ -62,7 +62,14 @@ test("Check meaning omits the original, image consent is required, and both mode
     assert.equal(result.translation, "你好");
     assert.match(result.pinyin, /nǐ hǎo/);
   }
-  const scan = { premium: true, text: "Read", image: "/9j/AA==" };
+  const scan = {
+    premium: true,
+    text: "Read",
+    image: Buffer.from(
+      "ffd8ffc0000b080001000101011100ffda0008010100003f0000ffd9",
+      "hex",
+    ).toString("base64"),
+  };
   await assert.rejects(agent.run(u, "scan", scan));
   await agent.run(u, "scan", { ...scan, consent: true });
   assert.equal(packets.at(-1).contents[0].parts[1].inlineData.data, scan.image);

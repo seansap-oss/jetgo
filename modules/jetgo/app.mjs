@@ -1,3 +1,4 @@
+import { gateway } from "../security/gateway.mjs";
 import { supportLink } from "../translation/attachments.mjs";
 import { authorizeMedia, mediaReady } from "./media.mjs";
 import { mailbox } from "./mail.mjs";
@@ -23,10 +24,7 @@ export function application(db, env, checkpoint, secure = false) {
   const inbox = desk(db),
     mail = mailbox(db, env, checkpoint);
   const routeCheck = amap(db, env.AMAP_WEB_SERVICE_KEY, checkpoint);
-  const cookie = secure ? "__Host-jetgo" : "lh";
-  const suffix =
-    "; Path=/; HttpOnly; SameSite=Strict" + (secure ? "; Secure" : "");
-  async function dispatch(route, d, token, header) {
+  async function dispatch(route, d, token) {
     if (route === "capabilities")
       return {
         ...agent.state,
@@ -45,25 +43,6 @@ export function application(db, env, checkpoint, secure = false) {
     if (route === "profiles")
       return listing(d.action === "public" ? null : auth.requireRole(token), d);
     if (route === "browse") return market.browse(d.area, d.languages);
-    if (route === "register" || route === "login") {
-      if (route === "register") {
-        check(
-          typeof d.handle === "string" &&
-            d.handle.toLowerCase() !== "jetgo-admin",
-          "Reserved name",
-        );
-        await auth.register(d.handle, d.password);
-      }
-      const next = await auth.login(d.handle, d.password);
-      if (token) auth.logout(token);
-      header(cookie + "=" + next + suffix);
-      return auth.requireRole(next);
-    }
-    if (route === "logout") {
-      if (token) auth.logout(token);
-      header(cookie + "=; Max-Age=0" + suffix);
-      return {};
-    }
     if (route === "me" && !token) return null;
     const user = auth.requireRole(token);
     if (route === "media") return authorizeMedia(db, env, user, d.kind);
@@ -135,11 +114,19 @@ export function application(db, env, checkpoint, secure = false) {
       );
   }
   function cleanup() {
+    auth.cleanup();
     social.cleanup();
     market.cleanup();
     db.prepare("DELETE FROM usage_log WHERE stamp<?").run(
       Date.now() - 30 * 86400000,
     );
   }
-  return { dispatch, bootstrap, cleanup, market, auth };
+  return {
+    handle: gateway(db, auth, dispatch, secure),
+    dispatch,
+    bootstrap,
+    cleanup,
+    market,
+    auth,
+  };
 }

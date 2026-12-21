@@ -13,3 +13,5 @@ HOP-AROUND.md
 
 .vercel
 .env*
+
+!.env.example

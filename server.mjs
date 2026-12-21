@@ -1,3 +1,4 @@
+import { context, throttle, report } from "./modules/security/http.mjs";
 import { createServer } from "node:http";
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { extname } from "node:path";
@@ -52,8 +53,6 @@ if (demo && !db.prepare("SELECT 1 FROM shops").get()) {
   auth.logout(m);
   auth.logout(r);
 }
-const api = (route, d, token, res) =>
-  local.dispatch(route, d, token, (v) => res.setHeader("Set-Cookie", v));
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
@@ -75,10 +74,16 @@ createServer(async (req, res) => {
   );
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; connect-src 'self' https://api.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "default-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; connect-src 'self' https://api.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   );
   const url = req.url.split("?")[0];
   if (req.headers.host !== host) return res.writeHead(403).end();
+  const ctx = context(req, res, false);
+  res.setHeader("X-Frame-Options", "DENY");
+  if (req.method === "GET" && url === "/api/health") {
+    res.setHeader("Content-Type", "application/json");
+    return res.end('{"ok":true}');
+  }
   if (req.method === "GET") {
     const file = url === "/" ? "/index.html" : url;
     if (
@@ -94,6 +99,7 @@ createServer(async (req, res) => {
   }
   if (
     req.method !== "POST" ||
+    url !== req.url ||
     !url.startsWith("/api/") ||
     req.headers.origin !== "http://" + host ||
     req.headers["content-type"] !== "application/json" ||
@@ -102,12 +108,19 @@ createServer(async (req, res) => {
     return res.writeHead(403).end();
   res.setHeader("Content-Type", "application/json");
   try {
-    let raw = "";
+    if (throttle(ctx, url.slice(5))) {
+      res.statusCode = 429;
+      return res.end(
+        JSON.stringify({ request_id: ctx.id, error: "Try again later" }),
+      );
+    }
+    let raw = "",
+      bytes = 0;
     req.setEncoding("utf8");
     for await (const chunk of req) {
       raw += chunk;
       check(
-        raw.length <=
+        (bytes += Buffer.byteLength(chunk)) <=
           (url === "/api/assist"
             ? 3610000
             : url === "/api/scan"
@@ -126,13 +139,22 @@ createServer(async (req, res) => {
     }
     check(data && data.constructor === Object);
     const session = req.headers.cookie?.match(/(?:^|; *)lh=([\w-]+)/)?.[1];
-    const result = await api(url.slice(5), data, session, res);
+    ctx.refresh = req.headers.cookie?.match(/(?:^|; *)lh-r=([\w-]+)/)?.[1];
+    const result = await local.handle(
+      url.slice(5),
+      data,
+      session,
+      (v) => res.setHeader("Set-Cookie", v),
+      ctx,
+    );
     res.end(JSON.stringify(result ?? null));
   } catch (error) {
     const known = error instanceof RuleError;
+    if (!known) report(ctx, error);
     res.statusCode = known ? 400 : 500;
     res.end(
       JSON.stringify({
+        request_id: ctx.id,
         error: known ? error.message : "Unable to complete request",
       }),
     );

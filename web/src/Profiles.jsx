@@ -12,6 +12,19 @@ export function ProfileEditor({ city, features }) {
   async function upload(file, kind) {
     if (!file) return;
     const image = kind === "image";
+    const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    const magic = String.fromCharCode(...bytes);
+    const format = magic.startsWith("\xff\xd8\xff")
+      ? "image/jpeg"
+      : magic.startsWith("\x89PNG\r\n\x1a\n")
+        ? "image/png"
+        : magic.startsWith("RIFF") && magic.slice(8) === "WEBP"
+          ? "image/webp"
+          : magic.slice(4, 8) === "ftyp"
+            ? "video/mp4"
+            : "";
+    if (!format || format !== file.type || !format.startsWith(kind + "/"))
+      return say("Select a valid JPEG, PNG, WebP or MP4 file.");
     if (file.size > (image ? 5 : 20) * 1048576)
       return say("Choose an image under 5 MB or MP4 under 20 MB.");
     if (

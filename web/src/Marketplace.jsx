@@ -110,7 +110,8 @@ function Sheet({ title, close, children }) {
   );
 }
 function Login({ run, done, langs, business }) {
-  const [signup, swap] = useState(business);
+  const [signup, swap] = useState(business),
+    [submitted, notice] = useState("");
   return (
     <form
       onSubmit={(e) => {
@@ -118,15 +119,25 @@ function Login({ run, done, langs, business }) {
         const data = Object.fromEntries(new FormData(e.target));
         run(async () => {
           const user = await api(signup ? "register" : "login", data);
-          if (signup)
+          if (signup) {
+            notice(data.lang);
+            swap(false);
+            return;
+          }
+          if (submitted && !business)
             await api("preferences", {
-              languages: [...new Set([data.lang, ...langs])].slice(0, 3),
+              languages: [...new Set([submitted, ...langs])].slice(0, 3),
               enabled: false,
             });
-          done(user);
+          await done(user);
         });
       }}
     >
+      {submitted && !signup && (
+        <p role="status">
+          Registration processed. Sign in with your username and passphrase.
+        </p>
+      )}
       <p>Testing release · use fictional details and a unique passphrase.</p>
       <label>
         Username
@@ -879,6 +890,12 @@ export function App() {
                 }
               >
                 Sign out
+              </button>
+              <button
+                className="plain"
+                onClick={() => run(() => api("logoutAll"))}
+              >
+                Sign out all devices
               </button>
             </>
           )}

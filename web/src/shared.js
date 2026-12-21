@@ -27,13 +27,4 @@ export const time = (ms) =>
     hour: "2-digit",
     minute: "2-digit",
   });
-export async function api(name, body = {}) {
-  const response = await fetch("/api/" + name, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Lantern": "1" },
-    body: JSON.stringify(body),
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error);
-  return result;
-}
+export { api } from "./session.js";

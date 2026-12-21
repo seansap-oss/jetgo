@@ -9,6 +9,7 @@ export function openDatabase(path = ":memory:") {
 }
 
 // No network calls inside a transaction. Writers serialize even across connections.
+/** @template T @param {DatabaseSync} db @param {()=>T} fn @returns {T} */
 export function write(db, fn) {
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -22,6 +23,7 @@ export function write(db, fn) {
 }
 
 export class RuleError extends Error {}
+/** @param {unknown} condition @param {string} [message] @returns {asserts condition} */
 export function check(condition, message = "Invalid request") {
   if (!condition) throw new RuleError(message);
 }

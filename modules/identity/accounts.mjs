@@ -3,13 +3,23 @@ import {
   randomUUID,
   scrypt,
   timingSafeEqual,
-  createHash,
+  argon2,
 } from "node:crypto";
 import { promisify } from "node:util";
 import { check, write } from "../storage/sqlite.mjs";
 
 const derive = promisify(scrypt);
-const digest = (token) => createHash("sha256").update(token).digest("hex");
+import { sessions, digest } from "./sessions.mjs";
+const hash = promisify(argon2);
+const modern = (password, salt) =>
+  hash("argon2id", {
+    message: Buffer.from(password),
+    nonce: salt,
+    memory: 65536,
+    passes: 3,
+    parallelism: 1,
+    tagLength: 32,
+  });
 const key = (password, salt) =>
   derive(password, salt, 64, {
     N: 131072,
@@ -44,76 +54,108 @@ export function identity(db, clock = Date.now) {
     CREATE TABLE IF NOT EXISTS attempts(
       name TEXT PRIMARY KEY, until INTEGER NOT NULL, count INTEGER NOT NULL);
   `);
-  async function create(handle, password, role) {
+  const family = sessions(db, clock);
+  async function create(handle, password, role, blind = false) {
     const name = normalize(handle);
     validate(password);
     const id = randomUUID(),
       salt = randomBytes(16);
-    const verifier = await key(password, salt);
+    const verifier = await modern(password, salt);
     const result = db
       .prepare("INSERT OR IGNORE INTO accounts VALUES (?,?,?,?,?,1)")
       .run(id, name, salt, verifier, role);
+    if (blind) return result.changes ? id : null;
     check(result.changes, "Account could not be registered");
     return id;
   }
-  async function login(handle, password) {
+  async function verify(handle, password, ip) {
     const name = normalize(handle);
     validate(password);
     const now = clock();
     db.prepare("DELETE FROM attempts WHERE until <= ?").run(now);
+    if (ip) {
+      const { count } = db
+        .prepare(
+          "INSERT INTO attempts VALUES(?,?,1) ON CONFLICT(name) DO UPDATE SET count=count+1 RETURNING count",
+        )
+        .get("ip:" + ip, now + 15 * minute);
+      check(count <= 5, "Try again later");
+    }
     const { count } = db
       .prepare(
         `INSERT INTO attempts VALUES (?,?,1)
       ON CONFLICT(name) DO UPDATE SET count=count+1 RETURNING count`,
       )
-      .get(name, now + 15 * minute);
+      .get(digest(name), now + 15 * minute);
     check(count <= 5, "Try again later");
     const account = db
       .prepare("SELECT * FROM accounts WHERE handle=?")
       .get(name);
-    const candidate = await key(password, account?.salt ?? randomBytes(16));
+    const old = account?.verifier.length === 64;
+    const candidate = await (old ? key : modern)(
+      password,
+      account?.salt ?? randomBytes(16),
+    );
+    const expected = account?.verifier ?? Buffer.alloc(32);
     check(
-      timingSafeEqual(candidate, account?.verifier ?? Buffer.alloc(64)) &&
+      candidate.length === expected.length &&
+        timingSafeEqual(candidate, expected) &&
         account?.enabled,
       "Invalid credentials",
     );
-    const token = randomBytes(32).toString("base64url");
-    const lifetime = account.role === "traveler" ? 480 : 30;
-    write(db, () => {
-      db.prepare("DELETE FROM attempts WHERE name=?").run(name);
-      db.prepare("DELETE FROM sessions WHERE expires <= ?").run(now);
-      db.prepare("INSERT INTO sessions VALUES (?,?,?)").run(
-        digest(token),
+    const replacement = old ? await modern(password, account.salt) : null;
+    const current = db
+      .prepare("SELECT enabled,verifier FROM accounts WHERE id=?")
+      .get(account.id);
+    check(
+      current?.enabled && Buffer.from(current.verifier).equals(expected),
+      "Invalid credentials",
+    );
+    if (replacement)
+      db.prepare("UPDATE accounts SET verifier=? WHERE id=?").run(
+        replacement,
         account.id,
-        now + lifetime * minute,
       );
-    });
-    return token;
+    db.prepare("DELETE FROM attempts WHERE name=?").run(digest(name));
+    if (ip)
+      db.prepare("UPDATE attempts SET count=count-1 WHERE name=?").run(
+        "ip:" + ip,
+      );
+    return account;
   }
-  function requireRole(token, role) {
-    check(typeof token === "string" && token.length === 43, "Sign in required");
-    const user = db
-      .prepare(
-        `SELECT a.id,a.handle,a.role FROM sessions s JOIN accounts a ON s.account=a.id
-      WHERE s.hash=? AND s.expires>? AND a.enabled=1`,
-      )
-      .get(digest(token), clock());
-    check(user && (!role || user.role === role), "Access denied");
-    return user;
+  async function signIn(handle, password, ip) {
+    const account = await verify(handle, password, ip);
+    return write(db, () => family.issue(account));
   }
   return {
+    ...family,
+    verify,
+    signIn,
+    async signup(handle, password, ip) {
+      const now = clock();
+      db.prepare("DELETE FROM attempts WHERE until<=?").run(now);
+      const r = db
+        .prepare(
+          "INSERT INTO attempts VALUES(?,?,1) ON CONFLICT(name) DO UPDATE SET count=count+1 RETURNING count",
+        )
+        .get("register:" + ip, now + 15 * minute);
+      check(r.count <= 5, "Try again later");
+      if (normalize(handle) === "jetgo-admin") {
+        validate(password);
+        await modern(password, randomBytes(16));
+        return;
+      }
+      return create(handle, password, "traveler", true);
+    },
     register: (handle, password) => create(handle, password, "traveler"),
-    login,
-    requireRole,
-    logout: (token) =>
-      db.prepare("DELETE FROM sessions WHERE hash=?").run(digest(token)),
+    login: async (...args) => (await signIn(...args)).access,
     // Trusted local operator only. Never expose this object on the public router.
     operator: {
       provision: (handle, password, role) => create(handle, password, role),
       disable(id) {
         write(db, () => {
           db.prepare("UPDATE accounts SET enabled=0 WHERE id=?").run(id);
-          db.prepare("DELETE FROM sessions WHERE account=?").run(id);
+          family.revoke(id);
         });
       },
     },

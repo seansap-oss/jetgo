@@ -34,6 +34,34 @@ function box(buf, name) {
     at += len;
   }
 }
+export function validPhoto(raw) {
+  if (
+    typeof raw !== "string" ||
+    raw.length > 1100000 ||
+    !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(raw)
+  )
+    return false;
+  const b = Buffer.from(raw, "base64");
+  if (b.toString("base64") !== raw || b.readUInt16BE(b.length - 2) !== 0xffd9)
+    return false;
+  let seen = false;
+  for (let i = 2; i + 4 < b.length;) {
+    if (b[i] !== 255) return false;
+    const tag = b[i + 1],
+      size = b.readUInt16BE(i + 2);
+    if (size < 2 || i + 2 + size >= b.length) return false;
+    if ([192, 193, 194].includes(tag)) {
+      if (size < 11) return false;
+      const h = b.readUInt16BE(i + 5),
+        w = b.readUInt16BE(i + 7);
+      if (!h || !w || h > 1440 || w > 1440) return false;
+      seen = true;
+    }
+    if (tag === 218) return seen && size >= 8 && i + size + 4 < b.length;
+    i += 2 + size;
+  }
+  return false;
+}
 export function validateVideo(base64) {
   check(
     typeof base64 === "string" &&
@@ -45,7 +73,9 @@ export function validateVideo(base64) {
   const moov = box(bytes, "moov"),
     header = moov && box(moov, "mvhd");
   check(
-    box(bytes, "ftyp") &&
+    bytes.toString("ascii", 4, 8) === "ftyp" &&
+      bytes.toString("base64") === base64 &&
+      box(bytes, "ftyp") &&
       box(bytes, "mdat") &&
       header?.length >= 32 &&
       header[0] <= 1,
@@ -66,13 +96,7 @@ export function assistTask(d) {
     "Choose an attachment.",
   );
   if (d.kind === "video") validateVideo(d.media);
-  else
-    check(
-      typeof d.media === "string" &&
-        d.media.length <= 1100000 &&
-        /^\/9j\/[a-zA-Z0-9+/]+=*$/.test(d.media),
-      "Choose a smaller photo.",
-    );
+  else check(validPhoto(d.media), "Choose a smaller photo.");
   check(
     names.has(d.language) && d.language !== "auto",
     "Choose a display language.",

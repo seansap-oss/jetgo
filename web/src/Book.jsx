@@ -198,6 +198,7 @@ function outbound(provider, query) {
   fetch("/api/travel", {
     method: "POST",
     keepalive: true,
+    signal: AbortSignal.timeout(12000),
     headers: { "Content-Type": "application/json", "X-Lantern": "1" },
     body: JSON.stringify({
       action: "click",

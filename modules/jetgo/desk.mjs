@@ -1,3 +1,4 @@
+import { digest } from "../identity/sessions.mjs";
 import { randomUUID } from "node:crypto";
 import { check, write } from "../storage/sqlite.mjs";
 const day = 86400000;
@@ -143,6 +144,9 @@ export function desk(db) {
       row.id,
     );
   }
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS desk_requests(owner TEXT,key TEXT, fingerprint TEXT,thread TEXT, stamp INTEGER,PRIMARY KEY(owner,key))",
+  );
   return (u, d) =>
     write(db, () => {
       if (d.action === "list") {
@@ -154,6 +158,24 @@ export function desk(db) {
           .map((r) => view(r, u));
       }
       let id = d.id;
+      const key = d.requestKey;
+      if (key) {
+        check(typeof key === "string" && /^[a-f0-9-]{36}$/i.test(key));
+        db.prepare("DELETE FROM desk_requests WHERE stamp<?").run(
+          Date.now() - 86400000,
+        );
+        const last = db
+          .prepare("SELECT * FROM desk_requests WHERE owner=? AND key=?")
+          .get(u.id, key);
+        if (last) {
+          check(
+            last.fingerprint === digest(JSON.stringify(d)),
+            "Request key already used.",
+          );
+          d = { action: "read", id: last.thread };
+          id = last.thread;
+        }
+      }
       if (d.action === "start") {
         const support = d.support === true;
         check(!support || u.role !== "reviewer", "Use the support inbox.");
@@ -268,6 +290,14 @@ export function desk(db) {
         );
         post(row, u, "Status · " + d.status);
       } else check(["read", "post", "start"].includes(d.action));
+      if (key && d.action !== "read")
+        db.prepare("INSERT INTO desk_requests VALUES(?,?,?,?,?)").run(
+          u.id,
+          key,
+          digest(JSON.stringify(d)),
+          id,
+          Date.now(),
+        );
       return {
         ...view(find(id), u),
         messages: db

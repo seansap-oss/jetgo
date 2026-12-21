@@ -30,7 +30,10 @@ const photo = {
   kind: "image",
   text: "read",
   language: "nl",
-  media: "/9j/abcd",
+  media: Buffer.from(
+    "ffd8ffc0000b080001000101011100ffda0008010100003f0000ffd9",
+    "hex",
+  ).toString("base64"),
   premium: true,
   consent: true,
 };

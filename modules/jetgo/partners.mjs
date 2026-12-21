@@ -159,6 +159,9 @@ export function partners(db, agent) {
           db.prepare("UPDATE accounts SET role='merchant' WHERE id=?").run(
             member.id,
           );
+          db.prepare(
+            "UPDATE account_security SET token_version=token_version+1 WHERE account=?",
+          ).run(member.id);
           db.prepare("DELETE FROM sessions WHERE account=?").run(member.id);
           db.prepare(
             "INSERT INTO shops(owner,venue,area,plan) VALUES(?,?,?,?)",

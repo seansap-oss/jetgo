@@ -1,3 +1,8 @@
+import {
+  assistTask,
+  parseAssist,
+  limits,
+} from "../translation/attachments.mjs";
 import { taskFor, readTranslation } from "../translation/review.mjs";
 import { randomUUID } from "node:crypto";
 import { check, write } from "../storage/sqlite.mjs";
@@ -19,6 +24,8 @@ export function aiAgent(
 ) {
   db.exec(`CREATE TABLE IF NOT EXISTS usage_log (id TEXT PRIMARY KEY,owner TEXT,provider TEXT,stamp INTEGER,status TEXT,cost INTEGER,price INTEGER);
  CREATE INDEX IF NOT EXISTS usage_time ON usage_log(stamp,provider);
+ CREATE TABLE IF NOT EXISTS attachment_usage(id TEXT PRIMARY KEY,owner TEXT,kind TEXT,stamp INTEGER);
+ CREATE INDEX IF NOT EXISTS attachment_stamp ON attachment_usage(owner,stamp);
  CREATE TABLE IF NOT EXISTS cooldown(provider TEXT PRIMARY KEY,until INTEGER)`);
   const state = {
     ai: !!env.GROQ_API_KEY,
@@ -33,6 +40,26 @@ export function aiAgent(
           ?.tier,
       )
     );
+  }
+  function allowances(user) {
+    const tier =
+      user.role === "reviewer"
+        ? "custom"
+        : db.prepare("SELECT tier FROM memberships WHERE owner=?").get(user.id)
+            ?.tier || "free";
+    const [image, video] = limits[tier] || limits.free;
+    const used = db
+      .prepare(
+        "SELECT count(*) FILTER(WHERE kind='image') images, count(*) FILTER(WHERE kind='video') videos FROM attachment_usage WHERE owner=? AND stamp>?",
+      )
+      .get(user.id, clock() - 86400000);
+    return {
+      tier,
+      image,
+      video,
+      imagesLeft: Math.max(0, image - used.images),
+      videosLeft: Math.max(0, video - used.videos),
+    };
   }
   function report() {
     return db
@@ -59,7 +86,8 @@ export function aiAgent(
     const key = provider === "groq" ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
     check(key, "This provider is not configured.");
     let task;
-    if (["interpret", "meaning", "scan"].includes(route))
+    if (route === "assist") task = assistTask(data);
+    else if (["interpret", "meaning", "scan"].includes(route))
       task = taskFor(route, data);
     else if (route === "translate") {
       const source = inputLanguages.find((x) => x[0] === lang);
@@ -133,6 +161,27 @@ export function aiAgent(
         (counts.minute || 0) < 5,
         "Request limit reached. Wait a minute before retrying.",
       );
+      if (route === "scan" || route === "assist") {
+        const kind = route === "scan" ? "image" : data.kind,
+          plan = allowances(user);
+        check(
+          kind === "video" ? plan.video : plan.image,
+          "Your plan does not include this attachment type.",
+        );
+        check(
+          kind === "video" ? plan.videosLeft : plan.imagesLeft,
+          "Attachment limit reached. Wait for the rolling 24-hour window.",
+        );
+        db.prepare("DELETE FROM attachment_usage WHERE stamp<=?").run(
+          now - 86400000,
+        );
+        db.prepare("INSERT INTO attachment_usage VALUES(?,?,?,?)").run(
+          id,
+          user.id,
+          kind,
+          now,
+        );
+      }
       db.prepare("INSERT INTO usage_log VALUES (?,?,?,?,'reserved',0,0)").run(
         id,
         user.id,
@@ -155,12 +204,11 @@ export function aiAgent(
           ],
           reasoning_effort: "low",
           reasoning_format: "hidden",
-          max_completion_tokens:
-            route === "interpret"
-              ? 1600
-              : route === "scan" || route === "meaning"
-                ? 1000
-                : 640,
+          max_completion_tokens: ["assist", "interpret"].includes(route)
+            ? 1600
+            : route === "scan" || route === "meaning"
+              ? 1000
+              : 640,
           ...(route === "interpret"
             ? { response_format: { type: "json_object" } }
             : {}),
@@ -170,27 +218,37 @@ export function aiAgent(
           contents: [
             {
               parts:
-                route === "scan"
+                route === "assist"
                   ? [
-                      { text: "Read the photo." },
+                      { text },
                       {
                         inlineData: {
-                          mimeType: "image/jpeg",
-                          data: data.image,
+                          mimeType:
+                            data.kind === "video" ? "video/mp4" : "image/jpeg",
+                          data: data.media,
                         },
                       },
                     ]
-                  : [{ text }],
+                  : route === "scan"
+                    ? [
+                        { text: "Read the photo." },
+                        {
+                          inlineData: {
+                            mimeType: "image/jpeg",
+                            data: data.image,
+                          },
+                        },
+                      ]
+                    : [{ text }],
             },
           ],
           generationConfig: {
-            maxOutputTokens:
-              route === "interpret"
-                ? 1600
-                : route === "scan" || route === "meaning"
-                  ? 1000
-                  : 640,
-            ...(route === "interpret"
+            maxOutputTokens: ["assist", "interpret"].includes(route)
+              ? 1600
+              : route === "scan" || route === "meaning"
+                ? 1000
+                : 640,
+            ...(["assist", "interpret"].includes(route)
               ? { responseMimeType: "application/json" }
               : {}),
             thinkingConfig: { thinkingLevel: "minimal" },
@@ -275,8 +333,9 @@ export function aiAgent(
       );
       return { provider, copy: { ru: copy.ru, en: copy.en, de: copy.de } };
     }
+    if (route === "assist") return parseAssist(output);
     if (route === "interpret") return readTranslation(output, data);
     return output.trim();
   }
-  return { run, state, report, entitlement };
+  return { run, state, report, entitlement, allowances };
 }

@@ -108,7 +108,13 @@ createServer(async (req, res) => {
       raw += chunk;
       check(
         raw.length <=
-          (url === "/api/scan" ? 1110000 : url === "/api/trips" ? 32768 : 8192),
+          (url === "/api/assist"
+            ? 3610000
+            : url === "/api/scan"
+              ? 1110000
+              : url === "/api/trips"
+                ? 32768
+                : 8192),
         "Request too large",
       );
     }

@@ -1,3 +1,4 @@
+import { supportLink } from "../translation/attachments.mjs";
 import { authorizeMedia, mediaReady } from "./media.mjs";
 import { mailbox } from "./mail.mjs";
 import { desk } from "./desk.mjs";
@@ -29,6 +30,7 @@ export function application(db, env, checkpoint, secure = false) {
     if (route === "capabilities")
       return {
         ...agent.state,
+        wechat: supportLink(env),
         media: mediaReady(env),
         stays: !!env.DUFFEL_ACCESS_TOKEN && env.DUFFEL_STAYS === "1",
         amap: !!env.AMAP_WEB_SERVICE_KEY,
@@ -73,6 +75,7 @@ export function application(db, env, checkpoint, secure = false) {
       return social.action(user, route, d);
     if (
       [
+        "assist",
         "interpret",
         "meaning",
         "scan",
@@ -96,6 +99,7 @@ export function application(db, env, checkpoint, secure = false) {
       case "me":
         return {
           user,
+          attachments: agent.allowances(user),
           canUpgrade: agent.entitlement(user),
           ...market.dashboard(token),
         };

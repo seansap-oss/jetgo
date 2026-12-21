@@ -120,88 +120,14 @@ const tabs = [
   "Quiz",
   "History",
 ];
-function Camera({ enabled, run, busy, accept, warn }) {
-  const [image, preview] = useState("");
-  async function choose(file) {
-    preview("");
-    warn("");
-    if (!file) return;
-    try {
-      if (file.size > 16000000) throw Error();
-      const img = await createImageBitmap(file);
-      const el = document.createElement("canvas");
-      const scale = Math.min(1, 1440 / Math.max(img.width, img.height));
-      el.width = img.width * scale;
-      el.height = img.height * scale;
-      el.getContext("2d").drawImage(img, 0, 0, el.width, el.height);
-      img.close();
-      const value = el.toDataURL("image/jpeg", 0.8);
-      if (value.length > 1100000) throw Error();
-      preview(value);
-    } catch {
-      warn("Try a smaller, clear JPG or PNG of just the words.");
-    }
-  }
-  return (
-    <div className="jtPhoto">
-      <strong>Read a sign, menu or message</strong>
-      <small>
-        Choose a photo or take one on your phone. Leave out faces, IDs and
-        personal information. Review the extracted text before translating.
-      </small>
-      {enabled ? (
-        <>
-          <div className="jtBar">
-            {["Take photo", "Choose image"].map((s, i) => (
-              <label key={s}>
-                {s}
-                <input
-                  type="file"
-                  accept="image/*"
-                  capture={i ? undefined : "environment"}
-                  onChange={(e) => choose(e.target.files[0])}
-                />
-              </label>
-            ))}
-          </div>
-          {image && (
-            <>
-              <img src={image} alt="Photo for text extraction" />
-              <button
-                type="button"
-                className="quiet"
-                disabled={busy}
-                onClick={() =>
-                  run(async () => {
-                    const text = await api("scan", {
-                      premium: true,
-                      consent: true,
-                      image: image.split(",")[1],
-                      text: "Read visible text",
-                    });
-                    if (!text.trim() || text.trim() === "NO_TEXT")
-                      throw Error("No text found. Try a closer photo.");
-                    accept(text);
-                    preview("");
-                  })
-                }
-              >
-                Send photo to Gemini to read text
-              </button>
-              <button onClick={() => preview("")}>Remove</button>
-            </>
-          )}
-        </>
-      ) : (
-        <p>
-          Photo reading requires a signed-in Gemini plan and connection. You can
-          still type below.
-        </p>
-      )}
-    </div>
-  );
-}
+import Attachments, { SendTo } from "./Attachments";
+import { Plus, X } from "@phosphor-icons/react";
+import "./travel-tools.css";
+const Lessons = React.lazy(() => import("./Lessons"));
 export function Talk({
+  profiles,
+  onThread,
+  refresh,
   loginDraft,
   features,
   user,
@@ -239,13 +165,8 @@ export function Talk({
   const [reference, setReference] = useState(
     () => localStorage.getItem("jetgo-reference") ?? "en",
   );
-  const [quiz, next] = useState(0),
-    [answer, choose] = useState(null),
-    [score, points] = useState(0),
-    [heard, record] = useState("");
-  const lessons = sources.some((s) => s[0] === lang) ? lang : "en",
-    active = cards[quiz],
-    count = lessons === "en" ? cards.length : 4;
+  const [attached, toggleAttach] = useState(initial?.tab === "Camera");
+  const lessons = sources.some((s) => s[0] === lang) ? lang : "en";
   const dialog = useRef(),
     input = useRef(),
     revision = useRef(0);
@@ -288,11 +209,8 @@ export function Talk({
     if (n === "Offline") return open("Library");
     change(n);
     warn("");
-    record("");
     window.speechSynthesis?.cancel();
-    if (n === "Camera" && tab !== n) {
-      direction(true);
-    }
+    toggleAttach(n === "Camera");
     if (n === "Conversation" && ["auto", "zh"].includes(lang)) {
       setLang("en");
       reset();
@@ -490,6 +408,11 @@ export function Talk({
           <button onClick={() => copy(translated)}>Copy</button>
         </div>
       </div>
+      <SendTo
+        key={result.id}
+        {...{ user, features, open, onThread, profiles }}
+        value={translated}
+      />
       {problems.map((s) => (
         <p className="jtWarning" key={s}>
           {s}
@@ -542,7 +465,7 @@ export function Talk({
             {conversation
               ? "Face to face"
               : camera
-                ? "Photo translation"
+                ? "Photo & video"
                 : tab === "Translate"
                   ? "Talk in Mandarin"
                   : tab}
@@ -623,113 +546,32 @@ export function Talk({
           ))}
         </section>
       ) : ["Practice", "Quiz"].includes(tab) ? (
-        <section className="panel">
+        <>
+          {" "}
           <Language
             lang={lang}
             set={(v) => {
               setLang(v);
               direction(false);
-              next(0);
-              choose(null);
-              record("");
-              points(0);
             }}
           />
-          {lessons !== lang && (
-            <small>
-              Practice and quiz prompts use English for this language.
-            </small>
-          )}
-          {tab === "Quiz" ? (
-            <>
-              <p>
-                Question {quiz + 1} of {count} · {score} correct
-              </p>
-              <div className="mandarin">
-                <h2 lang="zh">{active[0]}</h2>
-                <button onClick={() => speak(active[0])}>
-                  <SpeakerHigh />
-                  Listen again
-                </button>
-              </div>
-              <p>What does it mean?</p>
-              {[0, 1, 2]
-                .map((i) => (quiz + ((i + quiz + 1) % 3)) % count)
-                .map((i) => (
-                  <button
-                    className="choice"
-                    disabled={answer !== null}
-                    key={i}
-                    onClick={() => {
-                      choose(i);
-                      if (i === quiz) points(score + 1);
-                    }}
-                  >
-                    {label(lessons, i)}
-                  </button>
-                ))}
-              {answer !== null && (
-                <>
-                  <p role="status">
-                    {answer === quiz
-                      ? "Correct!"
-                      : "Try again next round. The answer is " +
-                        label(lessons, quiz)}
-                  </p>
-                  <button
-                    className="primary"
-                    onClick={() => {
-                      choose(null);
-                      next((quiz + 1) % count);
-                      if (quiz + 1 === count) points(0);
-                    }}
-                  >
-                    {quiz + 1 === count ? "New round" : "Next phrase"}
-                  </button>
-                </>
-              )}
-            </>
-          ) : (
-            <>
-              <h3>{label(lessons, quiz)}</h3>
-              <div className="mandarin">
-                <h2 lang="zh">{active[0]}</h2>
-                <p>{active[1]}</p>
-                <button onClick={() => speak(active[0])}>
-                  <SpeakerHigh />
-                  Listen
-                </button>
-              </div>
-              <Mic key={quiz} lang="zh" onText={record} />
-              <label>
-                What your device heard
-                <input
-                  value={heard}
-                  onChange={(e) => record(e.target.value)}
-                  placeholder="Repeat or type the Chinese phrase"
-                />
-              </label>
-              {heard && (
-                <p>
-                  {normalize(heard) === normalize(active[0])
-                    ? "The words match."
-                    : "Listen and compare the highlighted phrase again."}{" "}
-                  This checks words, not pronunciation.
-                </p>
-              )}
-              <button
-                onClick={() => {
-                  next((quiz + 1) % count);
-                  choose(null);
-                  record("");
-                }}
-              >
-                <ArrowCounterClockwise />
-                Another phrase
-              </button>
-            </>
-          )}
-        </section>
+          <React.Suspense fallback={<p>Loading lessons…</p>}>
+            <Lessons
+              key={tab + lang}
+              practice={tab === "Practice"}
+              lang={lang}
+              user={user}
+              speak={speak}
+              Mic={Mic}
+              usePhrase={(phrase) => {
+                direction(true);
+                update(phrase);
+                change("Translate");
+                window.scrollTo(0, 0);
+              }}
+            />
+          </React.Suspense>
+        </>
       ) : (
         <>
           {conversation && (
@@ -782,9 +624,6 @@ export function Talk({
                     set={(v) => {
                       setLang(v);
                       reset();
-                      next(0);
-                      choose(null);
-                      points(0);
                     }}
                   />
                   <label>
@@ -808,37 +647,71 @@ export function Talk({
                     </select>
                   </label>
                 </div>
-                {camera && (
-                  <Camera
-                    enabled={features.gemini && user?.canUpgrade}
-                    {...{ run, busy: pending, accept: update, warn }}
-                  />
-                )}
-                <label>
-                  {fromMandarin ? "Their words in Mandarin" : "Your words"}
-                  <textarea
-                    className="jtInput"
-                    dir="auto"
-                    ref={input}
-                    maxLength={600}
-                    placeholder={
-                      fromMandarin ? "请在这里等。" : label(lessons, 0)
+                <div className="jtCompose">
+                  <button
+                    type="button"
+                    aria-label={
+                      attached ? "Close attachments" : "Attach photo or video"
                     }
-                    value={text}
-                    onChange={(e) => update(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (
-                        e.key === "Enter" &&
-                        !e.shiftKey &&
-                        !e.nativeEvent.isComposing &&
-                        e.keyCode !== 229
-                      ) {
-                        e.preventDefault();
-                        translate();
+                    className="jtPlus"
+                    aria-expanded={attached}
+                    onClick={() => {
+                      toggleAttach(!attached);
+                      if (camera) change("Translate");
+                    }}
+                  >
+                    {attached ? <X /> : <Plus weight="bold" />}
+                  </button>
+                  <label>
+                    {fromMandarin ? "Their words in Mandarin" : "Your words"}
+                    <textarea
+                      className="jtInput"
+                      dir="auto"
+                      ref={input}
+                      maxLength={600}
+                      placeholder={
+                        fromMandarin ? "请在这里等。" : label(lessons, 0)
                       }
+                      value={text}
+                      onChange={(e) => update(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === "Enter" &&
+                          !e.shiftKey &&
+                          !e.nativeEvent.isComposing &&
+                          e.keyCode !== 229
+                        ) {
+                          e.preventDefault();
+                          translate();
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+                {attached && (
+                  <Attachments
+                    {...{
+                      features,
+                      user,
+                      run,
+                      busy: pending,
+                      open,
+                      onThread,
+                      profiles,
+                      speak,
+                      text,
+                      refresh,
+                      language: !["auto", "zh"].includes(lang)
+                        ? lang
+                        : reference || "en",
+                    }}
+                    accept={(v, mandarin) => {
+                      direction(!!mandarin || /\p{Script=Han}/u.test(v));
+                      update(v);
+                      input.current?.focus();
                     }}
                   />
-                </label>
+                )}
                 <div className="jtBar">
                   <Mic key={source + tab} lang={source} onText={update} />
                   <button onClick={() => copy(text)} disabled={!text}>

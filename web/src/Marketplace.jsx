@@ -580,6 +580,9 @@ export function App() {
       )}
       {page === "Translate" && (
         <Talk
+          profiles={localProfiles}
+          onThread={onThread}
+          refresh={refresh}
           loginDraft={loginDraft}
           key={user?.user?.id || "guest"}
           {...{ user, open, features, lang, setLang, speak }}

@@ -1,0 +1,229 @@
+.jt .learning .lessonGrid button[aria-pressed="true"] {
+  background: #08554e;
+  color: white;
+}
+.jt .lessonGrid button[aria-pressed="true"] :is(small, svg) {
+  color: #dcfff5;
+}
+.jtCompose {
+  position: relative;
+}
+.jtCompose .jtInput {
+  padding-bottom: 58px;
+  min-height: 135px;
+}
+.jtCompose button.jtPlus {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #e44b00;
+  color: white;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  z-index: 1;
+}
+.jtCompose button[aria-expanded="true"] {
+  background: #105956;
+}
+.attachPanel,
+.mediaReply,
+.learning,
+.sendTo[open] {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.attachPanel,
+.sendTo {
+  background: #fff7eb;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid #efd8bf;
+}
+.sendTo {
+  margin-block: 10px;
+  text-align: left;
+  color: #153245;
+}
+.sendTo summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.sendTo svg,
+.attachPanel svg,
+.learning svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.sendTo textarea {
+  width: 100%;
+  min-height: 95px;
+}
+.attachPanel :is(img, video) {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #14212e;
+}
+.attachPanel .jtBar a,
+.sendTo a {
+  color: #075d59;
+  font-weight: 750;
+  padding: 8px 3px;
+}
+.pickFiles,
+.lessonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pickFiles label {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.84rem;
+  background: white;
+  padding: 12px 2px;
+  border: 1px solid #ebc8a5;
+  border-radius: 14px;
+}
+.pickFiles label:focus-within {
+  outline: 3px solid teal;
+}
+.pickFiles label.locked {
+  opacity: 0.55;
+  cursor: default;
+}
+.pickFiles input[type="file"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+.pickFiles svg,
+.lessonGrid svg {
+  font-size: 29px;
+  color: #097469;
+}
+.lessonGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr));
+}
+.learning {
+  max-width: 790px;
+  margin: 20px auto;
+}
+.learnBar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.learnBar strong {
+  margin-right: auto;
+}
+.learnBar span {
+  border-radius: 25px;
+  background: #fff1d9;
+  color: #a43c00;
+  padding: 6px 10px;
+  font-weight: 750;
+}
+.learning .lessonGrid button,
+.learning button.learnChoice {
+  display: flex;
+  gap: 10px;
+  text-align: left;
+  align-items: center;
+  justify-content: flex-start;
+  border: 2px solid #dae3e4;
+  box-shadow: 0 3px #dae3e4;
+  border-radius: 16px;
+  background: white;
+  padding: 14px;
+  color: #14283d;
+  white-space: normal;
+}
+.lessonGrid small {
+  display: block;
+}
+.learning .lessonGrid [aria-pressed="true"],
+.learning .learnChoice.correct,
+.learnFeedback {
+  background: #e3f8ed;
+  color: #08554e;
+  border-color: #128370;
+  box-shadow: 0 3px #128370;
+}
+.learning .learnChoice.miss {
+  background: #fff1ec;
+  border-color: #dc542d;
+}
+.learning button.learnChoice:disabled {
+  opacity: 1;
+}
+.learnChoice span {
+  background: #eef3f7;
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+.challenge,
+.roundDone,
+.learnFeedback {
+  text-align: center;
+  border-radius: 18px;
+  padding: 16px;
+}
+.challenge {
+  background: #eef6ff;
+}
+.roundDone > svg {
+  font-size: 75px;
+  color: #db5800;
+}
+.lessonMeter {
+  display: flex;
+  gap: 6px;
+}
+.lessonMeter i {
+  background: #e7eded;
+  height: 9px;
+  flex: 1;
+  border-radius: 8px;
+}
+.lessonMeter i.filled {
+  background: #138274;
+}
+.learning button svg {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .lessonGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .learning .lessonGrid button {
+    padding: 10px 5px;
+    font-size: 0.85rem;
+    gap: 3px;
+  }
+  .lessonGrid svg {
+    font-size: 21px;
+  }
+  .attachPanel {
+    padding: 9px;
+  }
+}

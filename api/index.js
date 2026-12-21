@@ -1,3 +1,4 @@
+import { supportLink } from "../modules/translation/attachments.mjs";
 import { mediaReady } from "../modules/jetgo/media.mjs";
 import { search } from "../modules/booking/service.mjs";
 import { get, head, put } from "@vercel/blob";
@@ -143,13 +144,20 @@ export default async function handler(req, res) {
     !/^\w{1,22}$/.test(route) ||
     req.body?.constructor !== Object ||
     JSON.stringify(req.body).length >
-      (route === "scan" ? 1110000 : route === "trips" ? 32768 : 8192)
+      (route === "assist"
+        ? 3610000
+        : route === "scan"
+          ? 1110000
+          : route === "trips"
+            ? 32768
+            : 8192)
   )
     return res.status(400).json({ error: "Check the request." });
   if (throttle(req, route))
     return res.status(429).json({ error: "Please wait a minute." });
   if (route === "capabilities")
     return res.json({
+      wechat: supportLink(process.env),
       media: mediaReady(process.env),
       translate: !!process.env.GROQ_API_KEY,
       ai: !!process.env.GROQ_API_KEY,

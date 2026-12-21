@@ -71,7 +71,17 @@ export function application(db, env, checkpoint, secure = false) {
     if (route === "partners") return admin(user, d);
     if (["trips", "chat", "board", "buddy"].includes(route))
       return social.action(user, route, d);
-    if (["package", "suggest", "translate", "order"].includes(route))
+    if (
+      [
+        "interpret",
+        "meaning",
+        "scan",
+        "package",
+        "suggest",
+        "translate",
+        "order",
+      ].includes(route)
+    )
       return agent.run(user, route, d);
     if (route === "draft") {
       auth.requireRole(token, "merchant");

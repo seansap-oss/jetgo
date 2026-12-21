@@ -1,3 +1,4 @@
+import { taskFor, readTranslation } from "../translation/review.mjs";
 import { randomUUID } from "node:crypto";
 import { check, write } from "../storage/sqlite.mjs";
 import { cityNames } from "../journey/china.mjs";
@@ -47,7 +48,7 @@ export function aiAgent(
       data.consent === true &&
         typeof text === "string" &&
         text.trim() &&
-        text.length <= 600,
+        text.length <= (route === "meaning" ? 1500 : 600),
       "Review up to 600 characters first.",
     );
     const provider = data.premium === true ? "gemini" : "groq";
@@ -58,7 +59,9 @@ export function aiAgent(
     const key = provider === "groq" ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
     check(key, "This provider is not configured.");
     let task;
-    if (route === "translate") {
+    if (["interpret", "meaning", "scan"].includes(route))
+      task = taskFor(route, data);
+    else if (route === "translate") {
       const source = inputLanguages.find((x) => x[0] === lang);
       check(source);
       const reverse = data.fromMandarin === true;
@@ -152,13 +155,44 @@ export function aiAgent(
           ],
           reasoning_effort: "low",
           reasoning_format: "hidden",
-          max_completion_tokens: 640,
+          max_completion_tokens:
+            route === "interpret"
+              ? 1600
+              : route === "scan" || route === "meaning"
+                ? 1000
+                : 640,
+          ...(route === "interpret"
+            ? { response_format: { type: "json_object" } }
+            : {}),
         }
       : {
           systemInstruction: { parts: [{ text: prompt }] },
-          contents: [{ parts: [{ text }] }],
+          contents: [
+            {
+              parts:
+                route === "scan"
+                  ? [
+                      { text: "Read the photo." },
+                      {
+                        inlineData: {
+                          mimeType: "image/jpeg",
+                          data: data.image,
+                        },
+                      },
+                    ]
+                  : [{ text }],
+            },
+          ],
           generationConfig: {
-            maxOutputTokens: 640,
+            maxOutputTokens:
+              route === "interpret"
+                ? 1600
+                : route === "scan" || route === "meaning"
+                  ? 1000
+                  : 640,
+            ...(route === "interpret"
+              ? { responseMimeType: "application/json" }
+              : {}),
             thinkingConfig: { thinkingLevel: "minimal" },
           },
         };
@@ -241,6 +275,7 @@ export function aiAgent(
       );
       return { provider, copy: { ru: copy.ru, en: copy.en, de: copy.de } };
     }
+    if (route === "interpret") return readTranslation(output, data);
     return output.trim();
   }
   return { run, state, report, entitlement };

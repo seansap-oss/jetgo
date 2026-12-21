@@ -142,7 +142,8 @@ export default async function handler(req, res) {
     typeof route !== "string" ||
     !/^\w{1,22}$/.test(route) ||
     req.body?.constructor !== Object ||
-    JSON.stringify(req.body).length > (route === "trips" ? 32768 : 8192)
+    JSON.stringify(req.body).length >
+      (route === "scan" ? 1110000 : route === "trips" ? 32768 : 8192)
   )
     return res.status(400).json({ error: "Check the request." });
   if (throttle(req, route))

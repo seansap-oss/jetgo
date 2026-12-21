@@ -448,12 +448,13 @@ export function App() {
     resume("");
     show(name);
   }
-  function speak(value, language = "zh-CN") {
+  function speak(value, language = "zh-CN", speed = 1) {
     if (!window.speechSynthesis)
       return tell(
         "Speech is unavailable on this device. Show the text instead.",
       );
     const audio = new SpeechSynthesisUtterance(value);
+    audio.rate = speed;
     audio.lang = language === "tl" ? "fil" : language;
     audio.onerror = () =>
       tell("No voice available for this language. Show the text instead.");
@@ -491,6 +492,10 @@ export function App() {
     };
   }, [city, page, user?.user?.id]);
   const localProfiles = profiles.filter((p) => p.city === city);
+  const loginDraft = useRef(null);
+  useEffect(() => {
+    if (page !== "Translate") loginDraft.current = null;
+  }, [page]);
   const account = user ? "Account" : "Sign in";
   return (
     <>
@@ -574,7 +579,11 @@ export function App() {
         />
       )}
       {page === "Translate" && (
-        <Talk {...{ user, open, features, lang, setLang, speak }} />
+        <Talk
+          loginDraft={loginDraft}
+          key={user?.user?.id || "guest"}
+          {...{ user, open, features, lang, setLang, speak }}
+        />
       )}
       {page === "Community" && (
         <Community
@@ -785,6 +794,7 @@ export function App() {
                     [
                       "Book",
                       "Inbox",
+                      "Translate",
                       "China",
                       "Business",
                       "Admin",

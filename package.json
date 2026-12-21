@@ -1,6 +1,7 @@
 {
   "name": "jetgo",
-  "type":"module","private": true,
+  "type": "module",
+  "private": true,
   "engines": {
     "node": "24.x"
   },
@@ -11,10 +12,10 @@
   },
   "devDependencies": {
     "china-division": "2.7.0",
-    "pinyin-pro": "3.29.5",
     "prettier": "3.10.3"
   },
   "dependencies": {
+    "pinyin-pro": "3.29.5",
     "@vercel/blob": "3.0.0"
   }
 }

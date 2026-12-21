@@ -90,6 +90,11 @@ define(
 );
 define("trips", "id trip city", "save delete list");
 define("chat", "city room handle text id", "block unblock send report");
+define(
+  "stories",
+  "city url name text photo id updated cursor",
+  "read publish remove report like comment",
+);
 define("board", "city price name id", "post remove");
 define("buddy", "city point handle id minutes note", "update share stop");
 define("route", "city mode start end consent");

@@ -2,6 +2,10 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./Marketplace.jsx";
 
+if (location.hash.startsWith("#incoming?")) {
+  sessionStorage.setItem("jetgo-incoming", location.hash.slice(10));
+  history.replaceState({}, "", "/#explore");
+}
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
@@ -17,3 +21,4 @@ if ("serviceWorker" in navigator && import.meta.env.PROD)
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 
 import "./portal.css";
+import "./discover.css";

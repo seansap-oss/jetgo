@@ -1,0 +1,460 @@
+.jetHeader .identity .jgIcon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+.jgIcon span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  overflow: hidden;
+}
+.jetHeader .identity .jgIcon {
+  padding: 0;
+  border: none;
+  width: 36px;
+}
+.jetHeader .identity {
+  gap: 5px;
+}
+.jgHero,
+.jgPlaces a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  background: #123239;
+}
+.jgHero {
+  height: clamp(265px, 62vw, 455px);
+  touch-action: pan-y pinch-zoom;
+  max-width: 1600px;
+  margin: auto;
+}
+.scene,
+.scene span,
+.jgHero > img,
+.jgHero > video,
+.jgPlaces img,
+.jgHero:after,
+.jgPlaces a:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.scene {
+  overflow: hidden;
+  container-type: size;
+}
+.scene span {
+  background-image: url(/cities.png);
+  background-size: 300% 400%;
+  width: max(101cqw, 202cqh);
+  height: max(101cqh, 50.5cqw);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.jgHero:after,
+.jgPlaces a:after {
+  content: "";
+  background: linear-gradient(90deg, #001326a1, transparent 85%);
+  pointer-events: none;
+  z-index: -1;
+}
+.jgHero:has(video):after {
+  display: none;
+}
+.jgHero > video {
+  background: black;
+  object-fit: contain;
+  z-index: 0;
+}
+.jgHero:has(video) :is(.jgPager, .jgDock) {
+  bottom: 56px;
+}
+.jgHero:has(video) .jgCopy {
+  top: 12%;
+  pointer-events: none;
+}
+.jgHero:has(video) .jgCopy :is(a, button) {
+  pointer-events: auto;
+}
+.jgHero button,
+.jgHero a {
+  color: white;
+  text-shadow: 0 1px 5px #0008;
+}
+.jgCopy {
+  position: absolute;
+  top: 46%;
+  left: 5%;
+  transform: translateY(-50%);
+  max-width: 80%;
+  text-shadow: 0 2px 12px #0007;
+  overflow-wrap: anywhere;
+}
+.jgCopy h1 {
+  font-size: clamp(48px, 10.7vw, 95px);
+  letter-spacing: -0.055em;
+  line-height: 1.07;
+  color: white;
+}
+.jgCopy h1.smallTitle {
+  font-size: clamp(22px, 5vw, 45px);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.jgCopy strong {
+  font-size: clamp(18px, 4.6vw, 32px);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.jgCopy a,
+.jgCopy button,
+.jgPager,
+.jgBack,
+.jgKnob,
+.jgDock > div,
+.jgHero [role="status"] {
+  background: #08121bb8;
+  border-radius: 32px;
+  backdrop-filter: blur(10px);
+}
+.jgCopy a,
+.jgCopy button {
+  display: inline-flex;
+  padding: 8px 16px;
+  margin-top: 10px;
+  text-decoration: none;
+}
+.jgPager,
+.jgBack,
+.jgDock,
+.jgHero [role="status"] {
+  position: absolute;
+  bottom: 12px;
+}
+.jgPager {
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 3px;
+}
+.jgPager button,
+.jgKnob {
+  width: 42px;
+  font-size: 21px;
+}
+.jgKnob {
+  transition: opacity 0.3s;
+  touch-action: none;
+}
+.jgKnob:focus-visible {
+  opacity: 1 !important;
+}
+.jgDock > div {
+  position: absolute;
+  bottom: 46px;
+  display: grid;
+  width: 185px;
+  border-radius: 16px;
+  padding: 4px;
+  background: #101519ed;
+}
+.jgDock > div button {
+  justify-content: flex-start;
+  padding: 0 10px;
+  font-size: 15px;
+}
+.jgHero.jgVertical {
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  height: 100dvh;
+  max-width: none;
+  touch-action: none;
+}
+.jgVertical .jgCopy {
+  top: auto;
+  bottom: 16%;
+  transform: none;
+  max-width: 73%;
+}
+.jgVertical .jgPager {
+  transform: translateX(-50%);
+  bottom: 25px;
+}
+.jgVertical .jgPager svg {
+  transform: rotate(90deg);
+}
+.jgBack {
+  left: 15px;
+  top: 25px;
+  bottom: auto;
+  padding: 0 14px;
+}
+.jgVertical aside {
+  position: absolute;
+  right: 12px;
+  bottom: 20%;
+  display: grid;
+  gap: 15px;
+}
+.jgVertical aside button {
+  background: #0006;
+  border-radius: 16px;
+  flex-direction: column;
+  width: 48px;
+  padding-block: 6px;
+}
+.jgVertical aside svg {
+  font-size: 26px;
+}
+.jgHero [role="status"] {
+  top: 1em;
+  bottom: auto;
+  right: 10px;
+  padding: 8px;
+}
+.jgPanel {
+  max-height: 86dvh;
+  width: min(96vw, 500px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.jgPanel form {
+  display: grid;
+  gap: 12px;
+}
+.jgPanel img {
+  width: 100%;
+  max-height: 170px;
+  object-fit: cover;
+}
+.jgLine,
+.jgSearch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 15px 0;
+}
+.jgLine button:not(.primary) {
+  color: var(--jade);
+}
+.jgLine h2 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 32px);
+  letter-spacing: -0.035em;
+}
+.jgSearch .citySearch {
+  min-width: 0;
+  max-width: 520px;
+  padding: 0 9px;
+  gap: 4px;
+}
+.jgSearch .citySearch svg {
+  flex: none;
+}
+.jgSearch .citySearch input {
+  font-size: 16px;
+  flex: 1;
+  width: 0;
+}
+.jgSearch [role="switch"] {
+  font-size: clamp(13px, 3vw, 17px);
+}
+.jgSearch i {
+  display: block;
+  background: #db4600;
+  width: 43px;
+  height: 24px;
+  border-radius: 24px;
+  padding: 3px;
+  box-shadow: inset 0 2px 4px #88240070;
+}
+.jgSearch i:after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #0004;
+  transition: transform 0.2s;
+}
+.jgSearch [aria-checked="true"] i:after {
+  transform: translateX(19px);
+}
+.jgPlaces {
+  display: flex;
+  gap: 12px;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.jgPlaces a {
+  flex: 0 0 calc(50% - 6px);
+  height: clamp(142px, 35vw, 230px);
+  border-radius: 18px;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  font-size: clamp(16px, 3.4vw, 23px);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.jgPlaces a:after {
+  background: linear-gradient(transparent 30%, #001724cc);
+}
+.jgPlaces.List {
+  display: grid;
+}
+.jgPlaces.List a {
+  height: 115px;
+}
+.jgArrival {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 18px;
+  margin: 20px 0;
+  font-size: 18px;
+}
+.jgArrival svg {
+  color: var(--accent);
+  font-size: 32px;
+}
+.jgArrival span {
+  flex: 1;
+}
+.jgArrival small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.jgShortcut,
+.jgMore summary {
+  padding: 10px;
+  color: var(--jade);
+  font-weight: 750;
+}
+@media (max-width: 540px) {
+  .jetHeader .bar {
+    padding-inline: 12px;
+    gap: 7px;
+  }
+  .jetHeader .brand {
+    font-size: 22px;
+  }
+  .jetHeader .identity {
+    gap: 1px;
+  }
+  .jetHeader .identity .jgIcon {
+    width: 31px;
+  }
+  .jgPanel {
+    margin: auto auto 0;
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+  }
+  .jgHome {
+    margin-inline: -4px;
+  }
+}
+@media (max-width: 360px) {
+  .jetHeader .brand {
+    font-size: 18px;
+  }
+  .jgSearch .citySearch > svg {
+    display: none;
+  }
+}
+
+.jgInline .atlas,
+.jgInline .cartography {
+  height: 320px;
+  position: relative;
+  top: 0;
+}
+.jgSteps {
+  border-left: 2px solid #dfceba;
+  padding-left: 16px;
+}
+.jgSteps label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.jgSteps progress {
+  width: 100%;
+  accent-color: #006457;
+}
+.jgSteps input {
+  accent-color: #006457;
+}
+.jgHero:has(video) .jgDock > div {
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+}
+.jgHero:has(video):not(.jgVertical) .jgDock > div {
+  max-height: 154px;
+}
+.jgHero:has(video) .jgPager {
+  opacity: 0.45;
+}
+.jgHero:has(video) .jgPager:hover,
+.jgHero:has(video) .jgPager:focus-within {
+  opacity: 1;
+}
+.jgPanel form label {
+  margin: 0;
+}
+.jgPanel form input,
+.jgPanel form select {
+  margin: 4px 0;
+}
+.jgPanel form {
+  gap: 8px;
+}
+.jgPanel form p {
+  font-size: 0.85rem;
+}
+@media (max-width: 540px) {
+  dialog.jgPanel {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 24px 24px 0 0;
+    padding: 18px;
+  }
+}
+
+.jgIcon {
+  position: relative;
+}
+.jgCount {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  background: #b83700;
+  color: white;
+  font-size: 11px;
+  border-radius: 50%;
+  padding: 2px 5px;
+}
+.feed a {
+  overflow-wrap: anywhere;
+}

@@ -1,9 +1,10 @@
 import AccountSecurity from "./AccountSecurity";
 import { centers } from "../../modules/journey/centers.mjs";
 import { distance } from "../../modules/journey/atlas.mjs";
-import { Hero } from "./Hero";
+import { Discover } from "./Discover";
+import { Hero, SavedStories } from "./Hero";
 import { Navigation, Menu, Offline } from "./Navigation";
-import { Directory, CitySearch } from "./Directory";
+import { Directory } from "./Directory";
 import { ProfileEditor, ProfileReviews } from "./Profiles";
 import { cityOf, areaLabels, info } from "../../modules/journey/china.mjs";
 import { ChinaGuide, DestinationPicker, PartnerDesk } from "./China";
@@ -80,6 +81,18 @@ function nearby(setArea, setMessage) {
         Object.entries(table)
           .map(([k, v]) => [k, distance(v, point) ?? Infinity])
           .sort((a, b) => a[1] - b[1])[0];
+      const airport = nearest({
+        "Beijing Capital (PEK)": [40.08, 116.58],
+        "Beijing Daxing (PKX)": [39.51, 116.41],
+        "Shanghai Pudong (PVG)": [31.14, 121.81],
+        "Shanghai Hongqiao (SHA)": [31.2, 121.34],
+        "Guangzhou Baiyun (CAN)": [23.39, 113.3],
+        "Xi’an Xianyang (XIY)": [34.45, 108.75],
+      });
+      if (c.accuracy <= 1500 && airport[1] < 5) {
+        setArea(airport[0].split(" ")[0]);
+        return setMessage("Near " + airport[0] + ". Confirm your destination.");
+      }
       const district = nearest(places),
         city = nearest(centers);
       if (c.accuracy > 1500 || Math.min(city[1], district[1]) > 40)
@@ -425,7 +438,14 @@ export function App() {
     );
     return () => clearInterval(timer);
   }, [traveler]);
+  const [full, mode] = useState(() => read("full", false)),
+    [requestShare, request] = useState(false);
   function open(name, o) {
+    if (name === "Share a post") {
+      go("Explore");
+      request(true);
+      return;
+    }
     if (name === "Business profile" && !user) {
       open("Sign in");
       resume(name);
@@ -517,7 +537,10 @@ export function App() {
   const account = user ? "Account" : "Sign in";
   return (
     <>
-      <Navigation {...{ page, open, langs, account, sheet }} />
+      <Navigation
+        updates={user?.inbox?.length}
+        {...{ page, open, langs, account, sheet }}
+      />
       {["China", "Business", "Personal", "Admin", "Library", "Inbox"].includes(
         page,
       ) && (
@@ -624,84 +647,98 @@ export function App() {
           <Hero
             key={area}
             profiles={localProfiles}
-            {...{ area, open }}
+            {...{ city, user, open, chooseArea, requestShare }}
+            addTrip={(item) => {
+              const t = state.trip;
+              const note = [t.notes[t.start], item.name, item.url]
+                .filter(Boolean)
+                .join("\n");
+              if (note.length > 400) return false;
+              setState({
+                ...state,
+                dirty: true,
+                trip: { ...t, notes: { ...t.notes, [t.start]: note } },
+              });
+              go("Trip");
+              return true;
+            }}
+            consume={() => request(false)}
             visit={(id) => {
               go("Businesses");
               inspect(id);
             }}
           />
           <main>
-            <div className="homeLinks">
-              <CitySearch {...{ city, chooseArea, open }} />
-              <button onClick={() => go("Businesses")}>
-                <Storefront />
-                Local businesses
-              </button>
-              <button onClick={() => go("Offers")}>
-                <Tag />
-                Local offers
-              </button>
-              <button onClick={() => open("Offer alerts")}>
-                <Bell />
-                Alerts {user?.inbox?.length || ""}
-              </button>
-            </div>
-            <div className="cnShort">
-              <button onClick={() => open("China")}>
-                China arrivals & borders →
-              </button>
-              <button onClick={() => bookChina(city)}>Stay in {city}</button>
-              <button onClick={() => open("Library")}>Offline Mandarin</button>
-            </div>
-            <ChinaGuide
-              {...{ city, chooseArea, open }}
-              plan={() => {
-                if (
-                  state.dirty &&
-                  !confirm("Replace the unsaved draft with a new itinerary?")
-                )
-                  return;
-                setState({
-                  trip: {
-                    ...defaults(),
-                    city,
-                    airport:
-                      city === "Shanghai"
-                        ? "Shanghai Pudong International Airport"
-                        : "",
-                  },
-                });
-                go("Trip");
+            <Discover
+              {...{ city, chooseArea, open, full, user }}
+              change={(v) => mode(remember("full", v))}
+              profiles={localProfiles}
+              map={() => {
+                setView("Map");
+                go("Businesses");
               }}
             />
-            {!sheet && msg && <p role="alert">{msg}</p>}
-            {localProfiles.filter((x) => x.video).length > 0 && (
-              <section className="highlights">
-                <h2>Local videos</h2>
-                {localProfiles
-                  .filter((x) => x.video)
-                  .slice(0, 6)
-                  .map((p) => (
-                    <div key={p.id}>
-                      <video
-                        controls
-                        preload="none"
-                        playsInline
-                        poster={p.photo}
-                        src={p.video}
-                      />
-                      <button
-                        onClick={() => {
-                          go("Businesses");
-                          inspect(p.id);
-                        }}
-                      >
-                        {p.name}
-                      </button>
-                    </div>
-                  ))}
-              </section>
-            )}
+            <details open={full} key={String(full)} className="jgMore">
+              <summary>More across China</summary>
+              <div className="cnShort">
+                <button onClick={() => open("China")}>
+                  China arrivals & borders →
+                </button>
+                <button onClick={() => bookChina(city)}>Stay in {city}</button>
+                <button onClick={() => open("Library")}>
+                  Offline Mandarin
+                </button>
+              </div>
+              <ChinaGuide
+                {...{ city, chooseArea, open }}
+                plan={() => {
+                  if (
+                    state.dirty &&
+                    !confirm("Replace the unsaved draft with a new itinerary?")
+                  )
+                    return;
+                  setState({
+                    trip: {
+                      ...defaults(),
+                      city,
+                      airport:
+                        city === "Shanghai"
+                          ? "Shanghai Pudong International Airport"
+                          : "",
+                    },
+                  });
+                  go("Trip");
+                }}
+              />
+              {!sheet && msg && <p role="alert">{msg}</p>}
+              {localProfiles.filter((x) => x.video).length > 0 && (
+                <section className="highlights">
+                  <h2>Local videos</h2>
+                  {localProfiles
+                    .filter((x) => x.video)
+                    .slice(0, 6)
+                    .map((p) => (
+                      <div key={p.id}>
+                        <video
+                          controls
+                          preload="none"
+                          playsInline
+                          poster={p.photo}
+                          src={p.video}
+                        />
+                        <button
+                          onClick={() => {
+                            go("Businesses");
+                            inspect(p.id);
+                          }}
+                        >
+                          {p.name}
+                        </button>
+                      </div>
+                    ))}
+                </section>
+              )}
+            </details>
             <footer>
               jetgo · China pilot
               <button onClick={() => open("Business profile")}>
@@ -792,6 +829,18 @@ export function App() {
       )}
       {sheet && (
         <Sheet key={sheet} title={sheet} close={() => open("")}>
+          {sheet === "Updates" && (
+            <>
+              <div className="cnTools">
+                <button onClick={() => open("Inbox")}>Messages & stays</button>
+                <button onClick={() => open("Saved")}>Saved</button>
+                <button onClick={() => open("Offer alerts")}>
+                  Offer alerts {user?.inbox?.length || ""}
+                </button>
+              </div>
+              <SavedStories user={user} />
+            </>
+          )}
           {sheet === "Menu" && (
             <Menu
               admin={user?.user?.role === "reviewer"}
@@ -817,7 +866,7 @@ export function App() {
                     return;
                   }
                   if (
-                    [
+                    ([
                       "Book",
                       "Inbox",
                       "Translate",
@@ -825,7 +874,8 @@ export function App() {
                       "Business",
                       "Admin",
                       "Personal",
-                    ].includes(page) &&
+                    ].includes(page) ||
+                      sessionStorage.getItem("jetgo-incoming")) &&
                     !next
                   )
                     open("");
@@ -849,6 +899,20 @@ export function App() {
               <p>
                 Signed in as <b>{user.user.handle}</b> · {user.user.role}
               </p>
+              <div className="cnTools">
+                {[
+                  "Trip",
+                  "Saved",
+                  "Languages",
+                  "Library",
+                  "Share a post",
+                  "Updates",
+                ].map((v) => (
+                  <button key={v} onClick={() => open(v)}>
+                    {v}
+                  </button>
+                ))}
+              </div>
               <AccountSecurity
                 staff={user.user.role === "reviewer"}
                 security={user.security}
@@ -1122,6 +1186,7 @@ export function App() {
           )}
           {sheet === "Saved" && (
             <>
+              <SavedStories user={user} />
               <h3>Saved places</h3>
               {saved.map((id) => {
                 const data = JSON.parse(

@@ -109,7 +109,11 @@ test("free group quota resets at Shanghai midnight. Premium group and direct cha
   advance(61000);
   assert.equal(a("chat").left, 10);
   assert.throws(() => a("chat", { room: "Insiders" }));
-  assert.throws(() => a("chat", { room: "Direct", handle: "bob" }));
+  a("chat", { room: "Direct", handle: "bob", action: "send", text: "private" });
+  assert.equal(
+    b("chat", { room: "Direct", handle: "alice" }).list[0].body,
+    "private",
+  );
   tier("alice", "plus");
   tier("bob", "premium");
   tier("carol", "custom");

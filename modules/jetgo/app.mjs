@@ -1,3 +1,4 @@
+import { stories } from "../community/stories.mjs";
 import { gateway } from "../security/gateway.mjs";
 import { supportLink } from "../translation/attachments.mjs";
 import { privateMedia, ready as mediaReady } from "../security/media.mjs";
@@ -49,6 +50,12 @@ export function application(db, env, checkpoint, secure = false) {
       if (result?.draft) assets.view(result.draft);
       return result;
     }
+    if (route === "stories")
+      return stories(
+        db,
+        d,
+        token || d.action !== "read" ? auth.requireRole(token) : null,
+      );
     if (route === "browse") return market.browse(d.area, d.languages);
     if (route === "me" && !token) return null;
     const user = auth.requireRole(token);

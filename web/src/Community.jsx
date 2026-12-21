@@ -256,7 +256,17 @@ function Panel({ mode, user, lang, setLang, features, city }) {
                     <small>
                       @{m.handle} · {time(m.stamp)}
                     </small>
-                    <p dir="auto">{m.body}</p>
+                    <p dir="auto">
+                      {m.body.split(/(https:\/\/[^\s]+)/g).map((s, i) =>
+                        i % 2 ? (
+                          <a key={i} href={s} target="_blank" rel="noreferrer">
+                            {s}
+                          </a>
+                        ) : (
+                          s
+                        ),
+                      )}
+                    </p>
                     {m.handle !== name && (
                       <>
                         <button
@@ -545,9 +555,7 @@ function Panel({ mode, user, lang, setLang, features, city }) {
                   Remove listing
                 </button>
               ) : (
-                <small>
-                  Ask the seller in city chat or use Direct with Plus.
-                </small>
+                <small>Ask the seller in city chat or use Direct.</small>
               )}
             </div>
           ))}
@@ -605,14 +613,17 @@ export function Community({
             ))}
           </section>
           <section className="panel">
+            <button className="quiet" onClick={() => open("Share a post")}>
+              Share a post
+            </button>
             <h3>Traveler plans</h3>
-            <p>Free · 10 city messages daily</p>
+            <p>Free · 10 city or direct messages daily</p>
             <p>Plus · 50 and direct messaging</p>
             <p>Premium · 200 and the Insiders group</p>
             <p>Custom pilot · 500 daily</p>
             <small>
               No charges. Plans are assigned by a local operator. Daily limits
-              reset at midnight in China. Both parties need Direct access.
+              reset at midnight in China. Block unwanted contacts in chat.
             </small>
           </section>
         </aside>

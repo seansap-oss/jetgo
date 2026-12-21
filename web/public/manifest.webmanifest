@@ -20,8 +20,14 @@
     }
   ],
   "shortcuts": [
-    {"name":"Offline Mandarin","url":"/#library"},
-    { "name": "Book", "url": "/#book" },
+    {
+      "name": "Offline Mandarin",
+      "url": "/#library"
+    },
+    {
+      "name": "Book",
+      "url": "/#book"
+    },
     {
       "name": "Trip",
       "url": "/#trip"
@@ -34,5 +40,15 @@
       "name": "Local businesses",
       "url": "/#businesses"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/share-in",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
 }

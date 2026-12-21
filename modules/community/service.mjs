@@ -69,7 +69,7 @@ export function community(db, clock = Date.now) {
     const left = () =>
       plans[tier] -
       get(
-        "SELECT count(*) n FROM messages WHERE sender=? AND stamp>=?",
+        "SELECT count(*) n FROM messages WHERE sender=? AND stamp>=? AND room NOT LIKE 'story:%'",
         uid,
         start,
       ).n;
@@ -242,16 +242,10 @@ export function community(db, clock = Date.now) {
       );
     let peer = null;
     if (room === "Direct") {
-      check(tier !== "free", "Direct chat requires Plus or above");
       const target = find(d.handle);
       peer = target.id;
       check(!blocked(uid, peer), "Chat unavailable");
-      const other =
-        target.role === "merchant"
-          ? "plus"
-          : get("SELECT tier FROM memberships WHERE owner=?", peer)?.tier ||
-            "free";
-      check(other !== "free", "Both participants need direct chat access");
+
       if (d.action === "send" && user.role === "merchant")
         check(
           get(

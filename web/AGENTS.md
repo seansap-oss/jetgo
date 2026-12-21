@@ -11,3 +11,5 @@ When implementing from a selected generated mock, treat that image as the source
 Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
 
 Preserve the approved three connected layouts. Keep the Explore China and Local businesses split, linked map and results, numbered day route and return, and the business storefront with a fixed five-item phone bar. Keep samples separate from live listings.
+
+Default to photo-led Simple with city search beside Simple/Full. Keep horizontal hero, draggable vertical viewer menu, and five existing tabs. Preserve manual sharing alongside installed share target.

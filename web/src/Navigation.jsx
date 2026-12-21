@@ -28,7 +28,7 @@ const tabs = [
   ["Translate", Translate],
   ["Community", UsersThree],
 ];
-export function Navigation({ page, open, langs, account, sheet }) {
+export function Navigation({ page, open, langs, account, sheet, updates }) {
   const [expand, show] = useState(false),
     ref = useRef();
   useEffect(() => {
@@ -139,7 +139,22 @@ export function Navigation({ page, open, langs, account, sheet }) {
             {languages[langs[0]]}
             <CaretDown />
           </button>
-          <button onClick={() => link(account)}>{account}</button>
+          <button
+            className="jgIcon"
+            aria-label="Updates and saved"
+            onClick={() => link("Updates")}
+          >
+            <Bell />
+            {updates > 0 && <b className="jgCount">{updates}</b>}
+          </button>
+          <button
+            className="jgIcon"
+            aria-label={account}
+            onClick={() => link(account)}
+          >
+            <UserCircle />
+            <span>{account}</span>
+          </button>
         </div>
       </div>
     </header>
@@ -151,6 +166,7 @@ export function Menu({ open, account, admin }) {
     <div className="burgerList">
       {[
         ["Explore", "Explore China", Compass],
+        ["Share a post", "Share a post", UsersThree],
         ["China", "Arrivals & borders", MapPin],
         ["Personal", "Jetgo Personal", UserCircle],
         ["Inbox", "Messages & stays", Bell],

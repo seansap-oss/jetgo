@@ -4,7 +4,7 @@ const root = "dist/client";
 const files = [
   "/",
   "/index.html",
-  "/india.webp",
+  "/cities.png", "/india.webp",
   "/jetgo-192.png",
   "/jetgo-512.png",
   "/manifest.webmanifest",
@@ -26,6 +26,13 @@ self.addEventListener("install",e=>e.waitUntil(caches.open(key).then(c=>c.addAll
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("jetgo-shell-")&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
  const url=new URL(event.request.url);
+ if(url.origin===location.origin && url.pathname==="/share-in" && event.request.method==="POST"){
+ event.respondWith((async()=>{
+ const data=await event.request.formData(), params=new URLSearchParams();
+ for(const field of ["title","text","url"]) params.set(field,String(data.get(field)||"").slice(0,2000));
+ return Response.redirect(location.origin+"/#incoming?"+params,303);
+ })());return;
+ }
  if(event.request.method!=="GET"||url.origin!==location.origin||!paths.includes(url.pathname)||url.search)return;
  event.respondWith((async()=>{
   const cache=await caches.open(key);

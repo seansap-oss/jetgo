@@ -13,7 +13,7 @@ import {
 import { api } from "./shared";
 import { cities } from "../../modules/journey/plan.mjs";
 import { directions } from "../../modules/journey/atlas.mjs";
-import { cityNames } from "../../modules/journey/china.mjs";
+import { cityNames } from "../../modules/journey/markets.mjs";
 import {
   asiaCities,
   asiaGuides,
@@ -461,7 +461,17 @@ export function Hero({
           </small>
           {!p.video && (
             <>
-              <h1 className={index ? "smallTitle" : ""}>{p.name}</h1>
+              <h1 className={index ? "smallTitle" : ""}>
+                {!index &&
+                asiaCity &&
+                p.name === asiaCity.country + " · " + asiaCity.region ? (
+                  <>
+                    {asiaCity.country} · {asiaCity.region}
+                  </>
+                ) : (
+                  p.name
+                )}
+              </h1>
               <strong>{p.text}</strong>
             </>
           )}

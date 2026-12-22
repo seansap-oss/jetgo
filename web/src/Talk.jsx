@@ -20,13 +20,13 @@ import {
 } from "../../modules/translation/cards.mjs";
 import { api } from "./shared";
 
-export function Language({ lang, set, reverse = false }) {
+export function Language({ localCode = "zh", lang, set, reverse = false }) {
   return (
     <label>
       {reverse ? "Translate the reply into" : "Speak or type in"}
       <select value={lang} onChange={(e) => set(e.target.value)}>
         {inputLanguages
-          .filter(([k]) => !reverse || !["auto", "zh"].includes(k))
+          .filter(([k]) => !reverse || !["auto", localCode].includes(k))
           .map(([k, s]) => (
             <option key={k} value={k}>
               {s}
@@ -125,6 +125,7 @@ import { Plus, X } from "@phosphor-icons/react";
 import "./travel-tools.css";
 const Lessons = React.lazy(() => import("./Lessons"));
 export function Talk({
+  guide,
   profiles,
   onThread,
   refresh,
@@ -136,6 +137,8 @@ export function Talk({
   lang,
   setLang,
 }) {
+  const localCode = guide?.langCode.split("-")[0] || "zh",
+    localName = guide?.language || "Mandarin";
   const initial = user ? loginDraft?.current : null;
   useEffect(() => {
     if (loginDraft) loginDraft.current = null;
@@ -154,7 +157,10 @@ export function Talk({
     [rotate, flip] = useState(false),
     [history, log] = useState([]),
     [last, remember] = useState(null);
-  const key = "jetgo-saved-phrases-" + (user?.user.id || "guest");
+  const key =
+    "jetgo-saved-phrases-" +
+    (user?.user.id || "guest") +
+    (guide ? "-" + localCode : "");
   const [saved, save] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(key) || "[]");
@@ -172,8 +178,8 @@ export function Talk({
     revision = useRef(0);
   const conversation = tab === "Conversation",
     camera = tab === "Camera",
-    target = fromMandarin ? lang : "zh",
-    source = fromMandarin ? "zh" : lang;
+    target = fromMandarin ? lang : localCode,
+    source = fromMandarin ? localCode : lang;
   const translated = result?.translation;
   const billing = premium ? "Gemini" : "Groq";
   const ambiguous = /(?<![a-z])\$/i.test(text);
@@ -200,7 +206,7 @@ export function Talk({
     money("");
   }
   function direction(v) {
-    if (v && ["auto", "zh"].includes(lang)) setLang("en");
+    if (v && ["auto", localCode].includes(lang)) setLang("en");
     reverse(v);
     update("");
     backup("");
@@ -211,7 +217,7 @@ export function Talk({
     warn("");
     window.speechSynthesis?.cancel();
     toggleAttach(n === "Camera");
-    if (n === "Conversation" && ["auto", "zh"].includes(lang)) {
+    if (n === "Conversation" && ["auto", localCode].includes(lang)) {
       setLang("en");
       reset();
     }
@@ -229,6 +235,20 @@ export function Talk({
       .finally(() => wait(false));
   }
   function prepared() {
+    if (guide) {
+      const card = guide.phrases.find(
+        (p) => normalize(fromMandarin ? p.local : p.en) === normalize(text),
+      );
+      if (!card || lang !== "en" || !["", "en", localCode].includes(reference))
+        return null;
+      return {
+        offline: true,
+        translation: fromMandarin ? card.en : card.local,
+        reference:
+          reference === localCode ? card.local : reference ? card.en : "",
+        pinyin: "",
+      };
+    }
     if (phrase < 0) return null;
     function meaning(code) {
       if (code === "zh") return cards[phrase][0];
@@ -341,11 +361,13 @@ export function Talk({
   const switchSide = (
     <button className="quiet" onClick={() => direction(!fromMandarin)}>
       <ArrowsLeftRight />
-      {fromMandarin ? "Speak to a local" : "Translate a Mandarin reply"}
+      {fromMandarin
+        ? "Speak to a local"
+        : "Translate a " + localName + " reply"}
     </button>
   );
   const checkLang =
-    reference || (!["auto", "zh"].includes(source) ? source : "en");
+    reference || (!["auto", localCode].includes(source) ? source : "en");
   const review = result && (
     <div className="jtOutput">
       {reference && (
@@ -391,7 +413,7 @@ export function Talk({
         </h2>
         {result.pinyin && (
           <p className="jtPy">
-            {fromMandarin ? "Mandarin input · " : ""}
+            {fromMandarin ? localName + " input · " : ""}
             {result.pinyin}
           </p>
         )}
@@ -460,14 +482,14 @@ export function Talk({
     <main className="workspace jt">
       <div className="pageTitle">
         <div>
-          <small>JETGO · 普通话</small>
+          <small>JETGO · {guide?.local || "普通话"}</small>
           <h1>
             {conversation
               ? "Face to face"
               : camera
                 ? "Photo & video"
                 : tab === "Translate"
-                  ? "Talk in Mandarin"
+                  ? "Talk in " + localName
                   : tab}
           </h1>
         </div>
@@ -577,23 +599,26 @@ export function Talk({
           {conversation && (
             <section className={"panel jtFace" + (rotate ? " flipped" : "")}>
               <div className="jtBar">
-                <b>普通话 · Mandarin</b>
+                <b>{localName}</b>
                 <button onClick={() => flip(!rotate)}>Rotate 180°</button>
               </div>
-              <h2 lang="zh">
+              <h2 lang={localCode}>
                 {last
                   ? last.fromMandarin
                     ? last.text
                     : last.translation
-                  : "您好！请用普通话回答。"}
+                  : guide?.phrases[0]?.local || "您好！请用普通话回答。"}
               </h2>
               {last && (
                 <button
                   onClick={() =>
-                    speak(last.fromMandarin ? last.text : last.translation)
+                    speak(
+                      last.fromMandarin ? last.text : last.translation,
+                      guide?.langCode || "zh-CN",
+                    )
                   }
                 >
-                  播放 · Listen
+                  Listen
                 </button>
               )}
               <button
@@ -603,7 +628,7 @@ export function Talk({
                   input.current?.focus();
                 }}
               >
-                中文回复 · Reply in Mandarin
+                Reply in {localName}
               </button>
             </section>
           )}
@@ -612,13 +637,14 @@ export function Talk({
               <fieldset disabled={pending}>
                 <div className="jtBar">
                   <b>
-                    {fromMandarin ? "Mandarin" : names.get(lang)} →{" "}
+                    {fromMandarin ? localName : names.get(lang)} →{" "}
                     {names.get(target)}
                   </b>
                   {switchSide}
                 </div>
                 <div className="two">
                   <Language
+                    localCode={localCode}
                     reverse={fromMandarin}
                     lang={lang}
                     set={(v) => {
@@ -663,14 +689,18 @@ export function Talk({
                     {attached ? <X /> : <Plus weight="bold" />}
                   </button>
                   <label>
-                    {fromMandarin ? "Their words in Mandarin" : "Your words"}
+                    {fromMandarin
+                      ? "Their words in " + localName
+                      : "Your words"}
                     <textarea
                       className="jtInput"
                       dir="auto"
                       ref={input}
                       maxLength={600}
                       placeholder={
-                        fromMandarin ? "请在这里等。" : label(lessons, 0)
+                        fromMandarin
+                          ? guide?.phrases[0]?.local || "请在这里等。"
+                          : guide?.phrases[0]?.en || label(lessons, 0)
                       }
                       value={text}
                       onChange={(e) => update(e.target.value)}
@@ -701,12 +731,16 @@ export function Talk({
                       speak,
                       text,
                       refresh,
-                      language: !["auto", "zh"].includes(lang)
+                      localCode,
+                      language: !["auto", localCode].includes(lang)
                         ? lang
                         : reference || "en",
                     }}
                     accept={(v, mandarin) => {
-                      direction(!!mandarin || /\p{Script=Han}/u.test(v));
+                      direction(
+                        !!mandarin ||
+                          (localCode === "zh" && /\p{Script=Han}/u.test(v)),
+                      );
                       update(v);
                       input.current?.focus();
                     }}
@@ -780,34 +814,63 @@ export function Talk({
               Close
             </button>
           </dialog>
-          <details className="panel jtPhrases">
-            <summary>Airport phrases · {cards.length}</summary>
-            <p>
-              Tap to fill the editor. Four essentials in {sources.length}{" "}
-              languages, with English for other prompts.
-            </p>
-            {cards.map(([zh, py], i) => (
-              <div key={zh} className="phraseRow">
-                <button
-                  dir="auto"
-                  onClick={() => {
-                    change("Translate");
-                    reverse(false);
-                    if (i >= 4 || lessons !== lang) setLang("en");
-                    update(label(lessons, i));
-                    input.current?.focus();
-                  }}
-                >
-                  {label(lessons, i)}
-                  <span lang="zh">{zh}</span>
-                  <small>{py}</small>
-                </button>
-                <button aria-label={"Play " + zh} onClick={() => speak(zh)}>
-                  <SpeakerHigh />
-                </button>
-              </div>
-            ))}
-          </details>
+          {guide ? (
+            <details className="panel jtPhrases">
+              <summary>Airport phrases · {localName}</summary>
+              {guide.phrases.map((p) => (
+                <div className="phraseRow" key={p.local}>
+                  <button
+                    onClick={() => {
+                      change("Translate");
+                      reverse(false);
+                      setLang("en");
+                      update(p.en);
+                      input.current?.focus();
+                    }}
+                  >
+                    {p.en}
+                    <span lang={localCode}>{p.local}</span>
+                    <small>{p.roman}</small>
+                  </button>
+                  <button
+                    aria-label={"Play " + p.en}
+                    onClick={() => speak(p.local, guide.langCode)}
+                  >
+                    <SpeakerHigh />
+                  </button>
+                </div>
+              ))}
+            </details>
+          ) : (
+            <details className="panel jtPhrases">
+              <summary>Airport phrases · {cards.length}</summary>
+              <p>
+                Tap to fill the editor. Four essentials in {sources.length}{" "}
+                languages, with English for other prompts.
+              </p>
+              {cards.map(([zh, py], i) => (
+                <div key={zh} className="phraseRow">
+                  <button
+                    dir="auto"
+                    onClick={() => {
+                      change("Translate");
+                      reverse(false);
+                      if (i >= 4 || lessons !== lang) setLang("en");
+                      update(label(lessons, i));
+                      input.current?.focus();
+                    }}
+                  >
+                    {label(lessons, i)}
+                    <span lang="zh">{zh}</span>
+                    <small>{py}</small>
+                  </button>
+                  <button aria-label={"Play " + zh} onClick={() => speak(zh)}>
+                    <SpeakerHigh />
+                  </button>
+                </div>
+              ))}
+            </details>
+          )}
         </>
       )}
     </main>

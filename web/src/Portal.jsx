@@ -1,3 +1,5 @@
+import { Arrival } from "./Discover";
+import { guideFor } from "../../modules/journey/markets.mjs";
 import React, { useState, useEffect } from "react";
 import { api, languages } from "./shared";
 import { ProfileEditor, ProfileReviews } from "./Profiles";
@@ -545,11 +547,23 @@ export default function Portal(props) {
           ...(admin ? ["Admin"] : []),
         ].map((n) => (
           <button key={n} aria-pressed={page === n} onClick={() => open(n)}>
-            {n}
+            {n === "China" ? guideFor(props.city)?.name || n : n}
           </button>
         ))}
       </div>
-      {page === "China" && <China {...props} />}
+      {page === "China" &&
+        (guideFor(props.city) ? (
+          <Arrival
+            onAirport={props.onAirport}
+            key={props.city}
+            city={props.city}
+            open={open}
+            owner={user?.user?.id || "guest"}
+            initial
+          />
+        ) : (
+          <China {...props} />
+        ))}
       {page === "Admin" &&
         (admin ? (
           <Admin {...props} />

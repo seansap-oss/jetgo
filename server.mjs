@@ -62,6 +62,7 @@ const mime = {
   ".css": "text/css",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
   ".mp3": "audio/mpeg",
   ".mp4": "video/mp4",
   ".webp": "image/webp",
@@ -90,7 +91,7 @@ createServer(async (req, res) => {
   if (req.method === "GET") {
     const file = url === "/" ? "/index.html" : url;
     if (
-      !/^\/(?:assets\/)?[\w.-]+\.(?:html|css|js|woff2|png|webp|mp3|mp4|webmanifest)$/.test(
+      !/^\/(?:assets\/)?[\w.-]+\.(?:html|css|js|woff2|png|jpg|webp|mp3|mp4|webmanifest)$/.test(
         file,
       )
     )

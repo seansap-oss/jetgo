@@ -1,4 +1,5 @@
 import { validRoutes } from "./atlas.mjs";
+import { asiaCities } from "./asia.mjs";
 import { directoryStops } from "./china.mjs";
 // China dates are calendar keys, independent of the browser's time zone.
 export const today = () =>
@@ -20,6 +21,14 @@ export const fmt = (date) =>
   });
 export const cities = {
   ...directoryStops,
+  ...Object.fromEntries(
+    Object.entries(asiaCities).map(([id, c]) => [
+      id,
+      c.highlights.length
+        ? c.highlights.map((h) => h.name)
+        : ["City center", "Local market", "Local food", "Walk near your stay"],
+    ]),
+  ),
   Shanghai: [
     "The Bund",
     "Yu Garden",
@@ -338,9 +347,15 @@ export function buildDays(t) {
   }
   return days;
 }
-function stamp(date, time) {
+function stamp(date, time, city) {
+  const zone =
+    asiaCities[city]?.country === "Japan"
+      ? "+09:00"
+      : asiaCities[city]
+        ? "+07:00"
+        : "+08:00";
   return (
-    new Date(date + "T" + time + ":00+08:00")
+    new Date(date + "T" + time + ":00" + zone)
       .toISOString()
       .replace(/[-:]/g, "")
       .slice(0, 15) + "Z"
@@ -384,7 +399,7 @@ export function calendar(t) {
       "BEGIN:VEVENT",
       "UID:" + t.start + "-" + (e.key || "reminder" + i) + "@hop.local",
       "DTSTAMP:" + now,
-      "DTSTART:" + stamp(e.date, e.time),
+      "DTSTART:" + stamp(e.date, e.time, t.city),
       "DURATION:PT15M",
       "SUMMARY:" + safe(e.label),
       "BEGIN:VALARM",

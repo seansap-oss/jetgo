@@ -1,5 +1,7 @@
+import { gateways } from "../../modules/journey/arrival.mjs";
 import { Contact } from "./Stay";
-import { cityNames } from "../../modules/journey/china.mjs";
+import { getCountryForCity } from "../../modules/journey/asia.mjs";
+import { cityNames } from "../../modules/journey/markets.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import {
   AirplaneTilt,
@@ -180,18 +182,27 @@ const today = () =>
     .toISOString()
     .slice(0, 10);
 function fresh(product, seed) {
+  const port = seed?.city
+    ? gateways(seed.city, localStorage.getItem("jetgo-port-" + seed.city))[0]
+        ?.code
+    : null;
   const date = seed?.start >= today() ? seed.start : dayAfter(today(), 7);
   return {
     product,
     date,
     from: seed?.from || (seed?.city === "Beijing" ? "Shanghai" : "Beijing"),
-    to: product === "eSIM" ? "China" : seed?.city || "Shanghai",
+    to:
+      product === "eSIM"
+        ? getCountryForCity(seed?.city)
+        : seed?.city || "Shanghai",
     end: seed?.end > date ? seed.end : dayAfter(date, 3),
-    currency: "CNY",
+    currency:
+      asiaCountries.find((c) => c.name === getCountryForCity(seed?.city))
+        ?.currency || "CNY",
     adults: 1,
     rooms: 1,
     cabin: "economy",
-    legs: [{ from: "PEK", to: "SHA", date }],
+    legs: [{ from: port === "PEK" ? "SHA" : "PEK", to: port || "SHA", date }],
   };
 }
 function Choice({ label, value, choices, onChange }) {
@@ -262,7 +273,11 @@ export default function Book({
     [brief, edit] = useState(""),
     [modesOpen, setModesOpen] = useState(false),
     [tabsOverflow, setTabsOverflow] = useState(false),
-    [countryFilter, setCountryFilter] = useState("All Asia");
+    [countryFilter, setCountryFilter] = useState(
+      getCountryForCity(city) === "China"
+        ? "All Asia"
+        : getCountryForCity(city),
+    );
   const form = useRef(),
     results = useRef(),
     history = useRef(),
@@ -358,7 +373,7 @@ export default function Book({
       </label>
     );
   }
-  function city(key, label) {
+  function cityField(key, label) {
     return (
       <label>
         {label}
@@ -366,7 +381,11 @@ export default function Book({
           required
           maxLength="72"
           list={
-            rail ? "bkStations" : p === "eSIM" ? "esimCountries" : "cnDestinations"
+            rail
+              ? "bkStations"
+              : p === "eSIM"
+                ? "esimCountries"
+                : "cnDestinations"
           }
           value={q[key]}
           onFocus={(e) => e.target.select()}
@@ -408,8 +427,7 @@ export default function Book({
   useEffect(() => {
     const el = tabsRef.current;
     if (!el) return;
-    const measure = () =>
-      setTabsOverflow(el.scrollWidth > el.clientWidth + 2);
+    const measure = () => setTabsOverflow(el.scrollWidth > el.clientWidth + 2);
     measure();
     const ro =
       typeof ResizeObserver !== "undefined"
@@ -471,8 +489,15 @@ export default function Book({
               <option key={c.code} value={c.name} />
             ))}
           </datalist>
-          <div className={tabsOverflow ? "bkTabsWrap hasOverflow" : "bkTabsWrap"}>
-            <div className="bkTabs" ref={tabsRef} role="tablist" aria-label="Booking options">
+          <div
+            className={tabsOverflow ? "bkTabsWrap hasOverflow" : "bkTabsWrap"}
+          >
+            <div
+              className="bkTabs"
+              ref={tabsRef}
+              role="tablist"
+              aria-label="Booking options"
+            >
               {products.map((name, i) => {
                 const Icon = icons[i];
                 return (
@@ -536,7 +561,9 @@ export default function Book({
             ) : (
               <strong>
                 {rail
-                  ? "China Railway & international routes"
+                  ? getCountryForCity(city) === "China"
+                    ? "China Railway & international routes"
+                    : "Rail routes"
                   : p === "eSIM"
                     ? "Mobile data abroad"
                     : hotel
@@ -616,8 +643,8 @@ export default function Book({
             <div className="bkRow">
               <div className="bkPair">
                 {["Trains", "Buses", "Transfers"].includes(p) &&
-                  city("from", rail ? "From station" : "From")}
-                {city(
+                  cityField("from", rail ? "From station" : "From")}
+                {cityField(
                   "to",
                   hotel
                     ? "City or neighborhood"
@@ -896,7 +923,11 @@ export default function Book({
         <section className="bkPopular">
           <div className="bkPopularHead">
             <h2>Routes to explore</h2>
-            <div className="bkCountries" role="tablist" aria-label="Filter routes by country">
+            <div
+              className="bkCountries"
+              role="tablist"
+              aria-label="Filter routes by country"
+            >
               {["All Asia", ...asiaCountries.map((c) => c.name)].map((name) => (
                 <button
                   key={name}

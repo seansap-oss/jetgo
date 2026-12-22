@@ -1,3 +1,4 @@
+import { guideFor } from "../journey/markets.mjs";
 import { info } from "../journey/china.mjs";
 import { check } from "../storage/sqlite.mjs";
 import {
@@ -207,11 +208,18 @@ export function links(q, env = {}) {
         mode = rail ? "train" : p === "Buses" ? "bus" : "taxi",
         a = slug(q.from, rail),
         b = slug(q.to, rail);
+      const guide = guideFor(q.to) || guideFor(q.from);
+      if (rail && guide)
+        add(
+          guide.railLabel,
+          guide.railUrl,
+          "Check local services and schedules.",
+        );
       const chinese = [q.from, q.to].some(
         (v) =>
           Object.hasOwn(info, v) ||
           /[\u4e00-\u9fff]/.test(v) ||
-          ["Hong Kong", "Macau", "Mohan", "Vientiane"].includes(v),
+          ["Hong Kong", "Macau", "Mohan"].includes(v),
       );
       if (chinese && !rail) {
         const point = Object.hasOwn(info, q.from) ? info[q.from].zh : q.from;
@@ -226,19 +234,19 @@ export function links(q, env = {}) {
           "Find departure points in China. Confirm pickup, routes and price with the operator.",
         );
       }
-      if (rail && !Object.hasOwn(stations, q.from))
+      if (rail && (!guide || chinese) && !Object.hasOwn(stations, q.from))
         add(
           "China Railway 12306",
           "https://www.12306.cn/en/index.html",
           "Mainland China · Enter your stations and dates on the official site.",
         );
-      if (rail && !Object.hasOwn(stations, q.from))
+      if (rail && (!guide || chinese) && !Object.hasOwn(stations, q.from))
         add(
           "Trip.com trains",
           "https://www.trip.com/trains/china/",
           "Check China routes and station names.",
         );
-      if (rail && !chinese)
+      if (rail && !chinese && !guide)
         add(
           "IRCTC",
           "https://www.irctc.co.in/nget/train-search",
@@ -250,7 +258,7 @@ export function links(q, env = {}) {
           "https://www.trip.com/airport-transfers/",
           "Select an airport and pickup point.",
         );
-      if (p === "Buses" && !chinese)
+      if (p === "Buses" && !chinese && !guide)
         add(
           "redBus",
           "https://www.redbus.in/",

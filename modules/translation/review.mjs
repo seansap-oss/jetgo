@@ -32,8 +32,10 @@ export function taskFor(route, data) {
     data.lang === "auto" ? "the detected language" : language(data.lang);
   const target = language(data.target);
   check(
-    data.target === "zh" || data.lang === "zh" || data.lang === data.reference,
-    "Select a Mandarin direction.",
+    ["zh", "ja", "th", "km", "vi", "lo"].some(
+      (code) => code === data.target || code === data.lang,
+    ) || data.lang === data.reference,
+    "Select a supported destination language.",
   );
   return (
     "Translate directly from " +

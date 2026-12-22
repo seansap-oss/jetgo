@@ -15,3 +15,5 @@ Preserve the approved three connected layouts. Keep the Explore China and Local 
 Default to photo-led Simple with city search beside Simple/Full. Keep horizontal hero, draggable vertical viewer menu, and five existing tabs. Preserve manual sharing alongside installed share target.
 
 Keep the city ticker directly below the header and above the hero in both Explore layouts. Preserve admin colour choices.
+
+Keep the homepage layout and five navigation tabs consistent across China, Thailand, Japan, Vietnam, Laos and Cambodia. Search opens the same map picker with a compact optional location button, country, province or region and destination search. Use the first profile language for navigation and interface copy. Keep local place names and original traveler text available. When UI strings change regenerate the translation allowlist with `node web/scripts/extract-ui.mjs`.

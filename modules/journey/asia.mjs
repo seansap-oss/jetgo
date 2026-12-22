@@ -1,3 +1,5 @@
+import destinations from "./destinations.json" with { type: "json" };
+import { info } from "./china.mjs";
 export const asiaGuides = {
   Japan: {
     code: "JP",
@@ -15,7 +17,7 @@ export const asiaGuides = {
     arrival: [
       {
         name: "Landed",
-        tip: "Follow Arrival signs at Haneda (HND), Narita (NRT) or Kansai (KIX). Free airport Wi-Fi connects without a local SIM.",
+        tip: "Follow arrivals signs and check the terminal map before leaving baggage claim.",
       },
       {
         name: "Immigration & Customs",
@@ -35,18 +37,58 @@ export const asiaGuides = {
       },
       {
         name: "Reach your hotel",
-        tip: "Take the Narita Express, Keisei Skyliner, Tokyo Monorail, or Airport Limousine Bus. Show your hotel address in Japanese if using a taxi.",
+        tip: "Check rail or bus departures at the airport. Show your destination in Japanese at the taxi stand.",
       },
     ],
     phrases: [
-      { situation: "Polite", local: "すみません", roman: "Sumimasen", en: "Excuse me / sorry" },
-      { situation: "Polite", local: "ありがとうございます", roman: "Arigatō gozaimasu", en: "Thank you very much" },
-      { situation: "Arrival", local: "入国審査はどこですか？", roman: "Nyūkoku shinsa wa doko desu ka?", en: "Where is immigration?" },
-      { situation: "Transport", local: "駅はどこですか？", roman: "Eki wa doko desu ka?", en: "Where is the train station?" },
-      { situation: "Transport", local: "この住所までお願いします", roman: "Kono jūsho made onegai shimasu", en: "Please take me to this address" },
-      { situation: "Food", local: "英語のメニューはありますか？", roman: "Eigo no menyū wa arimasu ka?", en: "Do you have an English menu?" },
-      { situation: "Payment", local: "カードは使えますか？", roman: "Kādo wa tsukaemasu ka?", en: "Can I pay by card?" },
-      { situation: "Help", local: "英語を話せますか？", roman: "Eigo o hanasemasu ka?", en: "Do you speak English?" },
+      {
+        situation: "Polite",
+        local: "すみません",
+        roman: "Sumimasen",
+        en: "Excuse me / sorry",
+      },
+      {
+        situation: "Polite",
+        local: "ありがとうございます",
+        roman: "Arigatō gozaimasu",
+        en: "Thank you very much",
+      },
+      {
+        situation: "Arrival",
+        local: "入国審査はどこですか？",
+        roman: "Nyūkoku shinsa wa doko desu ka?",
+        en: "Where is immigration?",
+      },
+      {
+        situation: "Transport",
+        local: "駅はどこですか？",
+        roman: "Eki wa doko desu ka?",
+        en: "Where is the train station?",
+      },
+      {
+        situation: "Transport",
+        local: "この住所までお願いします",
+        roman: "Kono jūsho made onegai shimasu",
+        en: "Please take me to this address",
+      },
+      {
+        situation: "Food",
+        local: "英語のメニューはありますか？",
+        roman: "Eigo no menyū wa arimasu ka?",
+        en: "Do you have an English menu?",
+      },
+      {
+        situation: "Payment",
+        local: "カードは使えますか？",
+        roman: "Kādo wa tsukaemasu ka?",
+        en: "Can I pay by card?",
+      },
+      {
+        situation: "Help",
+        local: "英語を話せますか？",
+        roman: "Eigo o hanasemasu ka?",
+        en: "Do you speak English?",
+      },
     ],
   },
   Thailand: {
@@ -85,18 +127,58 @@ export const asiaGuides = {
       },
       {
         name: "Reach your hotel",
-        tip: "Use the Airport Rail Link (BKK), official metered taxi queue (take a ticket) or Grab/Bolt pickup zone.",
+        tip: "Check official taxi or shuttle signs. At BKK, compare the Airport Rail Link.",
       },
     ],
     phrases: [
-      { situation: "Polite", local: "สวัสดีครับ / ค่ะ", roman: "Sawatdee khrap / kha", en: "Hello (polite)" },
-      { situation: "Polite", local: "ขอบคุณครับ / ค่ะ", roman: "Khop khun khrap / kha", en: "Thank you" },
-      { situation: "Food", local: "ไม่เผ็ดนะครับ / คะ", roman: "Mai phet na khrap / kha", en: "Not spicy, please" },
-      { situation: "Payment", local: "อันนี้ราคาเท่าไหร่?", roman: "An nee raakaa thao rai?", en: "How much is this?" },
-      { situation: "Transport", local: "ไปที่โรงแรมนี้", roman: "Pai tee rong raem nee", en: "Please go to this hotel" },
-      { situation: "Transport", local: "เปิดมิเตอร์ได้ไหม?", roman: "Poet meter dai mai?", en: "Can you turn on the meter?" },
-      { situation: "Arrival", local: "ห้องน้ำอยู่ที่ไหน?", roman: "Hong nam yoo tee nai?", en: "Where is the restroom?" },
-      { situation: "Payment", local: "เก็บเงินด้วยครับ / ค่ะ", roman: "Kep ngoen duay khrap / kha", en: "The bill, please" },
+      {
+        situation: "Polite",
+        local: "สวัสดีครับ / ค่ะ",
+        roman: "Sawatdee khrap / kha",
+        en: "Hello (polite)",
+      },
+      {
+        situation: "Polite",
+        local: "ขอบคุณครับ / ค่ะ",
+        roman: "Khop khun khrap / kha",
+        en: "Thank you",
+      },
+      {
+        situation: "Food",
+        local: "ไม่เผ็ดนะครับ / คะ",
+        roman: "Mai phet na khrap / kha",
+        en: "Not spicy, please",
+      },
+      {
+        situation: "Payment",
+        local: "อันนี้ราคาเท่าไหร่?",
+        roman: "An nee raakaa thao rai?",
+        en: "How much is this?",
+      },
+      {
+        situation: "Transport",
+        local: "ไปที่โรงแรมนี้",
+        roman: "Pai tee rong raem nee",
+        en: "Please go to this hotel",
+      },
+      {
+        situation: "Transport",
+        local: "เปิดมิเตอร์ได้ไหม?",
+        roman: "Poet meter dai mai?",
+        en: "Can you turn on the meter?",
+      },
+      {
+        situation: "Arrival",
+        local: "ห้องน้ำอยู่ที่ไหน?",
+        roman: "Hong nam yoo tee nai?",
+        en: "Where is the restroom?",
+      },
+      {
+        situation: "Payment",
+        local: "เก็บเงินด้วยครับ / ค่ะ",
+        roman: "Kep ngoen duay khrap / kha",
+        en: "The bill, please",
+      },
     ],
   },
   Vietnam: {
@@ -139,14 +221,54 @@ export const asiaGuides = {
       },
     ],
     phrases: [
-      { situation: "Polite", local: "Xin chào", roman: "Sin chow", en: "Hello" },
-      { situation: "Polite", local: "Cảm ơn", roman: "Gahm uhn", en: "Thank you" },
-      { situation: "Payment", local: "Bao nhiêu tiền?", roman: "Bow nyew tee-en?", en: "How much is this?" },
-      { situation: "Food", local: "Không cay, làm ơn", roman: "Khong gai, lahm uhn", en: "Not spicy, please" },
-      { situation: "Food", local: "Cho tôi một cà phê sữa đá", roman: "Cho toy moht cah-feh soo-ah dah", en: "One iced milk coffee, please" },
-      { situation: "Transport", local: "Cho tôi đến địa chỉ này", roman: "Cho toy den dee-ah chee nay", en: "Take me to this address" },
-      { situation: "Arrival", local: "Nhà vệ sinh ở đâu?", roman: "Nyah veh sin uh dow?", en: "Where is the restroom?" },
-      { situation: "Payment", local: "Tính tiền giúp tôi", roman: "Tinh tee-en zoop toy", en: "The bill, please" },
+      {
+        situation: "Polite",
+        local: "Xin chào",
+        roman: "Sin chow",
+        en: "Hello",
+      },
+      {
+        situation: "Polite",
+        local: "Cảm ơn",
+        roman: "Gahm uhn",
+        en: "Thank you",
+      },
+      {
+        situation: "Payment",
+        local: "Bao nhiêu tiền?",
+        roman: "Bow nyew tee-en?",
+        en: "How much is this?",
+      },
+      {
+        situation: "Food",
+        local: "Không cay, làm ơn",
+        roman: "Khong gai, lahm uhn",
+        en: "Not spicy, please",
+      },
+      {
+        situation: "Food",
+        local: "Cho tôi một cà phê sữa đá",
+        roman: "Cho toy moht cah-feh soo-ah dah",
+        en: "One iced milk coffee, please",
+      },
+      {
+        situation: "Transport",
+        local: "Cho tôi đến địa chỉ này",
+        roman: "Cho toy den dee-ah chee nay",
+        en: "Take me to this address",
+      },
+      {
+        situation: "Arrival",
+        local: "Nhà vệ sinh ở đâu?",
+        roman: "Nyah veh sin uh dow?",
+        en: "Where is the restroom?",
+      },
+      {
+        situation: "Payment",
+        local: "Tính tiền giúp tôi",
+        roman: "Tinh tee-en zoop toy",
+        en: "The bill, please",
+      },
     ],
   },
   Cambodia: {
@@ -165,7 +287,7 @@ export const asiaGuides = {
     arrival: [
       {
         name: "Landed",
-        tip: "Follow arrival signs at Siem Reap-Angkor (SAI) or Phnom Penh (PNH).",
+        tip: "Follow arrival signs at Siem Reap-Angkor (SAI) or Phnom Penh (KTI).",
       },
       {
         name: "e-Arrival & Visa",
@@ -191,12 +313,42 @@ export const asiaGuides = {
     phrases: [
       { situation: "Polite", local: "សួស្តី", roman: "Sous-dey", en: "Hello" },
       { situation: "Polite", local: "អរគុណ", roman: "Or-kun", en: "Thank you" },
-      { situation: "Payment", local: "ថ្លៃប៉ុន្មាន?", roman: "Thlai pon-man?", en: "How much is it?" },
-      { situation: "Food", local: "អត់ហឹរទេ", roman: "Ot her te", en: "Not spicy" },
-      { situation: "Transport", local: "ទៅសណ្ឋាគារនេះ", roman: "Tov san-tha-kea nih", en: "Go to this hotel" },
-      { situation: "Arrival", local: "បន្ទប់ទឹកនៅឯណា?", roman: "Ban-tob tuk nov e-na?", en: "Where is the restroom?" },
-      { situation: "Polite", local: "សុំទោស", roman: "Som toh", en: "Excuse me / sorry" },
-      { situation: "Payment", local: "គិតលុយ", roman: "Kit luy", en: "The bill, please" },
+      {
+        situation: "Payment",
+        local: "ថ្លៃប៉ុន្មាន?",
+        roman: "Thlai pon-man?",
+        en: "How much is it?",
+      },
+      {
+        situation: "Food",
+        local: "អត់ហឹរទេ",
+        roman: "Ot her te",
+        en: "Not spicy",
+      },
+      {
+        situation: "Transport",
+        local: "ទៅសណ្ឋាគារនេះ",
+        roman: "Tov san-tha-kea nih",
+        en: "Go to this hotel",
+      },
+      {
+        situation: "Arrival",
+        local: "បន្ទប់ទឹកនៅឯណា?",
+        roman: "Ban-tob tuk nov e-na?",
+        en: "Where is the restroom?",
+      },
+      {
+        situation: "Polite",
+        local: "សុំទោស",
+        roman: "Som toh",
+        en: "Excuse me / sorry",
+      },
+      {
+        situation: "Payment",
+        local: "គិតលុយ",
+        roman: "Kit luy",
+        en: "The bill, please",
+      },
     ],
   },
   Laos: {
@@ -240,13 +392,43 @@ export const asiaGuides = {
     ],
     phrases: [
       { situation: "Polite", local: "ສະບາຍດີ", roman: "Sabaidee", en: "Hello" },
-      { situation: "Polite", local: "ຂອບໃຈ", roman: "Khop jai", en: "Thank you" },
-      { situation: "Payment", local: "ອັນນີ້ເທົ່າໃດ?", roman: "An nee thao dai?", en: "How much is this?" },
+      {
+        situation: "Polite",
+        local: "ຂອບໃຈ",
+        roman: "Khop jai",
+        en: "Thank you",
+      },
+      {
+        situation: "Payment",
+        local: "ອັນນີ້ເທົ່າໃດ?",
+        roman: "An nee thao dai?",
+        en: "How much is this?",
+      },
       { situation: "Food", local: "ບໍ່ເຜັດ", roman: "Baw phet", en: "Not spicy" },
-      { situation: "Transport", local: "ໄປໂຮງແຮມນີ້", roman: "Pai hong haam nee", en: "Go to this hotel" },
-      { situation: "Arrival", local: "ຫ້ອງນ້ຳຢູ່ໃສ?", roman: "Hong nam yoo sai?", en: "Where is the restroom?" },
-      { situation: "Polite", local: "ຂໍໂທດ", roman: "Khor thot", en: "Excuse me / sorry" },
-      { situation: "Payment", local: "ເກັບເງິນແດ່", roman: "Kep ngoen dae", en: "The bill, please" },
+      {
+        situation: "Transport",
+        local: "ໄປໂຮງແຮມນີ້",
+        roman: "Pai hong haam nee",
+        en: "Go to this hotel",
+      },
+      {
+        situation: "Arrival",
+        local: "ຫ້ອງນ້ຳຢູ່ໃສ?",
+        roman: "Hong nam yoo sai?",
+        en: "Where is the restroom?",
+      },
+      {
+        situation: "Polite",
+        local: "ຂໍໂທດ",
+        roman: "Khor thot",
+        en: "Excuse me / sorry",
+      },
+      {
+        situation: "Payment",
+        local: "ເກັບເງິນແດ່",
+        roman: "Kep ngoen dae",
+        en: "The bill, please",
+      },
     ],
   },
 };
@@ -259,7 +441,8 @@ export const asiaCities = {
     photo: "/asia-japan.jpg",
     airport: "HND / NRT · Haneda & Narita",
     point: [35.6762, 139.6503],
-    summary: "Neon streets, quiet shrines, ramen alleys and direct airport rail.",
+    summary:
+      "Neon streets, quiet shrines, ramen alleys and direct airport rail.",
     highlights: [
       { name: "Senso-ji Temple & Asakusa", category: "Sights" },
       { name: "Shibuya Crossing", category: "Sights" },
@@ -304,7 +487,8 @@ export const asiaCities = {
     photo: "/asia-japan.jpg",
     airport: "CTS · New Chitose",
     point: [43.0618, 141.3545],
-    summary: "Snow festivals, miso ramen, wide parks and cool northern summers.",
+    summary:
+      "Snow festivals, miso ramen, wide parks and cool northern summers.",
     highlights: [
       { name: "Odori Park", category: "Parks" },
       { name: "Susukino Ramen Alley", category: "Food" },
@@ -319,7 +503,8 @@ export const asiaCities = {
     photo: "/asia-thailand.jpg",
     airport: "BKK / DMK · Suvarnabhumi & Don Mueang",
     point: [13.7563, 100.5018],
-    summary: "Riverside temples, skytrains, late-night street food and markets.",
+    summary:
+      "Riverside temples, skytrains, late-night street food and markets.",
     highlights: [
       { name: "Grand Palace & Wat Phra Kaew", category: "Sights" },
       { name: "Wat Arun Riverside", category: "Sights" },
@@ -452,9 +637,10 @@ export const asiaCities = {
     region: "Central Cambodia",
     zh: "ភ្នំពេញ",
     photo: "/asia-cambodia.jpg",
-    airport: "PNH · Phnom Penh",
+    airport: "KTI · Techo International",
     point: [11.5564, 104.9282],
-    summary: "Mekong riverfront promenades, gilded palaces and vibrant markets.",
+    summary:
+      "Mekong riverfront promenades, gilded palaces and vibrant markets.",
     highlights: [
       { name: "Royal Palace", category: "Sights" },
       { name: "Sisowath Quay Riverside", category: "Parks" },
@@ -494,6 +680,30 @@ export const asiaCities = {
   },
 };
 
+// Adapted GeoNames cities5000, admin1CodesASCII and LA (CC BY 4.0).
+for (const [code, region, name, local, lat, lon] of destinations) {
+  const guide = Object.values(asiaGuides).find((g) => g.code === code);
+  const existing = asiaCities[name];
+  if (
+    existing?.country === guide.name &&
+    Math.hypot(existing.point[0] - lat, existing.point[1] - lon) < 0.35
+  ) {
+    existing.region = region;
+    continue;
+  }
+  const id =
+    existing || Object.hasOwn(info, name) ? name + ", " + region : name;
+  if (!Object.hasOwn(asiaCities, id) && !Object.hasOwn(info, id))
+    asiaCities[id] = {
+      country: guide.name,
+      region,
+      zh: local,
+      photo: guide.photo,
+      point: [lat, lon],
+      highlights: [],
+      airport: "Airport finder",
+    };
+}
 export const asiaCityNames = Object.keys(asiaCities);
 export const asiaCountryNames = Object.keys(asiaGuides);
 export const isAsiaCity = (city) => Object.hasOwn(asiaCities, city);

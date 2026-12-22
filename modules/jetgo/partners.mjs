@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { areaLabels } from "../journey/china.mjs";
+import { areaLabels } from "../journey/markets.mjs";
 import { plans } from "../nearby/policy.mjs";
 import { check, write } from "../storage/sqlite.mjs";
 export function partners(db, agent) {

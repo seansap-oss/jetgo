@@ -1,4 +1,4 @@
-import { cityNames } from "../journey/china.mjs";
+import { cityNames } from "../journey/markets.mjs";
 import { networks } from "../journey/atlas.mjs";
 import { check, write } from "../storage/sqlite.mjs";
 import { randomUUID } from "node:crypto";

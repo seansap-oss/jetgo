@@ -1,5 +1,5 @@
 import { inputLanguages } from "../translation/inputs.mjs";
-import { areaLabels } from "../journey/china.mjs";
+import { areaLabels } from "../journey/markets.mjs";
 import { check } from "../storage/sqlite.mjs";
 
 export const plans = Object.freeze({

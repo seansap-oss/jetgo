@@ -41,6 +41,7 @@ export function Atlas({
   onSelect,
   route = false,
   onPin,
+  onLocate,
 }) {
   const el = useRef(null),
     mapRef = useRef(),
@@ -75,7 +76,7 @@ export function Atlas({
       timeout = setTimeout(
         () =>
           say(
-            "Street tiles unavailable. Use the stop list and AMap or Baidu links.",
+            "Street tiles unavailable. Use the stop list or directions links.",
           ),
         10000,
       );
@@ -84,7 +85,7 @@ export function Atlas({
       clearTimeout(timeout);
       say(
         el.current?.querySelector(".leaflet-tile:not(.leaflet-tile-loaded)")
-          ? "Some streets could not load. Use AMap or Baidu for directions."
+          ? "Some streets could not load. Open directions in your map app."
           : "",
       );
     });
@@ -95,7 +96,7 @@ export function Atlas({
       if (!events.current.onPin) return;
       const v = [+p.lat.toFixed(6), +p.lng.toFixed(6)];
       if (validPoint(v)) events.current.onPin(v);
-      else say("Choose a pin in mainland China.");
+      else say("Choose a supported destination.");
     });
     const resize = new ResizeObserver(() => map.invalidateSize());
     resize.observe(el.current);
@@ -255,7 +256,7 @@ export function Atlas({
       <button
         className="locate"
         aria-label="Locate me on map"
-        onClick={locate}
+        onClick={onLocate || locate}
         type="button"
       >
         <Crosshair />
@@ -265,7 +266,8 @@ export function Atlas({
           !asiaCities[city]?.point &&
           !rows.some((r) => r.point))) && (
         <span className="mapwarning">
-          {warning || "Zoom to your area or open the destination in your maps app."}
+          {warning ||
+            "Zoom to your area or open the destination in your maps app."}
         </span>
       )}
     </div>

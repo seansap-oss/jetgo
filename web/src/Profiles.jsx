@@ -1,7 +1,7 @@
 import { RoomEditor, RoomInfo } from "./Stay";
 import React, { useEffect, useState } from "react";
 import { api, languages } from "./shared";
-import { cityNames } from "../../modules/journey/china.mjs";
+import { cityNames } from "../../modules/journey/markets.mjs";
 import { businessTypes, networks } from "../../modules/journey/atlas.mjs";
 import { Atlas } from "./Atlas";
 export function ProfileEditor({ city, features }) {

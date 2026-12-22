@@ -1,3 +1,4 @@
+import { interfaceTranslator } from "../translation/interface.mjs";
 import { ticker } from "../nearby/ticker.mjs";
 import { stories } from "../community/stories.mjs";
 import { gateway } from "../security/gateway.mjs";
@@ -23,6 +24,7 @@ export function application(db, env, checkpoint, secure = false) {
     travel = bookings(db, env, checkpoint, agent),
     admin = partners(db, agent),
     listing = profiles(db, agent);
+  const localize = interfaceTranslator(agent);
   const assets = privateMedia(db, env, checkpoint);
   const inbox = desk(db),
     mail = mailbox(db, env, checkpoint);
@@ -36,6 +38,7 @@ export function application(db, env, checkpoint, secure = false) {
         stays: !!env.DUFFEL_ACCESS_TOKEN && env.DUFFEL_STAYS === "1",
         amap: !!env.AMAP_WEB_SERVICE_KEY,
       };
+    if (route === "interface") return localize(d);
     if (route === "travel")
       return travel(
         d,

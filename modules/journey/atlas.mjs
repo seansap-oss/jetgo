@@ -38,10 +38,10 @@ export const validPoint = (p) =>
   Array.isArray(p) &&
   p.length === 2 &&
   p.every(Number.isFinite) &&
-  p[0] >= 15 &&
+  p[0] >= 5 &&
   p[0] <= 55 &&
   p[1] >= 72 &&
-  p[1] <= 136;
+  p[1] <= 146;
 // Approximate WGS84 planning pins, never used as provider-specific navigation coordinates.
 export const places = {
   Shanghai: {

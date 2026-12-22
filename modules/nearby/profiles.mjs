@@ -1,7 +1,7 @@
 import { facilities } from "../jetgo/desk.mjs";
 import { randomUUID } from "node:crypto";
 import { check, write } from "../storage/sqlite.mjs";
-import { cityNames } from "../journey/china.mjs";
+import { cityNames } from "../journey/markets.mjs";
 import { businessTypes, networks, validPoint } from "../journey/atlas.mjs";
 
 function validateProfile(d) {

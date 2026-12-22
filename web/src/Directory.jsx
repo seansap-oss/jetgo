@@ -29,11 +29,8 @@ import {
   customStops,
   directions,
 } from "../../modules/journey/atlas.mjs";
-import { info, cityNames } from "../../modules/journey/china.mjs";
-import {
-  asiaCities,
-  asiaCityNames,
-} from "../../modules/journey/asia.mjs";
+import { info } from "../../modules/journey/china.mjs";
+import { asiaCities } from "../../modules/journey/asia.mjs";
 import { defaults, buildDays } from "../../modules/journey/plan.mjs";
 import { demo, guides } from "./samples";
 import { api } from "./shared";
@@ -47,99 +44,28 @@ const groups = [
   ["Services", Storefront, ["spa", "transport", "other"]],
 ];
 const norm = (s) => s.trim().toLowerCase().replace(/[’']/g, "");
-export function CitySearch({ city, chooseArea, open }) {
-  const [query, set] = useState(""),
-    [show, flip] = useState(false);
-  const allCities = [
-    ...asiaCityNames.map((c) => ({
-      name: c,
-      zh: asiaCities[c].zh,
-      region: asiaCities[c].region,
-      country: asiaCities[c].country,
-      photo: asiaCities[c].photo,
-    })),
-    ...cityNames.map((c) => ({
-      name: c,
-      zh: info[c].zh,
-      region: info[c].region,
-      country: "China",
-      photo: null,
-    })),
-  ];
-  const currentLocal = info[city]?.zh || asiaCities[city]?.zh || "";
-  const q = norm(query);
-  const matches = (
-    q
-      ? allCities.filter((c) =>
-          norm(c.name + " " + c.zh + " " + c.region + " " + c.country).includes(q),
-        )
-      : [
-          ...allCities.filter((c) =>
-            ["Shanghai", "Beijing", "Tokyo", "Bangkok", "Hanoi", "Siem Reap", "Luang Prabang"].includes(c.name),
-          ),
-        ]
-  )
-    .sort(
-      (a, b) =>
-        Number(!norm(a.name).startsWith(q)) - Number(!norm(b.name).startsWith(q)),
-    )
-    .slice(0, 10);
-  function choose(c) {
-    if (!c) return;
-    chooseArea(c);
-    set("");
-    flip(false);
-  }
+export function CitySearch({ city, open }) {
+  const local = info[city]?.zh || asiaCities[city]?.zh;
   return (
-    <form
-      className="citySearch"
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) flip(false);
-      }}
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (query) choose(matches[0]?.name);
-        else open("Location");
-      }}
-    >
+    <div className="citySearch" onClick={() => open("Location")}>
       <MagnifyingGlass />
       <input
+        readOnly
+        role="button"
+        aria-haspopup="dialog"
         aria-label="Search location"
-        autoComplete="off"
-        placeholder={city + (currentLocal ? " · " + currentLocal : "")}
-        value={query}
-        onFocus={() => flip(true)}
-        onChange={(e) => {
-          set(e.target.value);
-          flip(true);
-        }}
+        placeholder={city + (local && local !== city ? " · " + local : "")}
         onKeyDown={(e) => {
-          if (e.key === "Escape") flip(false);
+          if (["Enter", " "].includes(e.key)) {
+            e.preventDefault();
+            open("Location");
+          }
         }}
       />
-      <button
-        type="button"
-        aria-label="All cities and GPS"
-        onClick={() => open("Location")}
-      >
+      <button type="button" aria-label="All cities and GPS">
         <MapPin />
       </button>
-      {show && (
-        <div className="suggestions">
-          {!matches.length && <p>Try a city, country, or region.</p>}
-          {matches.map((c) => (
-            <button key={c.name} type="button" onClick={() => choose(c.name)}>
-              <span>
-                {c.name} · {c.zh}
-              </span>
-              <small style={{ marginLeft: "auto", opacity: 0.65 }}>
-                {c.country}
-              </small>
-            </button>
-          ))}
-        </div>
-      )}
-    </form>
+    </div>
   );
 }
 export function Place({
@@ -312,7 +238,9 @@ export function Place({
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(
-                  [info[p.city].zh, p.zh, p.address].filter(Boolean).join(" "),
+                  [(info[p.city] || asiaCities[p.city])?.zh, p.zh, p.address]
+                    .filter(Boolean)
+                    .join(" "),
                 );
                 say("Address copied.");
               } catch {

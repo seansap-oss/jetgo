@@ -1,12 +1,5 @@
 import { inputLanguages } from "../../modules/translation/inputs.mjs";
-import { areaLabels } from "../../modules/journey/china.mjs";
-import { asiaCities } from "../../modules/journey/asia.mjs";
-export const areas = {
-  ...Object.fromEntries(
-    Object.entries(asiaCities).map(([k, v]) => [k, k + " · " + v.zh]),
-  ),
-  ...areaLabels,
-};
+export { areaLabels as areas } from "../../modules/journey/markets.mjs";
 export const languages = {
   ...Object.fromEntries(inputLanguages.filter(([id]) => id !== "auto")),
   en: "English",

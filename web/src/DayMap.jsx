@@ -1,3 +1,4 @@
+import { isAsiaCity, googleMapsUrl } from "../../modules/journey/asia.mjs";
 import React, { useState } from "react";
 import {
   MapTrifold,
@@ -372,12 +373,17 @@ export function DayMap({
                   target="_blank"
                   rel="noreferrer"
                   href={
-                    real?.href ||
-                    directions(
-                      t.city,
-                      selected.name.replace(/^Back to /, ""),
-                      mode,
-                    ).AMap
+                    isAsiaCity(t.city)
+                      ? googleMapsUrl(
+                          t.city,
+                          selected.name.replace(/^Back to /, ""),
+                        )
+                      : real?.href ||
+                        directions(
+                          t.city,
+                          selected.name.replace(/^Back to /, ""),
+                          mode,
+                        ).AMap
                   }
                   onClick={(e) => {
                     if ((pos === 0 || pos === rows.length - 1) && !t.hotel) {
@@ -393,7 +399,8 @@ export function DayMap({
                     : "stop " + (pos === rows.length - 1 ? 1 : pos + 1)}
                 </a>
               </div>
-              {features.amap &&
+              {!isAsiaCity(t.city) &&
+                features.amap &&
                 pos > 0 &&
                 times[pos] > 0 &&
                 (real ? (
@@ -415,7 +422,7 @@ export function DayMap({
                 Hotel loop · Tap a stop to edit the order or get directions.
                 Dashes show straight connections. Times use rough distances and
                 assumed speeds, including the return. Check actual routes in
-                AMap. Airport transfers stay on Timeline.
+                your map app. Airport transfers stay on Timeline.
               </small>
               {(over || day.warning) && (
                 <p role="alert">

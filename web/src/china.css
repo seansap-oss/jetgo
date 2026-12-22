@@ -319,3 +319,64 @@
     padding: 6px;
   }
 }
+.destinationSheet,
+.airportGuide {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.destinationSheet .gpsCompact {
+  justify-self: start;
+  font-size: 0.89rem;
+  min-height: 36px;
+  padding: 6px 12px;
+  width: auto;
+}
+.locationFields {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 10px;
+}
+.locationFields label,
+.destinationSheet .atlas,
+.airportGuide .atlas {
+  min-width: 0;
+}
+.destinationSheet .cartography,
+.airportGuide .cartography {
+  height: clamp(150px, 24vh, 230px);
+  min-height: 0;
+}
+.destinationSheet .atlas,
+.airportGuide .atlas {
+  min-height: 150px;
+  height: clamp(150px, 24vh, 230px);
+  border-radius: 14px;
+}
+.destinationSheet select,
+.airportGuide select {
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.citySearch input[readonly] {
+  cursor: pointer;
+}
+.destinationSheet label {
+  margin: 0;
+}
+.destinationSheet {
+  gap: 9px;
+}
+.destinationSheet .primary {
+  margin: 0;
+}
+.destinationSheet .picker button {
+  gap: 8px;
+}
+@media (max-width: 350px) {
+  .locationFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

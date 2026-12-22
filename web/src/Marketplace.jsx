@@ -1,18 +1,20 @@
+import { gateways } from "../../modules/journey/arrival.mjs";
+import { useLanguage, prepareLanguage } from "./localize";
 import { release } from "./release";
 import { Help } from "./Help";
 import "./release.css";
 import { campaigns, Ticker, Copyright, Listing } from "./Campaigns";
 import { examples } from "../../modules/nearby/campaigns.mjs";
 import AccountSecurity from "./AccountSecurity";
-import { centers } from "../../modules/journey/centers.mjs";
-import { distance } from "../../modules/journey/atlas.mjs";
+import { DestinationPicker } from "./Location";
+import { guideFor } from "../../modules/journey/markets.mjs";
 import { Discover } from "./Discover";
 import { Hero, SavedStories } from "./Hero";
 import { Navigation, Menu, Offline } from "./Navigation";
 import { Directory } from "./Directory";
 import { ProfileEditor, ProfileReviews } from "./Profiles";
-import { cityOf, areaLabels, info } from "../../modules/journey/china.mjs";
-import { ChinaGuide, DestinationPicker, PartnerDesk } from "./China";
+import { cityOf } from "../../modules/journey/china.mjs";
+import { ChinaGuide, PartnerDesk } from "./China";
 import React, { useEffect, useRef, useState } from "react";
 import "@fontsource-variable/dm-sans";
 import {
@@ -29,7 +31,6 @@ import {
   SpeakerHigh,
   PlayCircle,
   X,
-  NavigationArrow,
   Storefront,
 } from "@phosphor-icons/react";
 import buns from "../../art/buns.png";
@@ -71,44 +72,6 @@ const filters = [
   ["Local Experiences", Sparkle, ["shopping", "wellness", "gaming"]],
   ["Walking Routes", PersonSimpleWalk, ["walk"]],
 ];
-function nearby(setArea, setMessage) {
-  if (!navigator.geolocation)
-    return setMessage("Choose a neighborhood manually.");
-  navigator.geolocation.getCurrentPosition(
-    ({ coords: c }) => {
-      const places = {
-        jingan: [31.224, 121.446],
-        huangpu: [31.23, 121.475],
-        pudong: [31.239, 121.5],
-      };
-      const point = [c.latitude, c.longitude];
-      const nearest = (table) =>
-        Object.entries(table)
-          .map(([k, v]) => [k, distance(v, point) ?? Infinity])
-          .sort((a, b) => a[1] - b[1])[0];
-      const airport = nearest({
-        "Beijing Capital (PEK)": [40.08, 116.58],
-        "Beijing Daxing (PKX)": [39.51, 116.41],
-        "Shanghai Pudong (PVG)": [31.14, 121.81],
-        "Shanghai Hongqiao (SHA)": [31.2, 121.34],
-        "Guangzhou Baiyun (CAN)": [23.39, 113.3],
-        "Xi’an Xianyang (XIY)": [34.45, 108.75],
-      });
-      if (c.accuracy <= 1500 && airport[1] < 5) {
-        setArea(airport[0].split(" ")[0]);
-        return setMessage("Near " + airport[0] + ". Confirm your destination.");
-      }
-      const district = nearest(places),
-        city = nearest(centers);
-      if (c.accuracy > 1500 || Math.min(city[1], district[1]) > 40)
-        return setMessage("No close match. Choose an area manually.");
-      setArea(district[1] <= 2 ? district[0] : city[0]);
-      setMessage("Approximate match. Confirm the area below.");
-    },
-    () => setMessage("Location unavailable. Choose an area below."),
-    { timeout: 8000 },
-  );
-}
 function Sheet({ title, close, children }) {
   const ref = useRef();
   useEffect(() => {
@@ -304,6 +267,15 @@ function Offer({ o, open, speak, save, saved, booked }) {
     </article>
   );
 }
+function savedAirport(city) {
+  const code = localStorage.getItem("jetgo-port-" + city);
+  const port = code && gateways(city, code).find((p) => p.code === code);
+  return port
+    ? port.code + " · " + port.name
+    : city === "Shanghai"
+      ? defaults().airport
+      : "";
+}
 export function App() {
   const [booking, setBooking] = useState(null),
     [conversation, thread] = useState(null);
@@ -319,6 +291,8 @@ export function App() {
     [state, setState] = useState(() => ({
       trip: {
         ...defaults(),
+        city: cityOf(read("destination", "Shanghai")),
+        airport: savedAirport(cityOf(read("destination", "Shanghai"))),
         checklist: [0, 1, 2, 3, 4, 5].filter((i) => read("step" + i, false)),
       },
     }));
@@ -372,10 +346,10 @@ export function App() {
     [sheet, show] = useState(""),
     [selected, select] = useState(null);
   const [area, setArea] = useState(() => read("destination", "Shanghai")),
-    [draft, setDraft] = useState(area),
     [filter, setFilter] = useState(0);
   const [langs, setLangs] = useState(() => read("languages", ["en"])),
     [saved, setSaved] = useState(() => read("saved", []));
+  useLanguage(langs[0] || "en", features.translate);
   const [msg, tell] = useState(""),
     [busy, wait] = useState(false),
     [ready, loaded] = useState(false);
@@ -482,7 +456,6 @@ export function App() {
       else history.pushState({ sheet: dialogName, place: detail }, "");
     }
     tell("");
-    setDraft(area);
     setAmount(1);
     if (o) select(o);
     if (["Reserve", "Offer alerts"].includes(name) && !traveler) {
@@ -516,11 +489,35 @@ export function App() {
       ),
     );
   }
-  function chooseArea(value) {
+  function onAirport() {
+    setState((prev) =>
+      prev.dirty || prev.id || prev.trip.id || prev.trip.city !== city
+        ? prev
+        : { ...prev, trip: { ...prev.trip, airport: savedAirport(city) } },
+    );
+  }
+  function chooseArea(value, port) {
+    if (typeof port === "string" && /^[A-Z]{3}$/.test(port))
+      localStorage.setItem("jetgo-port-" + cityOf(value), port);
     setArea(remember("destination", value));
+    if (
+      !state.dirty &&
+      !state.id &&
+      !state.trip.id &&
+      (cityOf(value) !== city || port)
+    )
+      setState({
+        ...state,
+        trip: {
+          ...state.trip,
+          city: cityOf(value),
+          airport: savedAirport(cityOf(value)),
+        },
+      });
     open("");
   }
-  const city = cityOf(area);
+  const city = cityOf(area),
+    guide = guideFor(city);
   const [ticker, configure] = useState(null);
   useEffect(() => {
     let current = true;
@@ -583,6 +580,7 @@ export function App() {
   return (
     <>
       <Navigation
+        guide={guide}
         updates={user?.inbox?.length}
         {...{ page, open, langs, account, sheet }}
       />
@@ -591,6 +589,7 @@ export function App() {
       ) && (
         <React.Suspense fallback={<main>Loading…</main>}>
           <Portal
+            onAirport={onAirport}
             key={page + (user?.user?.id || "guest")}
             initial={
               conversation?.owner === user?.user?.id ? conversation : null
@@ -667,11 +666,12 @@ export function App() {
       )}
       {page === "Translate" && (
         <Talk
+          guide={guide}
           profiles={localProfiles}
           onThread={onThread}
           refresh={refresh}
           loginDraft={loginDraft}
-          key={user?.user?.id || "guest"}
+          key={(user?.user?.id || "guest") + city}
           {...{ user, open, features, lang, setLang, speak }}
         />
       )}
@@ -736,6 +736,7 @@ export function App() {
           />
           <main>
             <Discover
+              onAirport={onAirport}
               visit={(id) => {
                 go("Businesses");
                 inspect(id);
@@ -752,37 +753,47 @@ export function App() {
               }}
             />
             <details open={full} key={String(full)} className="jgMore">
-              <summary>More across China</summary>
+              <summary>More across {guide?.name || "China"}</summary>
               <div className="cnShort">
-                <button onClick={() => open("China")}>
-                  China arrivals & borders →
-                </button>
+                {guide ? (
+                  <a href={guide.entryUrl} target="_blank" rel="noreferrer">
+                    {guide.entryLabel} ↗
+                  </a>
+                ) : (
+                  <button onClick={() => open("China")}>
+                    China arrivals & borders →
+                  </button>
+                )}
                 <button onClick={() => bookChina(city)}>Stay in {city}</button>
                 <button onClick={() => open("Library")}>
                   Offline Mandarin
                 </button>
               </div>
-              <ChinaGuide
-                {...{ city, chooseArea, open }}
-                plan={() => {
-                  if (
-                    state.dirty &&
-                    !confirm("Replace the unsaved draft with a new itinerary?")
-                  )
-                    return;
-                  setState({
-                    trip: {
-                      ...defaults(),
-                      city,
-                      airport:
-                        city === "Shanghai"
-                          ? "Shanghai Pudong International Airport"
-                          : "",
-                    },
-                  });
-                  go("Trip");
-                }}
-              />
+              {!guide && (
+                <ChinaGuide
+                  {...{ city, chooseArea, open }}
+                  plan={() => {
+                    if (
+                      state.dirty &&
+                      !confirm(
+                        "Replace the unsaved draft with a new itinerary?",
+                      )
+                    )
+                      return;
+                    setState({
+                      trip: {
+                        ...defaults(),
+                        city,
+                        airport:
+                          city === "Shanghai"
+                            ? "Shanghai Pudong International Airport"
+                            : "",
+                      },
+                    });
+                    go("Trip");
+                  }}
+                />
+              )}
               {!sheet && msg && <p role="alert">{msg}</p>}
               {localProfiles.filter((x) => x.video).length > 0 && (
                 <section className="highlights">
@@ -927,6 +938,7 @@ export function App() {
           )}
           {sheet === "Menu" && (
             <Menu
+              guide={guide}
               admin={user?.user?.role === "reviewer"}
               {...{ open, account }}
             />
@@ -1087,22 +1099,7 @@ export function App() {
             </>
           )}
           {sheet === "Location" && (
-            <>
-              <p>
-                GPS suggests the nearest city center or a supported Shanghai
-                neighborhood. Confirm the match. This lookup runs on your
-                device. Changes Explore and Community. Alerts are a separate
-                choice.
-              </p>
-              <button className="plain" onClick={() => nearby(setDraft, tell)}>
-                <NavigationArrow />
-                Use my location
-              </button>
-              <DestinationPicker value={draft} set={setDraft} />
-              <button className="primary" onClick={() => chooseArea(draft)}>
-                Use {areas[draft]}
-              </button>
-            </>
+            <DestinationPicker value={area} choose={chooseArea} />
           )}
           {sheet === "Languages" && (
             <form
@@ -1113,6 +1110,7 @@ export function App() {
                 );
                 if (new Set(languages).size !== languages.length)
                   return tell("Choose each language once.");
+                prepareLanguage(languages[0]);
                 run(async () => {
                   if (traveler) {
                     await api("preferences", {
@@ -1127,17 +1125,22 @@ export function App() {
               }}
             >
               <p>
-                Hybrid labels · Pick up to three languages for offers and
-                listing pins. A single choice adds English by default, or
-                Chinese if you choose English. Choose Russian, Chinese and
-                English to see all three where translations are available.
-                Street names and menus keep their original language.
+                Your first choice sets the app language. Add two more for offers
+                and map labels.
               </p>
+              <small>
+                Missing labels use on-device translation or free Groq. English
+                is the fallback.
+              </small>
               {["First choice", "Second choice", "Third choice"].map(
                 (label, i) => (
                   <label key={label}>
                     {label}
-                    <select name={"lang" + i} defaultValue={langs[i] || ""}>
+                    <select
+                      translate="no"
+                      name={"lang" + i}
+                      defaultValue={langs[i] || ""}
+                    >
                       {i > 0 && <option value="">None</option>}
                       {choices(languages)}
                     </select>

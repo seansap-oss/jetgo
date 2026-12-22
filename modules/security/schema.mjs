@@ -67,6 +67,13 @@ function define(routes, keys = "", actions = "") {
   }
   for (const name of routes.split(" ")) shapes.set(name, z.object(fields));
 }
+shapes.set(
+  "interface",
+  z.strictObject({
+    lang: z.string().max(12),
+    ids: z.array(z.int().nonnegative()).min(1).max(32),
+  }),
+);
 define("me touch logout logoutAll refresh capabilities");
 define(
   "travel",

@@ -1,3 +1,4 @@
+import { guideFor } from "../../modules/journey/markets.mjs";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Chats,
@@ -96,6 +97,7 @@ function Foreground({ share }) {
   );
 }
 function Panel({ mode, user, lang, setLang, features, city }) {
+  const guide = guideFor(city);
   const [data, show] = useState(null),
     [room, switchRoom] = useState(city),
     [handle, target] = useState(""),
@@ -314,13 +316,23 @@ function Panel({ mode, user, lang, setLang, features, city }) {
                           return;
                         set(true);
                         try {
-                          const translated = await api("translate", {
-                            text: message,
-                            lang,
-                            consent: true,
-                          });
+                          const translated = guide
+                            ? (
+                                await api("interpret", {
+                                  text: message,
+                                  lang,
+                                  target: guide.langCode.split("-")[0],
+                                  reference: "",
+                                  consent: true,
+                                })
+                              ).translation
+                            : await api("translate", {
+                                text: message,
+                                lang,
+                                consent: true,
+                              });
                           type(translated);
-                          say("Review the Mandarin draft before sending.");
+                          say("Review the translated draft before sending.");
                         } catch (e) {
                           say(e.message);
                         } finally {
@@ -328,7 +340,7 @@ function Panel({ mode, user, lang, setLang, features, city }) {
                         }
                       }}
                     >
-                      Translate draft to Mandarin
+                      Translate draft to {guide?.language || "Mandarin"}
                     </button>
                   )}
                   <button
@@ -586,7 +598,9 @@ export function Community({
       </button>
       <div className="pageTitle">
         <div>
-          <small>{city} · CHINA</small>
+          <small>
+            {city} · {guideFor(city)?.name || "China"}
+          </small>
           <h1>Travel together</h1>
           <button className="link" onClick={changeCity}>
             Change city

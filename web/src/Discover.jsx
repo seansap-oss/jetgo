@@ -1,5 +1,6 @@
 import { labelFor } from "./hybrid";
 import { Filters, Expand } from "./Campaigns";
+import { AirportGuide } from "./Location";
 import { Atlas } from "./Atlas";
 import { places as pins } from "../../modules/journey/atlas.mjs";
 import React, { useState } from "react";
@@ -30,6 +31,7 @@ const sections = [
 ];
 const defaults = { order: sections, hidden: [], mode: "Grid" };
 export function Discover({
+  onAirport,
   visit,
   langs,
   campaigns = [],
@@ -158,6 +160,7 @@ export function Discover({
                     }
                     href={
                       places[selected].href ||
+                      places[selected].externalUrl ||
                       directions(city, places[selected].name).AMap
                     }
                     target={places[selected].href ? "_self" : "_blank"}
@@ -215,6 +218,7 @@ export function Discover({
           </section>
         ) : s === sections[1] ? (
           <Arrival
+            onAirport={onAirport}
             key={city + (user?.user.id || "guest")}
             city={city}
             open={open}
@@ -301,7 +305,7 @@ export function Discover({
   );
 }
 
-function Arrival({ city, open, owner }) {
+export function Arrival({ onAirport, city, open, owner, initial = false }) {
   const asiaCity = isAsiaCity(city) ? asiaCities[city] : null;
   const asiaGuide = asiaCity ? asiaGuides[asiaCity.country] : null;
   const key = "arrival-v1-" + owner + "-" + city;
@@ -318,7 +322,7 @@ function Arrival({ city, open, owner }) {
   const [items, set] = useState(
       () => JSON.parse(localStorage.getItem(key) || "null") || defaultSteps,
     ),
-    [expanded, show] = useState(false),
+    [expanded, show] = useState(initial),
     [showPhrases, togglePhrases] = useState(false),
     [note, say] = useState("");
   function update(rows) {
@@ -347,19 +351,26 @@ function Arrival({ city, open, owner }) {
       >
         <AirplaneLanding />
         <span>
-          Arrival guide{asiaCity ? " · " + asiaCity.country : ""}
+          Arrival guide{asiaCity && <> · {asiaCity.country}</>}
           <small>
-            {count
-              ? count + " of " + items.length + " complete"
-              : asiaCity
-                ? asiaCity.airport + " → " + city + ", SIM, money & phrases"
-                : "Airport to " + city + ", transport, SIM and money"}
+            {count ? (
+              count + " of " + items.length + " complete"
+            ) : asiaCity ? (
+              <>
+                {asiaCity.airport} → {city} · <span>SIM, money & phrases</span>
+              </>
+            ) : (
+              <>
+                Airport to {city} · <span>Transport, SIM and money</span>
+              </>
+            )}
           </small>
         </span>
         {expanded ? "−" : "+"}
       </button>
       {expanded && (
         <div className="jgSteps">
+          <AirportGuide city={city} onAirport={onAirport} />
           {asiaGuide && (
             <div className="asiaArrivalMeta">
               <img src={asiaGuide.photo} alt={asiaGuide.name} />
@@ -375,10 +386,7 @@ function Arrival({ city, open, owner }) {
           )}
           <progress value={count} max={items.length} />
           {items.map((item, i) => (
-            <div
-              key={i}
-              style={{ marginLeft: item.child ? 22 : 0 }}
-            >
+            <div key={i} style={{ marginLeft: item.child ? 22 : 0 }}>
               <div className="jgLine">
                 <label>
                   <input
@@ -430,7 +438,8 @@ function Arrival({ city, open, owner }) {
               >
                 <Translate />
                 <span>
-                  Essential {asiaGuide.language} phrases ({asiaGuide.phrases.length})
+                  Essential {asiaGuide.language} phrases (
+                  {asiaGuide.phrases.length})
                 </span>
                 {showPhrases ? "−" : "+"}
               </button>
@@ -441,13 +450,15 @@ function Arrival({ city, open, owner }) {
                       <div>
                         <small>{ph.situation}</small>
                         <strong lang={asiaGuide.langCode}>{ph.local}</strong>
-                        <span>{ph.roman}</span>
+                        <span translate="no">{ph.roman}</span>
                         <em>{ph.en}</em>
                       </div>
                       <button
                         type="button"
                         aria-label={"Speak " + ph.en}
-                        onClick={() => speakPhrase(ph.local, asiaGuide.langCode)}
+                        onClick={() =>
+                          speakPhrase(ph.local, asiaGuide.langCode)
+                        }
                       >
                         <SpeakerHigh />
                       </button>

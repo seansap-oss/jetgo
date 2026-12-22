@@ -200,6 +200,7 @@ export default function Attachments(props) {
     user,
     open,
     language,
+    localCode = "zh",
     run,
     busy,
     accept,
@@ -269,6 +270,7 @@ export default function Attachments(props) {
           premium: true,
           consent: true,
           language,
+          target: localCode,
         });
         show(value);
         find(value.query);
@@ -430,9 +432,16 @@ export default function Attachments(props) {
                     before traveling.
                   </small>
                   <div className="jtResult">
-                    <h2 lang="zh">{reply.mandarin}</h2>
+                    <h2 lang={localCode}>{reply.mandarin}</h2>
                     <p dir="auto">{reply.gloss}</p>
-                    <button onClick={() => speak(reply.mandarin)}>
+                    <button
+                      onClick={() =>
+                        speak(
+                          reply.mandarin,
+                          localCode === "zh" ? "zh-CN" : localCode,
+                        )
+                      }
+                    >
                       Listen
                     </button>
                     <button onClick={() => accept(reply.mandarin, true)}>

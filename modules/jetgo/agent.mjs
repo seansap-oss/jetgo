@@ -6,7 +6,7 @@ import {
 import { taskFor, readTranslation } from "../translation/review.mjs";
 import { randomUUID } from "node:crypto";
 import { check, write } from "../storage/sqlite.mjs";
-import { cityNames } from "../journey/china.mjs";
+import { cityNames } from "../journey/markets.mjs";
 import { inputLanguages } from "../translation/inputs.mjs";
 const rates = { groq: [17, 36], gemini: [25, 150] };
 // Rates above are hundredths of one dollar per million tokens. Aggregate in nano-USD before rounding.
@@ -75,7 +75,8 @@ export function aiAgent(
       data.consent === true &&
         typeof text === "string" &&
         text.trim() &&
-        text.length <= (route === "meaning" ? 1500 : 600),
+        text.length <=
+          (route === "interface" ? 1600 : route === "meaning" ? 1500 : 600),
       "Review up to 600 characters first.",
     );
     const provider = data.premium === true ? "gemini" : "groq";
@@ -86,7 +87,16 @@ export function aiAgent(
     const key = provider === "groq" ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
     check(key, "This provider is not configured.");
     let task;
-    if (route === "assist") task = assistTask(data);
+    if (route === "interface") {
+      const display = inputLanguages.find(([key]) => key === lang);
+      check(display && provider === "groq");
+      task =
+        "Translate each English travel app label into " +
+        display[1] +
+        " (" +
+        lang +
+        "). Preserve order and punctuation. Return JSON with one key labels containing the array of translations, one per input.";
+    } else if (route === "assist") task = assistTask(data);
     else if (["interpret", "meaning", "scan"].includes(route))
       task = taskFor(route, data);
     else if (route === "translate") {
@@ -204,12 +214,14 @@ export function aiAgent(
           ],
           reasoning_effort: "low",
           reasoning_format: "hidden",
-          max_completion_tokens: ["assist", "interpret"].includes(route)
+          max_completion_tokens: ["assist", "interpret", "interface"].includes(
+            route,
+          )
             ? 1600
             : route === "scan" || route === "meaning"
               ? 1000
               : 640,
-          ...(route === "interpret"
+          ...(["interpret", "interface"].includes(route)
             ? { response_format: { type: "json_object" } }
             : {}),
         }

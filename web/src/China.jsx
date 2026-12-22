@@ -12,18 +12,11 @@ import {
 import { cities } from "../../modules/journey/plan.mjs";
 import {
   cityOf,
-  areaLabels,
   cityNames,
   info,
-  regions,
   hasHighlights,
 } from "../../modules/journey/china.mjs";
-import {
-  asiaCities,
-  asiaCityNames,
-  asiaCountryNames,
-  asiaGuides,
-} from "../../modules/journey/asia.mjs";
+import { areaLabels } from "../../modules/journey/markets.mjs";
 import { api } from "./shared";
 import "./china.css";
 const links = [
@@ -68,127 +61,6 @@ const links = [
     "Check current prices and policies with the booking site.",
   ],
 ];
-export function DestinationPicker({ value, set }) {
-  const [filter, search] = useState(""),
-    [region, change] = useState(""),
-    [country, setCountry] = useState("All");
-  const q = filter.trim().toLowerCase().replaceAll("'", "").replaceAll("’", "");
-  const asiaRows = asiaCityNames
-    .map((k) => ({
-      key: k,
-      label: k + " · " + asiaCities[k].zh,
-      region: asiaCities[k].region,
-      country: asiaCities[k].country,
-      photo: asiaCities[k].photo,
-    }))
-    .filter(
-      (r) =>
-        (country === "All" || country === r.country) &&
-        !region &&
-        (r.label + " " + r.region + " " + r.country)
-          .toLowerCase()
-          .replaceAll("’", "")
-          .includes(q),
-    );
-  const chinaRows =
-    country === "All" || country === "China"
-      ? Object.entries(areaLabels)
-          .map(([k, label]) => {
-            const loc = info[cityOf(k)];
-            return {
-              key: k,
-              label,
-              region: loc?.region || "China",
-              country: "China",
-              photo: null,
-            };
-          })
-          .filter(
-            (r) =>
-              (!region || r.region === region) &&
-              (r.label + " " + r.region + " china")
-                .toLowerCase()
-                .replaceAll("’", "")
-                .includes(q),
-          )
-      : [];
-  const rows = [...asiaRows, ...chinaRows];
-  return (
-    <div className="picker">
-      <div className="countrybar" role="tablist" aria-label="Filter by country">
-        {["All", "China", ...asiaCountryNames].map((c) => (
-          <button
-            key={c}
-            type="button"
-            role="tab"
-            aria-selected={country === c}
-            aria-pressed={country === c}
-            onClick={() => {
-              setCountry(c);
-              if (c !== "China") change("");
-            }}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-      {(country === "All" || country === "China") && (
-        <label>
-          China province or region
-          <select value={region} onChange={(e) => change(e.target.value)}>
-            <option value="">All 31 mainland regions</option>
-            {regions.map((r) => (
-              <option key={r}>{r}</option>
-            ))}
-          </select>
-        </label>
-      )}
-      {country !== "All" && country !== "China" && asiaGuides[country] && (
-        <div className="asiaPickerBanner">
-          <img src={asiaGuides[country].photo} alt={country} />
-          <div>
-            <strong>
-              {country} · {asiaGuides[country].local}
-            </strong>
-            <small>{asiaGuides[country].tagline}</small>
-          </div>
-        </div>
-      )}
-      <label>
-        Find a destination
-        <input
-          placeholder="Tokyo, Bangkok, Hanoi, Siem Reap, Chengdu…"
-          value={filter}
-          onChange={(e) => search(e.target.value)}
-        />
-      </label>
-      <div>
-        {!rows.length && <p>No match. Try a country, city, or region.</p>}
-        {rows.map((r) => (
-          <button
-            key={r.key}
-            type="button"
-            aria-pressed={r.key === value}
-            onClick={() => set(r.key)}
-          >
-            {r.photo && (
-              <img
-                className="pickerThumb"
-                src={r.photo}
-                alt=""
-                aria-hidden="true"
-              />
-            )}
-            <span>{r.label}</span>
-            <small>
-              {r.country === "China" ? r.region : r.country + " · " + r.region}
-            </small>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 export function ChinaGuide({ city, chooseArea, open, plan }) {
   const d = info[city] || info.Shanghai;
   const highlights = hasHighlights(city);

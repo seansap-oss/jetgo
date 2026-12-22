@@ -28,7 +28,15 @@ const tabs = [
   ["Translate", Translate],
   ["Community", UsersThree],
 ];
-export function Navigation({ page, open, langs, account, sheet, updates }) {
+export function Navigation({
+  guide,
+  page,
+  open,
+  langs,
+  account,
+  sheet,
+  updates,
+}) {
   const [expand, show] = useState(false),
     ref = useRef();
   useEffect(() => {
@@ -110,14 +118,14 @@ export function Navigation({ page, open, langs, account, sheet, updates }) {
                     <button onClick={() => link("Explore")}>
                       <Mountains />
                       <span>
-                        Explore China
+                        Explore {guide?.name || "China"}
                         <small>Cities, sights & travel guides</small>
                       </span>
                     </button>
                     <button onClick={() => link("China")}>
                       <MapPin />
                       <span>
-                        Arrivals & borders
+                        {"Arrivals & borders"}
                         <small>Stays, stations & transfers</small>
                       </span>
                     </button>
@@ -134,7 +142,7 @@ export function Navigation({ page, open, langs, account, sheet, updates }) {
           })}
         </nav>
         <div className="identity">
-          <button onClick={() => link("Languages")}>
+          <button translate="no" onClick={() => link("Languages")}>
             <Globe />
             {languages[langs[0]]}
             <CaretDown />
@@ -160,12 +168,16 @@ export function Navigation({ page, open, langs, account, sheet, updates }) {
     </header>
   );
 }
-export function Menu({ open, account, admin }) {
+export function Menu({ guide, open, account, admin }) {
   const [tip, say] = useState("");
   return (
     <div className="burgerList">
       {[
-        ["Explore", "Explore China", Compass],
+        [
+          "Explore",
+          guide ? <>Explore {guide.name}</> : "Explore China",
+          Compass,
+        ],
         ["How to use Jetgo", "How to use Jetgo", Globe],
         ["Share a post", "Share a post", UsersThree],
         ["China", "Arrivals & borders", MapPin],

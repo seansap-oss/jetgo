@@ -1,3 +1,5 @@
+import { guideFor } from "../../modules/journey/markets.mjs";
+import { asiaCities, googleMapsUrl } from "../../modules/journey/asia.mjs";
 import { DayMap, RouteTabs, saveOffline } from "./DayMap";
 import { Directions } from "./Atlas";
 import { directions } from "../../modules/journey/atlas.mjs";
@@ -29,7 +31,9 @@ import { Mic, Language } from "./Talk";
 import { api } from "./shared";
 
 function link(destination, city) {
-  return directions(city, destination).AMap;
+  return guideFor(city)
+    ? googleMapsUrl(city, destination)
+    : directions(city, destination).AMap;
 }
 function download(t) {
   const url = URL.createObjectURL(
@@ -64,8 +68,8 @@ function Import({ patch }) {
       {raw && (
         <>
           <p>
-            Review the China-local dates and times. Check which airport is the
-            destination.
+            Review the destination-local dates and times. Check which airport is
+            the destination.
           </p>
           {Object.entries(data).map(([k, v]) => (
             <div className="row" key={k}>
@@ -103,6 +107,8 @@ const checks = [
   "Find hotel transport",
 ];
 function Essentials({ t, patch, go }) {
+  const guide = guideFor(t.city),
+    currency = guide?.currency.slice(0, 3) || "CNY";
   const [from, a] = useState(100),
     [to, b] = useState(700),
     [fee, c] = useState(5);
@@ -134,31 +140,41 @@ function Essentials({ t, patch, go }) {
           Check passport, purpose, transit route and dates with the authorities.
           Verify current schedules and registration requirements separately.
         </p>
-        {[
-          ["Entry guidance", "https://en.nia.gov.cn/"],
-          [
-            "Official arrival card",
-            "https://s.nia.gov.cn/ArrivalCardFillingPC/",
-          ],
-          ["China Railway · tickets", "https://www.12306.cn/en/index.html"],
-          ...(t.city === "Shanghai"
-            ? [
-                [
-                  "Shanghai airport trains, buses and taxis",
-                  "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/7366238930024ac8b22e5adf82217bd8.html",
-                ],
-                [
-                  "Shanghai luggage storage guide",
-                  "https://english.shanghai.gov.cn/en-EditorsPick-ShopinShanghai/20240621/1790b4e1dac24ec08849f07ebd91b5b3.html",
-                ],
-              ]
-            : []),
-          [
-            "Travel and payment guidance",
-            "https://english.www.gov.cn/2025special/bizexpatsinchina2025/",
-          ],
-          ["Find luggage storage on a map", link("行李寄存", t.city)],
-        ].map(([label, url]) => (
+        {(guide
+          ? [
+              [guide.entryLabel, guide.entryUrl],
+              [guide.railLabel, guide.railUrl],
+              [
+                "Find luggage storage on a map",
+                link("luggage storage", t.city),
+              ],
+            ]
+          : [
+              ["Entry guidance", "https://en.nia.gov.cn/"],
+              [
+                "Official arrival card",
+                "https://s.nia.gov.cn/ArrivalCardFillingPC/",
+              ],
+              ["China Railway · tickets", "https://www.12306.cn/en/index.html"],
+              ...(t.city === "Shanghai"
+                ? [
+                    [
+                      "Shanghai airport trains, buses and taxis",
+                      "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/7366238930024ac8b22e5adf82217bd8.html",
+                    ],
+                    [
+                      "Shanghai luggage storage guide",
+                      "https://english.shanghai.gov.cn/en-EditorsPick-ShopinShanghai/20240621/1790b4e1dac24ec08849f07ebd91b5b3.html",
+                    ],
+                  ]
+                : []),
+              [
+                "Travel and payment guidance",
+                "https://english.www.gov.cn/2025special/bizexpatsinchina2025/",
+              ],
+              ["Find luggage storage on a map", link("行李寄存", t.city)],
+            ]
+        ).map(([label, url]) => (
           <a key={label} href={url} target="_blank" rel="noreferrer">
             {label} ↗
           </a>
@@ -173,7 +189,7 @@ function Essentials({ t, patch, go }) {
         {[
           ["Amount exchanged", from, a],
           ["Extra fee", fee, c],
-          ["CNY received", to, b],
+          [currency + " received", to, b],
         ].map(([label, v, set]) => (
           <label key={label}>
             {label}
@@ -187,7 +203,8 @@ function Essentials({ t, patch, go }) {
         ))}
         {+from > 0 && +fee >= 0 && +to > 0 && (
           <b>
-            {(+to / (+from + +fee)).toFixed(4)} CNY per source unit after fees
+            {(+to / (+from + +fee)).toFixed(4)} {currency} per source unit after
+            fees
           </b>
         )}
         <p>Example inputs only. Check live provider quotes.</p>
@@ -230,7 +247,7 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
     <>
       <div className="row">
         <h2>{fmt(day.date)}</h2>
-        <small>China time</small>
+        <small>{guideFor(t.city)?.name || "China"} time</small>
       </div>
       {day.warning && <p className="notice">{day.warning}</p>}
       {day.items.map((item) => (
@@ -407,6 +424,7 @@ export function Planner({
     if (fields.city && fields.city !== t.city)
       fields = {
         ...fields,
+        airport: "",
         routes: {},
         edits: {},
         hotelPoint: null,
@@ -512,13 +530,14 @@ export function Planner({
         <div>
           <small>MY TRIP · {t.city.toUpperCase()}</small>
           <h1>
-            {days.length
-              ? days.length +
-                " day" +
-                (days.length === 1 ? "" : "s") +
-                " in " +
-                t.city
-              : "Plan your trip"}
+            {days.length ? (
+              <>
+                {days.length} {days.length === 1 ? "day in" : "days in"}{" "}
+                {t.city}
+              </>
+            ) : (
+              "Plan your trip"
+            )}
           </h1>
         </div>
         <div className="chips">
@@ -601,7 +620,8 @@ export function Planner({
             <Import patch={patch} />
             {field("city", "City", "", Object.keys(cities))}
             <small>
-              {info[t.city]?.zh} · {info[t.city]?.region}
+              {(info[t.city] || asiaCities[t.city])?.zh} ·{" "}
+              {(info[t.city] || asiaCities[t.city])?.region}
             </small>
             {!hasHighlights(t.city) && (
               <p>
@@ -755,8 +775,8 @@ export function Planner({
             <p>
               Times and suggestions are estimates. Check routes, opening hours,
               visas and bookings with the operator or authority. We assume one
-              arrival and departure point. Use AMap first, then Baidu or Google
-              if needed. Keep the address handy for a local map app.
+              arrival and departure point. Keep the address handy for a local
+              map app.
             </p>
           </section>
         </div>

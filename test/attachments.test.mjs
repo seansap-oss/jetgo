@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDatabase } from "../modules/storage/sqlite.mjs";
-import { aiAgent } from "../modules/jetgo/agent.mjs";
+import { aiAgent } from "./free-fixture.mjs";
 import { lesson, progress, review } from "../modules/translation/lesson.mjs";
 import {
   validateVideo,

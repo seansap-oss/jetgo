@@ -630,7 +630,7 @@ export function Landing({
                 onChange={(e) => ask(e.target.value)}
               />
               <small>
-                Only your question, airport and destination go to Groq. Leave
+                Only your question, airport and destination go to approved free AI services. Leave
                 out personal details.
               </small>
               <button
@@ -658,7 +658,7 @@ export function Landing({
                   }
                 }}
               >
-                Send to Groq
+                Send to approved free AI services
               </button>
               <p translate="no">{answer}</p>
             </details>

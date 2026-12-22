@@ -77,6 +77,8 @@ export const tables = [
   "usage_log",
   "attachment_usage",
   "cooldown",
+  "ai_settings",
+  "ai_events",
   "travel_saved",
   "outbound",
   "quote_limits",

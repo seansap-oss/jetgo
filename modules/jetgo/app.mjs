@@ -73,6 +73,7 @@ export function application(db, env, checkpoint, secure = false) {
     if (route === "mail") return mail(user, d);
     if (route === "desk") return inbox(user, d);
     if (route === "route") return routeCheck(user, d);
+    if (route === "aiControl") return agent.control(user, d);
     if (route === "partners") return admin(user, d);
     if (["trips", "chat", "board", "buddy"].includes(route))
       return social.action(user, route, d);
@@ -143,8 +144,11 @@ export function application(db, env, checkpoint, secure = false) {
     db.prepare("DELETE FROM factor_setup WHERE until<=?").run(Date.now());
     social.cleanup();
     market.cleanup();
+    db.prepare(
+      "DELETE FROM ai_events WHERE id IN (SELECT id FROM usage_log WHERE stamp<?)",
+    ).run(Date.now() - 32 * 86400000);
     db.prepare("DELETE FROM usage_log WHERE stamp<?").run(
-      Date.now() - 30 * 86400000,
+      Date.now() - 32 * 86400000,
     );
   }
   return {

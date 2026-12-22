@@ -90,7 +90,7 @@ export function ProfileEditor({ city, features }) {
           .join(" · ");
         if (
           !confirm(
-            "Send only the following brief to Groq for a short draft?\n" + text,
+            "Send only the following brief to approved free AI services for a short draft?\n" + text,
           )
         )
           return;
@@ -237,7 +237,7 @@ export function ProfileEditor({ city, features }) {
             disabled={!p.name}
             onClick={() => run("describe")}
           >
-            Help me write with Groq
+            Help me write with approved free AI services
           </button>
         )}
         <RoomEditor {...{ p, edit }} />

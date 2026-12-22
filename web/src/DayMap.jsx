@@ -152,7 +152,7 @@ export function DayMap({
     const text = JSON.stringify([t.city, ...stops.map((s, i) => [i, s.name])]);
     if (
       !confirm(
-        "Send city and stop names to Groq to suggest a new order? Your hotel and pin coordinates stay on this device.",
+        "Send city and stop names to approved free AI services to suggest a new order? Your hotel and pin coordinates stay on this device.",
       )
     )
       return;

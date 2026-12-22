@@ -4,7 +4,7 @@ import { inputLanguages } from "../modules/translation/inputs.mjs";
 import { taskFor, readTranslation } from "../modules/translation/review.mjs";
 import { reviewWarnings } from "../modules/translation/warnings.mjs";
 import { openDatabase } from "../modules/storage/sqlite.mjs";
-import { aiAgent } from "../modules/jetgo/agent.mjs";
+import { aiAgent } from "./free-fixture.mjs";
 test("Each listed language supports translation, reference and applicable reverse paths", () => {
   assert.equal(
     new Set(inputLanguages.map((x) => x[0])).size,

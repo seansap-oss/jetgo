@@ -1,3 +1,4 @@
+import AIControl from "./AIControl";
 import { Arrival } from "./Discover";
 import { guideFor } from "../../modules/journey/markets.mjs";
 import React, { useState, useEffect } from "react";
@@ -398,6 +399,7 @@ function Admin(props) {
   }, [tab]);
   const nav = [
     "Overview",
+    "AI Control Centre",
     "Campaigns",
     "Partners",
     "Partner mail",
@@ -421,6 +423,7 @@ function Admin(props) {
       </aside>
       <section>
         <p role="status">{err}</p>
+        {tab === "AI Control Centre" && <AIControl />}
         {tab === "Campaigns" && <CampaignEditor />}
         {tab === "Overview" && status && (
           <>

@@ -892,7 +892,7 @@ export default function Book({
                 <Sparkle /> Plan around this search
               </summary>
               <p>
-                Send these travel details and preferences to Groq for an AI
+                Send these travel details and preferences to approved free AI services for an AI
                 itinerary. Leave out personal details. Verify all suggestions.
               </p>
               <input

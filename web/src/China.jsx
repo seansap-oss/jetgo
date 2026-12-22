@@ -337,7 +337,7 @@ export function PartnerDesk() {
             disabled={busy}
             onClick={() => run("draft", { id: current.id, consent: true })}
           >
-            Draft Chinese email with Groq
+            Draft Chinese email with approved free AI services
           </button>
           <small>
             Sends business name, category, city and brief. Review the sender,
@@ -384,7 +384,7 @@ export function PartnerDesk() {
           disabled={busy || !reply.trim()}
           onClick={() => run("reply", { text: reply, consent: true })}
         >
-          Review with Groq
+          Review with approved free AI services
         </button>
         <p>{result}</p>
       </details>
@@ -427,9 +427,7 @@ export function PartnerDesk() {
       <details>
         <summary>AI usage · last 24 hours</summary>
         <p>
-          Rolling limits · 80 Groq and 20 Gemini calls. Per account 15 and 5.
-          Both pause at quota. Amounts use published text token rates. No
-          payment is collected.
+          AI Control Centre shows live limits. Cost and quotes are estimates only. Paid routing is off.
         </p>
         {model.usage.map((r) => (
           <p key={r.provider + r.status}>

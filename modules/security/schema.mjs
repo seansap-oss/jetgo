@@ -129,6 +129,7 @@ define("review", "id approve translations");
 define("send estimate", "id");
 define("reserve", "id quantity");
 define("cancel redeem", "code");
+define("aiControl", "body id consent", "status save test");
 define("draft", "title consent");
 define(
   "speech interpret meaning scan package suggest translate order assist",

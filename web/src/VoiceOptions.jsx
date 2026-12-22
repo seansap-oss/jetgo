@@ -43,7 +43,7 @@ export default function VoiceOptions({ target, text, cloud }) {
     if (
       !buffer.current &&
       !confirm(
-        "Send this phrase to Gemini for AI speech? Uses one Gemini request and the 2× cost estimate. No automatic retry.",
+        "Send this phrase to approved free speech services? If one fails, Jetgo may try another. Paid usage is off.",
       )
     )
       return;
@@ -132,9 +132,9 @@ export default function VoiceOptions({ target, text, cloud }) {
               ? "Preparing audio…"
               : buffer.current
                 ? "Replay AI voice"
-                : "Listen with Gemini"}
+                : "Try free AI voice"}
           </button>
-          <small>AI voice · up to 240 characters · uses Gemini allowance</small>
+          <small>AI voice · up to 240 characters · uses speech allowance</small>
         </>
       )}
       {error && <p role="alert">{error}</p>}

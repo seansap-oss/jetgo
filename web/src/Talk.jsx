@@ -188,7 +188,9 @@ export function Talk({
     target = fromMandarin ? lang : localCode,
     source = fromMandarin ? localCode : lang;
   const translated = result?.translation;
-  const billing = premium ? "Gemini" : "Groq";
+  const billing = premium
+    ? "Gemini first, then approved free services"
+    : "approved free services";
   const ambiguous = /(?<![a-z])\$/i.test(text);
   const refName = names.get(reference);
   const phrase = fromMandarin
@@ -331,6 +333,10 @@ export function Talk({
             reference,
           )));
       if (n !== revision.current) return;
+      if (!local && !features.translate)
+        return warn(
+          "Free online translation is off. Try a phrasebook example or an installed browser model.",
+        );
       if (!local && !user) {
         if (loginDraft)
           loginDraft.current = { tab, text, fromMandarin, currency, manual };
@@ -470,7 +476,8 @@ export function Talk({
             ? "On device"
             : result.offline
               ? "Phrasebook"
-              : "AI translation"}
+              : "AI translation"}{" "}
+          {result.provider && <span translate="no"> · {result.provider}</span>}
         </small>
         <h2 dir="auto" lang={target}>
           {translated}
@@ -497,7 +504,7 @@ export function Talk({
           key={result.id + target}
           text={translated}
           target={target}
-          cloud={features.gemini && user?.canUpgrade}
+          cloud={features.speech && user?.canUpgrade}
         />
       </div>
       <SendTo
@@ -563,7 +570,7 @@ export function Talk({
                   : tab}
           </h1>
         </div>
-        {features.gemini && user?.canUpgrade && (
+        {features.gemini && user && (
           <label>
             <input
               type="checkbox"
@@ -571,7 +578,7 @@ export function Talk({
               disabled={pending}
               onChange={(e) => upgrade(e.target.checked)}
             />{" "}
-            Use Gemini · 2× cost estimate
+            Prefer Gemini · free only
           </label>
         )}
       </div>
@@ -899,7 +906,13 @@ export function Talk({
                 <small>
                   {prepared()
                     ? "Uses a saved phrase offline."
-                    : "Translate sends reviewed text to " + billing + "."}{" "}
+                    : features.translate
+                      ? "Online translation may send reviewed text to " +
+                        billing +
+                        " (" +
+                        (features.providers || []).join(", ") +
+                        ")."
+                      : "Cloud services are off. Phrasebook and installed browser models remain available."}{" "}
                   Enter translates · Shift + Enter adds a line.
                 </small>
               </fieldset>

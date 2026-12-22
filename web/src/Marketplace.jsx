@@ -1253,7 +1253,7 @@ export function App() {
                 and map labels.
               </p>
               <small>
-                Missing labels use on-device translation or free Groq. English
+                Missing labels use on-device translation or approved free AI services. English
                 is the fallback.
               </small>
               {["First choice", "Second choice", "Third choice"].map(

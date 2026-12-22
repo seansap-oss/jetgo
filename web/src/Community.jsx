@@ -310,7 +310,7 @@ function Panel({ mode, user, lang, setLang, features, city }) {
                       onClick={async () => {
                         if (
                           !confirm(
-                            "Send this draft to Groq for translation? You can edit the result before sending to the room.",
+                            "Send this draft to approved free AI services for translation? You can edit the result before sending to the room.",
                           )
                         )
                           return;

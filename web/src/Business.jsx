@@ -147,7 +147,7 @@ export function Business({ me, run, refresh, tell }) {
           {wording({})}
           <small>
             Try 生煎包 or 豆浆. Drafts use the local glossary first. If
-            configured, Groq receives the title only.
+            configured, approved free AI services receives the title only.
           </small>
           <button
             className="plain"

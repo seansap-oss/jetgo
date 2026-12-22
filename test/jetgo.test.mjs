@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDatabase } from "../modules/storage/sqlite.mjs";
 import { application } from "../modules/jetgo/app.mjs";
-import { aiAgent, estimate } from "../modules/jetgo/agent.mjs";
+import { aiAgent, estimate } from "./free-fixture.mjs";
 import { partners } from "../modules/jetgo/partners.mjs";
 import { community } from "../modules/community/service.mjs";
 import { cityNames, regions, areaLabels } from "../modules/journey/china.mjs";

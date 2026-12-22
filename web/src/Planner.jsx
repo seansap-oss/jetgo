@@ -358,19 +358,19 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
         </button>
         {features.ai ? (
           <>
-            {features.gemini && user?.canUpgrade && (
+            {features.gemini && user && (
               <label>
                 <input
                   type="checkbox"
                   checked={premium}
                   onChange={(e) => upgrade(e.target.checked)}
                 />
-                Use Gemini · 2× estimated model cost · no live charges
+                Prefer Gemini · free only
               </label>
             )}
             <p>
-              Send this note and city to {premium ? "Gemini" : "Groq"} for an
-              editable suggestion.
+              Send this note and city to approved free providers for an editable
+              suggestion.
             </p>
             <button
               className="quiet"

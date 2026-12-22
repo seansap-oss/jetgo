@@ -9,7 +9,7 @@ import {
 } from "../modules/translation/travel.mjs";
 import { taskFor } from "../modules/translation/review.mjs";
 import { greetings } from "../modules/translation/core.mjs";
-import { aiAgent } from "../modules/jetgo/agent.mjs";
+import { aiAgent } from "./free-fixture.mjs";
 import { openDatabase } from "../modules/storage/sqlite.mjs";
 import { body } from "../modules/security/schema.mjs";
 test("Every ordered language pair has an offline greeting and online translation prompt", () => {

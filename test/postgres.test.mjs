@@ -41,6 +41,10 @@ test("Postgres migration, permissions, real gateway requests and backup", async 
     await pg.exec(
       "CREATE ROLE anon; CREATE ROLE authenticated; BEGIN;" +
         migration +
+        readFileSync(
+          "supabase/migrations/20261223000100_ai_control.sql",
+          "utf8",
+        ) +
         "COMMIT;",
     );
   } catch (e) {

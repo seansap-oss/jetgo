@@ -9,12 +9,8 @@ import { alert, authorized } from "../modules/security/monitor.mjs";
 import { context, throttle, report } from "../modules/security/http.mjs";
 import { environment, body } from "../modules/security/schema.mjs";
 if (process.env.VERCEL_ENV === "production") environment(process.env);
-import { supportLink } from "../modules/translation/attachments.mjs";
-import {
-  ready as mediaReady,
-  deliver,
-  purge,
-} from "../modules/security/media.mjs";
+
+import { deliver, purge } from "../modules/security/media.mjs";
 import { search } from "../modules/booking/service.mjs";
 import { execute, Conflict } from "../modules/storage/snapshot.mjs";
 import { RuleError } from "../modules/storage/sqlite.mjs";
@@ -120,17 +116,7 @@ export default async function handler(req, res) {
       e.message === "Invalid request" ? e.message : "Check the request.",
     );
   }
-  if (route === "capabilities")
-    return res.json({
-      wechat: supportLink(process.env),
-      media: mediaReady(process.env),
-      translate: !!process.env.GROQ_API_KEY,
-      ai: !!process.env.GROQ_API_KEY,
-      gemini: !!process.env.GEMINI_API_KEY,
-      stays:
-        !!process.env.DUFFEL_ACCESS_TOKEN && process.env.DUFFEL_STAYS === "1",
-      amap: !!process.env.AMAP_WEB_SERVICE_KEY,
-    });
+  // Read verified AI configuration from the same storage as the control centre.
   // Guest searches need no session, storage reads or third-party requests.
   if (route === "travel" && data.action === "search") {
     try {

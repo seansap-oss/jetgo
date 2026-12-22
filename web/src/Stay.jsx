@@ -294,7 +294,7 @@ export function Inbox({ user, open, initial, features, lang, setLang }) {
     };
   }, [focus, user?.user?.id]);
   async function translate(text, id, fromMandarin) {
-    if (!confirm("Send only this text to Groq for translation?\n" + text))
+    if (!confirm("Send only this text to approved free AI services for translation?\n" + text))
       return;
     wait(true);
     try {

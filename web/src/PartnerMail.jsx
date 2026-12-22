@@ -139,8 +139,8 @@ export default function PartnerMail({ status, manage }) {
                   if (
                     confirm(
                       selection.length === 1
-                        ? "Send the selected business name, category, area and notes to Groq?"
-                        : "Send industries and region to Groq for a shared invitation?",
+                        ? "Send the selected business name, category, area and notes to approved free AI services?"
+                        : "Send industries and region to approved free AI services for a shared invitation?",
                     )
                   )
                     run(async () =>

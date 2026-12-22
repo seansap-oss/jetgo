@@ -19,3 +19,5 @@ Keep the city ticker directly below the header and above the hero in both Explor
 Keep the homepage layout and five navigation tabs consistent across China, Thailand, Japan, Vietnam, Laos and Cambodia. Search opens the same map picker with a compact optional location button, country, province or region and destination search. Use the first profile language for navigation and interface copy. Keep local place names and original traveler text available. When UI strings change regenerate the translation allowlist with `node web/scripts/extract-ui.mjs`.
 
 On normal Explore and Trip launches show a dismissible, connectivity-first airport checklist. Keep inbound shares and other deep links clear. Collapse steps, preserve manual airport choice, and never include hotel addresses, passport details, GPS or private notes in shared arrival URLs.
+
+Travel guides keep the Jetgo header and navigation active. Route only approved informational URLs through GuideHost. Keep provider transactions and user links external. Shared guide URLs contain only public guide IDs. Use the shared speech controller for playback and scope course progress by destination language.

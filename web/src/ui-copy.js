@@ -401,3 +401,9 @@ Object.assign(copy.fr, {
   "Reset progress": "Réinitialiser",
   "Ask jetgo AI": "Demander à l’IA jetgo",
 });
+
+import { core } from "../../modules/translation/core.mjs";
+import { italian } from "./italian.js";
+for (const [lang, labels] of Object.entries(core))
+  copy[lang] = { ...labels, ...copy[lang] };
+Object.assign(copy.it, italian);

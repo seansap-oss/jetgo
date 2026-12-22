@@ -1,3 +1,8 @@
+import mandarin from "../../modules/translation/mandarin.json";
+import { deviceTranslation } from "./device.js";
+import { stopSpeech } from "./speech";
+import { everyday } from "../../modules/translation/travel.mjs";
+import { copy } from "./ui-copy";
 import "./talk.css";
 import { reviewWarnings } from "../../modules/translation/warnings.mjs";
 import { inputLanguages } from "../../modules/translation/inputs.mjs";
@@ -191,14 +196,18 @@ export function Talk({
       )
     : match(lang, text);
   const voice = target === "zh" ? "zh-CN" : target;
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  useEffect(() => () => stopSpeech(), []);
+  useEffect(() => {
+    if (!result || result.lang !== lang) reset();
+    if (fromMandarin && ["auto", localCode].includes(lang)) reverse(false);
+  }, [lang, localCode]);
   function reset() {
     revision.current++;
     show(null);
     correct(null);
     confirmMeaning("");
     warn("");
-    window.speechSynthesis?.cancel();
+    stopSpeech();
   }
   function update(value) {
     reset();
@@ -216,7 +225,7 @@ export function Talk({
     if (n === "Offline") return open("Library");
     change(n);
     warn("");
-    window.speechSynthesis?.cancel();
+    stopSpeech();
     toggleAttach(n === "Camera");
     if (n === "Conversation" && ["auto", localCode].includes(lang)) {
       setLang("en");
@@ -236,23 +245,53 @@ export function Talk({
       .finally(() => wait(false));
   }
   function prepared() {
+    const common = everyday(source, target, reference, text);
+    if (common) return common;
     if (guide) {
       const card = guide.phrases.find(
-        (p) => normalize(fromMandarin ? p.local : p.en) === normalize(text),
+        (p) =>
+          normalize(fromMandarin ? p.local : copy[lang]?.[p.en] || p.en) ===
+          normalize(text),
       );
-      if (!card || lang !== "en" || !["", "en", localCode].includes(reference))
+      const meaning = (code) =>
+        code === localCode
+          ? card.local
+          : code === "en"
+            ? card.en
+            : copy[code]?.[card.en];
+      if (!card || !meaning(target) || (reference && !meaning(reference)))
         return null;
       return {
         offline: true,
-        translation: fromMandarin ? card.en : card.local,
-        reference:
-          reference === localCode ? card.local : reference ? card.en : "",
-        pinyin: "",
+        translation: meaning(target),
+        reference: reference ? meaning(reference) : "",
+        pinyin: card.roman,
       };
     }
-    if (phrase < 0) return null;
+    if (phrase < 0) {
+      const prompt = (row, code) =>
+        code === "en" ? row[1] : code === "zh" ? row[2] : copy[code]?.[row[1]];
+      const row = mandarin.find((r) => {
+        const word = prompt(r, source);
+        return word && normalize(word) === normalize(text) && normalize(text);
+      });
+      if (
+        !row ||
+        !prompt(row, target) ||
+        (reference && !prompt(row, reference))
+      )
+        return null;
+      return {
+        offline: true,
+        translation: prompt(row, target),
+        reference: prompt(row, reference) || "",
+        pinyin: row[3],
+      };
+    }
     function meaning(code) {
       if (code === "zh") return cards[phrase][0];
+      if (phrase >= 4 && copy[code]?.[cards[phrase][2]])
+        return copy[code][cards[phrase][2]];
       if (code === "en" || (phrase < 4 && sources.some((x) => x[0] === code)))
         return label(code, phrase);
       return "";
@@ -278,17 +317,26 @@ export function Talk({
       : currency && currency !== "keep"
         ? text.replace(/(?<![a-z])\$/gi, currency + " ")
         : text;
-    const local = !fix && prepared();
-    if (!local && !user) {
-      if (loginDraft)
-        loginDraft.current = { tab, text, fromMandarin, currency };
-      return open("Sign in");
-    }
-    if (!local && !(premium ? features.gemini : features.translate))
-      return warn(
-        "Online translation is unavailable. Try Offline for saved phrases.",
-      );
     run(async (n) => {
+      const local =
+        (!fix && prepared()) ||
+        (!premium &&
+          (await deviceTranslation(
+            value,
+            fix ? reference : source,
+            target,
+            reference,
+          )));
+      if (n !== revision.current) return;
+      if (!local && !user) {
+        if (loginDraft)
+          loginDraft.current = { tab, text, fromMandarin, currency };
+        return open("Sign in");
+      }
+      if (!local && !(premium ? features.gemini : features.translate))
+        return warn(
+          "Online translation is unavailable. Try Offline for saved phrases.",
+        );
       const data =
         local ||
         (await api("interpret", {
@@ -326,7 +374,7 @@ export function Talk({
       log((prev) => [entry, ...prev].slice(0, 30));
     });
   }
-  async function copy(value) {
+  async function copyText(value) {
     try {
       await navigator.clipboard.writeText(value);
       warn("Copied.");
@@ -407,7 +455,11 @@ export function Talk({
       <div className="jtResult">
         <small>
           {names.get(target)} ·{" "}
-          {result.offline ? "Phrasebook" : "AI translation"}
+          {result.device
+            ? "On device"
+            : result.offline
+              ? "Phrasebook"
+              : "AI translation"}
         </small>
         <h2 dir="auto" lang={target}>
           {translated}
@@ -428,7 +480,7 @@ export function Talk({
             <ArrowsOut />
             Show large
           </button>
-          <button onClick={() => copy(translated)}>Copy</button>
+          <button onClick={() => copyText(translated)}>Copy</button>
         </div>
       </div>
       <SendTo
@@ -580,14 +632,16 @@ export function Talk({
           />
           <React.Suspense fallback={<p>Loading lessons…</p>}>
             <Lessons
-              key={tab + lang}
+              guide={guide}
+              key={tab + lang + localCode}
               practice={tab === "Practice"}
               lang={lang}
               user={user}
               speak={speak}
               Mic={Mic}
-              usePhrase={(phrase) => {
-                direction(true);
+              usePhrase={(phrase, otherCourse) => {
+                direction(!otherCourse);
+                if (otherCourse) setLang("zh");
                 update(phrase);
                 change("Translate");
                 window.scrollTo(0, 0);
@@ -701,7 +755,9 @@ export function Talk({
                       placeholder={
                         fromMandarin
                           ? guide?.phrases[0]?.local || "请在这里等。"
-                          : guide?.phrases[0]?.en || label(lessons, 0)
+                          : copy[lang]?.[guide?.phrases[0]?.en] ||
+                            guide?.phrases[0]?.en ||
+                            label(lessons, 0)
                       }
                       value={text}
                       onChange={(e) => update(e.target.value)}
@@ -749,7 +805,7 @@ export function Talk({
                 )}
                 <div className="jtBar">
                   <Mic key={source + tab} lang={source} onText={update} />
-                  <button onClick={() => copy(text)} disabled={!text}>
+                  <button onClick={() => copyText(text)} disabled={!text}>
                     Copy
                   </button>
                   <button onClick={() => update(old)} disabled={!old}>
@@ -824,12 +880,12 @@ export function Talk({
                     onClick={() => {
                       change("Translate");
                       reverse(false);
-                      setLang("en");
-                      update(p.en);
+                      if (!copy[lang]?.[p.en]) setLang("en");
+                      update(copy[lang]?.[p.en] || p.en);
                       input.current?.focus();
                     }}
                   >
-                    {p.en}
+                    <span dir="auto">{copy[lang]?.[p.en] || p.en}</span>
                     <span lang={localCode}>{p.local}</span>
                     <small>{p.roman}</small>
                   </button>
@@ -856,12 +912,14 @@ export function Talk({
                     onClick={() => {
                       change("Translate");
                       reverse(false);
-                      if (i >= 4 || lessons !== lang) setLang("en");
-                      update(label(lessons, i));
+                      const prompt = copy[lang]?.[label("en", i)];
+                      if (!prompt && (i >= 4 || lessons !== lang))
+                        setLang("en");
+                      update(prompt || label(lessons, i));
                       input.current?.focus();
                     }}
                   >
-                    {label(lessons, i)}
+                    {copy[lang]?.[label("en", i)] || label(lessons, i)}
                     <span lang="zh">{zh}</span>
                     <small>{py}</small>
                   </button>

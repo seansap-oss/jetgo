@@ -1,3 +1,5 @@
+import { GuideHost, GuideLinks } from "./Guide";
+import { speak } from "./speech";
 import { Landing } from "./Landing";
 import { readShare } from "../../modules/journey/landing.mjs";
 import { gateways } from "../../modules/journey/arrival.mjs";
@@ -298,7 +300,9 @@ export function App() {
         checklist: [0, 1, 2, 3, 4, 5].filter((i) => read("step" + i, false)),
       },
     }));
-  const [lang, setInput] = useState(() => read("voice", "en")),
+  const [lang, setInput] = useState(
+      () => read("languages", [read("voice", "en")])[0],
+    ),
     [features, flags] = useState({});
   const setLang = (v) => setInput(remember("voice", v));
   useEffect(() => {
@@ -351,7 +355,8 @@ export function App() {
     [filter, setFilter] = useState(0);
   const [langs, setLangs] = useState(() => read("languages", ["en"])),
     [saved, setSaved] = useState(() => read("saved", []));
-  useLanguage(langs[0] || "en", features.translate);
+  const [readerLang, readIn] = useState("");
+  useLanguage(readerLang || langs[0] || "en", features.translate);
   const [msg, tell] = useState(""),
     [busy, wait] = useState(false),
     [ready, loaded] = useState(false);
@@ -364,7 +369,11 @@ export function App() {
   async function refresh() {
     const me = await api("me");
     setUser(me);
-    if (me?.preferences) setLangs(me.preferences.languages);
+    if (me?.preferences) {
+      setLangs(me.preferences.languages);
+      if (me.preferences.languages[0] !== langs[0])
+        setInput(me.preferences.languages[0]);
+    }
   }
   async function run(fn) {
     if (busy) return;
@@ -474,19 +483,6 @@ export function App() {
     }
     resume("");
     show(name);
-  }
-  function speak(value, language = "zh-CN", speed = 1) {
-    if (!window.speechSynthesis)
-      return tell(
-        "Speech is unavailable on this device. Show the text instead.",
-      );
-    const audio = new SpeechSynthesisUtterance(value);
-    audio.rate = speed;
-    audio.lang = language === "tl" ? "fil" : language;
-    audio.onerror = () =>
-      tell("No voice available for this language. Show the text instead.");
-    speechSynthesis.cancel();
-    speechSynthesis.speak(audio);
   }
   function toggle(id) {
     setSaved(
@@ -669,6 +665,28 @@ export function App() {
           }}
         />
       )}
+      <GuideHost
+        user={user}
+        onLanguage={readIn}
+        language={readerLang || langs[0] || "en"}
+        clearSheet={() => {
+          show("");
+          setLanding(false);
+        }}
+        addTrip={(title, url) => {
+          const t = state.trip;
+          const note = [t.notes[t.start], title, url]
+            .filter(Boolean)
+            .join("\n");
+          if (note.length > 400) return false;
+          setState({
+            ...state,
+            dirty: true,
+            trip: { ...t, notes: { ...t.notes, [t.start]: note } },
+          });
+          return true;
+        }}
+      />
       <Navigation
         guide={guide}
         updates={user?.inbox?.length}
@@ -1225,6 +1243,7 @@ export function App() {
                     });
                     await refresh();
                   } else setLangs(remember("languages", languages));
+                  setLang(languages[0]);
                   open("");
                 });
               }}
@@ -1385,9 +1404,11 @@ export function App() {
               </button>
             </>
           )}
+          {sheet === "Travel guides" && <GuideLinks user={user} />}
           {sheet === "Saved" && (
             <>
               <SavedStories user={user} />
+              <GuideLinks user={user} onlySaved />
               <h3>Saved places</h3>
               {saved.map((id) => {
                 const data = JSON.parse(

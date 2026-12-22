@@ -178,6 +178,7 @@ export function Menu({ guide, open, account, admin }) {
           guide ? <>Explore {guide.name}</> : "Explore China",
           Compass,
         ],
+        ["Travel guides", "Travel guides", Globe],
         ["How to use Jetgo", "How to use Jetgo", Globe],
         ["Arrival checklist", "Arrival checklist", AirplaneTilt],
         ["Share a post", "Share a post", UsersThree],

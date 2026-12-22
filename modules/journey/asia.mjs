@@ -12,7 +12,7 @@ export const asiaGuides = {
     tagline: "Rail passes, temples, street food & seamless city arrivals.",
     entryUrl: "https://www.vjw.digital.go.jp/",
     entryLabel: "Visit Japan Web",
-    railUrl: "https://www.japan.travel/en/plan/getting-around/trains/",
+    railUrl: "https://www.japan.travel/en/plan/getting-around/jr/",
     railLabel: "Japan rail guide",
     arrival: [
       {

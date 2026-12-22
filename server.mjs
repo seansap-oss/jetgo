@@ -78,7 +78,7 @@ createServer(async (req, res) => {
   );
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; connect-src 'self' https://api.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "default-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; connect-src 'self' https://api.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-src https://www.openstreetmap.org; frame-ancestors 'none'",
   );
   const url = req.url.split("?")[0];
   if (req.headers.host !== host) return res.writeHead(403).end();
@@ -91,7 +91,7 @@ createServer(async (req, res) => {
   if (req.method === "GET") {
     const file = url === "/" ? "/index.html" : url;
     if (
-      !/^\/(?:assets\/)?[\w.-]+\.(?:html|css|js|woff2|png|jpg|webp|mp3|mp4|webmanifest)$/.test(
+      !/^\/(?:(?:assets|voices)\/)?[\w.-]+\.(?:html|css|js|woff2|png|jpg|webp|mp3|mp4|webmanifest)$/.test(
         file,
       )
     )

@@ -1,5 +1,5 @@
 import { Scenarios } from "./Scenarios";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Fire,
   Star,
@@ -18,8 +18,9 @@ import {
   Leaf,
 } from "@phosphor-icons/react";
 import { normalize, label, sources } from "../../modules/translation/cards.mjs";
-import phrases from "../../modules/translation/mandarin.json";
-import offsets from "../../modules/translation/audio-index.json";
+import mandarin from "../../modules/translation/mandarin.json";
+import { stopSpeech as stop } from "./speech";
+import { copy } from "./ui-copy";
 import {
   lesson,
   shuffled,
@@ -36,17 +37,43 @@ const icons = {
   Directions: Compass,
   Ingredients: Leaf,
 };
-const routes = Object.keys(icons);
+const allRoutes = Object.keys(icons);
 const empty = { xp: 0, streak: 0, rounds: 0, stats: {} };
-export default function Lessons({
-  practice,
-  lang,
-  user,
-  speak,
-  Mic,
-  usePhrase,
-}) {
-  const key = "jetgo-study-1-" + (user?.user.id || "guest");
+export default function Lessons(props) {
+  const [other, set] = useState(false);
+  return (
+    <>
+      {props.guide && (
+        <label>
+          Course
+          <select
+            value={other ? "zh" : "local"}
+            onChange={(e) => set(e.target.value === "zh")}
+          >
+            <option value="local">{props.guide.language}</option>
+            <option value="zh">Mandarin</option>
+          </select>
+        </label>
+      )}
+      <Study
+        {...props}
+        key={String(other)}
+        guide={other ? null : props.guide}
+        usePhrase={(v) => props.usePhrase(v, other)}
+      />
+    </>
+  );
+}
+function Study({ guide, practice, lang, user, speak, Mic, usePhrase }) {
+  const code = guide?.langCode || "zh-CN",
+    name = guide?.language || "Mandarin",
+    routes = guide ? ["Essentials"] : allRoutes,
+    phrases = guide
+      ? guide.phrases.map((p) => ["Essentials", p.en, p.local, p.roman])
+      : mandarin;
+  const key =
+    (guide ? "jetgo-study-1-" + code + "-" : "jetgo-study-1-") +
+    (user?.user.id || "guest");
   const [state, save] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(key)) || empty;
@@ -60,41 +87,15 @@ export default function Lessons({
     [feedback, answer] = useState(null),
     [reveal, hint] = useState(false),
     [storage, note] = useState("");
-  const audio = useRef(null),
-    generation = useRef(0);
   const translated = sources.some((x) => x[0] === lang);
   const prompt = (id) =>
-    id < 4 && translated ? label(lang, id) : phrases[id][1];
+    !guide && id < 4 && translated
+      ? label(lang, id)
+      : copy[lang]?.[phrases[id][1]] || phrases[id][1];
   const pool = (name) => phrases.flatMap((v, i) => (v[0] === name ? [i] : []));
-  function stop() {
-    generation.current++;
-    window.speechSynthesis?.cancel();
-    if (audio.current) {
-      audio.current.pause();
-      URL.revokeObjectURL(audio.current.src);
-      audio.current = null;
-    }
-  }
   useEffect(() => stop, []);
-  async function play(i, speed = 1) {
-    stop();
-    const id = generation.current;
-    try {
-      const r = await caches.match("/mandarin-v1.mp3");
-      if (!r) throw Error();
-      const file = await r.blob();
-      if (id !== generation.current) return;
-      const a = new Audio(
-        URL.createObjectURL(
-          file.slice(offsets[i], offsets[i + 1], "audio/mpeg"),
-        ),
-      );
-      audio.current = a;
-      a.playbackRate = speed;
-      await a.play();
-    } catch {
-      if (id === generation.current) speak(phrases[i][2], "zh-CN", speed);
-    }
+  function play(i, speed = 1) {
+    speak(phrases[i][2], code, speed);
   }
   function store(p) {
     save(p);
@@ -132,7 +133,11 @@ export default function Lessons({
   function grade(choice) {
     if (feedback) return;
     const ok = practice
-      ? normalize(heard) === normalize(current[2])
+      ? [
+          current[2],
+          current[2].split(" / ")[0],
+          current[2].replace(/ครับ [/] (ค่ะ|คะ)/, "$1"),
+        ].some((v) => normalize(heard) === normalize(v) && normalize(v))
       : choice === id;
     const retry = round.at >= 5;
     const earned = ok ? (retry || reveal ? 5 : 10) : 0;
@@ -154,7 +159,7 @@ export default function Lessons({
   const done = round ? Math.min(5, round.at + Number(!!feedback)) : 0;
   return (
     <section className="panel learning">
-      <Scenarios {...{ speak, usePhrase }} />
+      {!guide && <Scenarios {...{ speak, usePhrase }} />}
       <div className="learnBar">
         <strong>
           <Icon weight="duotone" />{" "}
@@ -252,22 +257,22 @@ export default function Lessons({
           <div className="challenge">
             <small>
               {practice
-                ? "Repeat in Mandarin"
+                ? "Repeat in " + name
                 : listening
                   ? "Listen and choose the meaning"
                   : reverse
-                    ? "Choose the Mandarin phrase"
+                    ? "Choose the phrase in " + name
                     : "What does this mean?"}
             </small>
             <h2 dir="auto">
               {practice || reverse
                 ? prompt(id)
                 : listening && !reveal && !feedback
-                  ? "听一听"
+                  ? "♫"
                   : current[2]}
             </h2>
             {(practice || reveal || feedback) && (
-              <p lang="zh">
+              <p lang={code}>
                 {(practice || reverse) && current[2]} {current[3]}
               </p>
             )}
@@ -285,13 +290,13 @@ export default function Lessons({
           </div>
           {practice ? (
             <>
-              <Mic key={round.at} lang="zh" onText={record} />
+              <Mic key={round.at} lang={code} onText={record} />
               <label>
                 Your words
                 <input
                   value={heard}
                   disabled={!!feedback}
-                  placeholder="Speak or type Mandarin"
+                  placeholder={"Speak or type " + name}
                   onChange={(e) => record(e.target.value)}
                 />
               </label>

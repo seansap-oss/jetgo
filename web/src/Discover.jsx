@@ -1,3 +1,4 @@
+import { speak as speakPhrase } from "./speech";
 import { labelFor } from "./hybrid";
 import { Filters, Expand } from "./Campaigns";
 import { AirportGuide } from "./Location";
@@ -328,18 +329,6 @@ export function Arrival({ onAirport, city, open, owner, initial = false }) {
   function update(rows) {
     localStorage.setItem(key, JSON.stringify(rows));
     set(rows);
-  }
-  function speakPhrase(text, lang) {
-    try {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang;
-      u.rate = 0.85;
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* ignore speech synthesis errors */
-    }
   }
   const count = items.filter((i) => i.done).length;
   return (

@@ -52,7 +52,7 @@ export function useLanguage(lang, online) {
       paused = false,
       sending = false;
     const queue = new Set(),
-      cacheKey = "jetgo-ui-1.9-" + lang;
+      cacheKey = "jetgo-ui-2.1-" + lang;
     const cached = new Map();
     try {
       for (const [k, v] of JSON.parse(localStorage.getItem(cacheKey) || "[]"))
@@ -107,6 +107,11 @@ export function useLanguage(lang, online) {
       if (!value && key.startsWith("Explore ") && dict.has("Explore"))
         value =
           dict.get("Explore") + " " + (dict.get(key.slice(8)) || key.slice(8));
+      if (!value && lang === "it") {
+        if (key.startsWith("Talk in "))
+          value = "Parla in " + (dict.get(key.slice(8)) || key.slice(8));
+        if (/^Translate a .* reply$/.test(key)) value = "Traduci una risposta";
+      }
       if (!value && lang === "fr") {
         if (key.startsWith("Talk in "))
           value = "Parler en " + (dict.get(key.slice(8)) || key.slice(8));

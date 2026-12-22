@@ -5,6 +5,7 @@ import "./control.css";
 const date = (n) => new Date(n).toLocaleString();
 export default function AIControl() {
   const [model, set] = useState(),
+    [active, remember] = useState([]),
     [busy, wait] = useState(false),
     [message, tell] = useState(""),
     [consent, verify] = useState(false),
@@ -27,12 +28,15 @@ export default function AIControl() {
           automatic: model.automatic,
         });
       }
-      set(await api("aiControl", data));
+      const result = await api("aiControl", data);
+      set(result);
+      remember(result.providers.filter((p) => p.enabled).map((p) => p.id));
+      if (action === "save") window.dispatchEvent(new Event("jetgo:providers"));
       mark(false);
       verify(false);
       tell(
         action === "save"
-          ? "Saved. Refresh Jetgo to reload availability."
+          ? "Saved. Provider settings updated."
           : action === "test"
             ? "Provider returned a valid response."
             : "",
@@ -53,6 +57,7 @@ export default function AIControl() {
     load();
   }, []);
   function update(fields) {
+    tell("");
     set({ ...model, ...fields });
     mark(true);
     verify(false);
@@ -69,6 +74,8 @@ export default function AIControl() {
     list.splice(i + by, 0, ...list.splice(i, 1));
     update({ providers: list });
   }
+  const additions =
+    model?.providers.filter((p) => p.enabled && !active.includes(p.id)) || [];
   return (
     <section className="aiControl">
       <header>
@@ -153,9 +160,13 @@ export default function AIControl() {
                   />
                   {!p.configured
                     ? "Setup required"
-                    : p.enabled
-                      ? "Enabled"
-                      : "Configured · off"}
+                    : p.enabled !== active.includes(p.id)
+                      ? p.enabled
+                        ? "Enable · save pending"
+                        : "Disable · save pending"
+                      : p.enabled
+                        ? "Enabled"
+                        : "Configured · off"}
                 </label>
                 <code>{p.keys.join(" + ")}</code>
                 <progress
@@ -210,28 +221,40 @@ export default function AIControl() {
               </section>
             );
           })}
-          <label>
-            <input
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => verify(e.target.checked)}
-            />{" "}
-            I verified that newly enabled projects have a free-only plan or a
-            hard provider-side block on paid overages.
-          </label>
-          <button
-            className="primary"
-            disabled={!dirty}
-            onClick={() => load("save")}
-          >
-            Save AI settings
-          </button>
         </fieldset>
       )}
-      {message && (
-        <p className="aiNotice" role="status">
-          {message}
-        </p>
+      {(dirty || message) && (
+        <div className="aiActions">
+          {message && (
+            <p className="aiNotice" role="status">
+              {message}
+            </p>
+          )}
+          {dirty && (
+            <>
+              <strong>Unsaved changes</strong>
+              {additions.length > 0 && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    disabled={busy}
+                    onChange={(e) => verify(e.target.checked)}
+                  />
+                  I verified that paid overages are blocked for{" "}
+                  {additions.map((p) => p.name).join(", ")}.
+                </label>
+              )}
+              <button
+                className="primary"
+                disabled={busy || (additions.length > 0 && !consent)}
+                onClick={() => load("save")}
+              >
+                Save AI settings
+              </button>
+            </>
+          )}
+        </div>
       )}
     </section>
   );

@@ -306,9 +306,17 @@ export function App() {
     [features, flags] = useState({});
   const setLang = (v) => setInput(remember("voice", v));
   useEffect(() => {
-    api("capabilities")
-      .then(flags)
-      .catch(() => {});
+    let version = 0;
+    function syncProviders() {
+      const id = ++version;
+      api("capabilities")
+        .then((data) => {
+          if (id === version) flags(data);
+        })
+        .catch(() => {});
+    }
+    syncProviders();
+    window.addEventListener("jetgo:providers", syncProviders);
     function back() {
       setPage(currentPage());
       viewPlace(history.state?.place || null);
@@ -316,7 +324,11 @@ export function App() {
       tell("");
     }
     window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
+    return () => {
+      version++;
+      window.removeEventListener("jetgo:providers", syncProviders);
+      window.removeEventListener("popstate", back);
+    };
   }, []);
   function go(p) {
     if (history.state?.sheet)
@@ -1253,8 +1265,8 @@ export function App() {
                 and map labels.
               </p>
               <small>
-                Missing labels use on-device translation or approved free AI services. English
-                is the fallback.
+                Missing labels use on-device translation or approved free AI
+                services. English is the fallback.
               </small>
               {["First choice", "Second choice", "Third choice"].map(
                 (label, i) => (

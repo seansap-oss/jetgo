@@ -77,7 +77,7 @@
   color: #a13800;
   font-weight: 700;
 }
-.aiNotice {
+.aiControl .aiActions {
   position: sticky;
   bottom: 85px;
   background: #063d3b;
@@ -85,6 +85,25 @@
   color: white;
   border-radius: 10px;
   z-index: 10;
+}
+.aiControl .aiActions label,
+.aiControl .aiActions strong,
+.aiControl .aiActions .aiNotice,
+.aiControl > header small {
+  color: white;
+  opacity: 1;
+}
+.aiControl .aiActions {
+  max-height: 40dvh;
+  overflow: auto;
+  box-shadow: 0 3px 15px #0002;
+}
+.aiControl .aiActions .aiNotice {
+  margin: 0;
+}
+.aiControl .aiActions button {
+  margin: 6px 0 0;
+  width: 100%;
 }
 .aiProvider .quiet {
   margin-top: 12px;

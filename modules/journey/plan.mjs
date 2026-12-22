@@ -83,6 +83,10 @@ export const transfers = [
   "Airport bus",
   "Rental car",
   "Pre-booked pickup",
+  "Train or metro",
+  "Taxi",
+  "Shared shuttle",
+  "Private pickup",
 ];
 export const defaults = (start = today()) => ({
   city: "Shanghai",

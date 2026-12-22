@@ -1,3 +1,5 @@
+import { Landing } from "./Landing";
+import { readShare } from "../../modules/journey/landing.mjs";
 import { gateways } from "../../modules/journey/arrival.mjs";
 import { useLanguage, prepareLanguage } from "./localize";
 import { release } from "./release";
@@ -41,7 +43,7 @@ import "./market.css";
 import { Planner } from "./Planner";
 import { Talk } from "./Talk";
 import { Community } from "./Community";
-import { defaults } from "../../modules/journey/plan.mjs";
+import { defaults, plus } from "../../modules/journey/plan.mjs";
 import "./journey.css";
 const Book = React.lazy(() => import("./Book"));
 const Earnings = React.lazy(() => import("./Earnings"));
@@ -424,6 +426,11 @@ export function App() {
   const [full, mode] = useState(() => read("full", false)),
     [requestShare, request] = useState(false);
   function open(name, o) {
+    if (name === "Arrival checklist") {
+      if (sheet) open("");
+      setLanding(true);
+      return;
+    }
     if (name === "Share a post") {
       go("Explore");
       request(true);
@@ -572,13 +579,96 @@ export function App() {
     !localProfiles.some((p) => p.id === feed.pinned.id)
   )
     localProfiles.unshift(feed.pinned);
+  const [shared, setShared] = useState(() => readShare(location.hash));
+  const [landing, setLanding] = useState(
+    () =>
+      ["", "#explore", "#trip"].includes(location.hash) ||
+      !!readShare(location.hash),
+  );
+  const [address, setAddress] = useState(null);
+  const fromLanding = useRef(false),
+    landingDraft = useRef(null);
+  useEffect(() => {
+    function receive() {
+      const link = readShare(location.hash);
+      setShared(link);
+      setLanding(!!link);
+    }
+    window.addEventListener("hashchange", receive);
+    return () => window.removeEventListener("hashchange", receive);
+  }, []);
+  function dismiss() {
+    setLanding(false);
+    if (shared) {
+      history.replaceState({}, "", "#explore");
+      routeTo("#explore");
+      setShared(null);
+    }
+  }
   const loginDraft = useRef(null);
   useEffect(() => {
-    if (page !== "Translate") loginDraft.current = null;
+    if (page !== "Translate") {
+      loginDraft.current = null;
+      setAddress(null);
+    }
   }, [page]);
   const account = user ? "Account" : "Sign in";
   return (
     <>
+      {landing && !sheet && !example && (
+        <Landing
+          draft={landingDraft}
+          key={(shared?.city || city) + (user?.user?.id || "guest")}
+          city={shared?.city || city}
+          shared={shared}
+          owner={user?.user?.id || "guest"}
+          lang={langs[0] || "en"}
+          hotel={!shared && state.trip.city === city ? state.trip.hotel : ""}
+          {...{ user, features, speak, onAirport }}
+          close={dismiss}
+          change={() => {
+            dismiss();
+            fromLanding.current = true;
+            open("Location");
+          }}
+          book={(to, product, from, p) => {
+            dismiss();
+            setBooking({
+              city: to,
+              product,
+              from,
+              ...(p?.start
+                ? {
+                    budget: p.budget,
+                    start: p.start,
+                    end: plus(p.start, p.days),
+                  }
+                : {}),
+            });
+            go("Book");
+          }}
+          translate={(text) => {
+            setAddress({ text, city: shared?.city || city });
+            dismiss();
+            go("Translate");
+          }}
+          plan={(trip, origin, port) => {
+            if (
+              (state.dirty || state.id) &&
+              !confirm(
+                "Replace the current trip draft? Save any changes first.",
+              )
+            )
+              return false;
+            localStorage.setItem("jetgo-port-" + origin, port);
+            setArea(remember("destination", origin));
+            setState({ trip, dirty: true });
+            dismiss();
+            go("Trip");
+            return true;
+          }}
+        />
+      )}
       <Navigation
         guide={guide}
         updates={user?.inbox?.length}
@@ -666,7 +756,8 @@ export function App() {
       )}
       {page === "Translate" && (
         <Talk
-          guide={guide}
+          seed={address?.text}
+          guide={address ? guideFor(address.city) : guide}
           profiles={localProfiles}
           onThread={onThread}
           refresh={refresh}
@@ -920,7 +1011,14 @@ export function App() {
         )}
       </footer>
       {sheet && (
-        <Sheet key={sheet} title={sheet} close={() => open("")}>
+        <Sheet
+          key={sheet}
+          title={sheet}
+          close={() => {
+            fromLanding.current = false;
+            open("");
+          }}
+        >
           {sheet === "How to use Jetgo" && (
             <Help open={open} videos={ticker?.options?.videos} />
           )}
@@ -1099,7 +1197,14 @@ export function App() {
             </>
           )}
           {sheet === "Location" && (
-            <DestinationPicker value={area} choose={chooseArea} />
+            <DestinationPicker
+              value={area}
+              choose={(value, port) => {
+                chooseArea(value, port);
+                if (fromLanding.current || port) setLanding(true);
+                fromLanding.current = false;
+              }}
+            />
           )}
           {sheet === "Languages" && (
             <form

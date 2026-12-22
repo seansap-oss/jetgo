@@ -125,6 +125,7 @@ import { Plus, X } from "@phosphor-icons/react";
 import "./travel-tools.css";
 const Lessons = React.lazy(() => import("./Lessons"));
 export function Talk({
+  seed,
   guide,
   profiles,
   onThread,
@@ -144,7 +145,7 @@ export function Talk({
     if (loginDraft) loginDraft.current = null;
   }, []);
   const [tab, change] = useState(initial?.tab || "Translate"),
-    [text, type] = useState(initial?.text || ""),
+    [text, type] = useState(initial?.text || seed || ""),
     [old, backup] = useState(""),
     [error, warn] = useState(""),
     [pending, wait] = useState(false),

@@ -478,6 +478,12 @@ export default function Book({
         </div>
       </section>
       <form className="bkPanel" ref={form} onSubmit={look}>
+        {hotel && booking?.budget && (
+          <small>
+            Stay preference · {booking.budget} · Confirm rates on the booking
+            site.
+          </small>
+        )}
         <fieldset disabled={busy}>
           <datalist id="cnDestinations">
             {allDestinations.map((n) => (

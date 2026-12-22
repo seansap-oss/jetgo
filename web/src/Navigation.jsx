@@ -179,6 +179,7 @@ export function Menu({ guide, open, account, admin }) {
           Compass,
         ],
         ["How to use Jetgo", "How to use Jetgo", Globe],
+        ["Arrival checklist", "Arrival checklist", AirplaneTilt],
         ["Share a post", "Share a post", UsersThree],
         ["China", "Arrivals & borders", MapPin],
         ["Personal", "Jetgo Personal", UserCircle],

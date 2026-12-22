@@ -528,6 +528,9 @@ export function Planner({
     <div className="workspace">
       <div className="pageTitle">
         <div>
+          <button className="link" onClick={() => open("Arrival checklist")}>
+            Arrival checklist
+          </button>
           <small>MY TRIP · {t.city.toUpperCase()}</small>
           <h1>
             {days.length ? (

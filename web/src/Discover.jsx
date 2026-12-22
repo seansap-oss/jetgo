@@ -370,6 +370,9 @@ export function Arrival({ onAirport, city, open, owner, initial = false }) {
       </button>
       {expanded && (
         <div className="jgSteps">
+          <button className="quiet" onClick={() => open("Arrival checklist")}>
+            Arrival checklist
+          </button>
           <AirportGuide city={city} onAirport={onAirport} />
           {asiaGuide && (
             <div className="asiaArrivalMeta">

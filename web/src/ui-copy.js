@@ -365,3 +365,39 @@ Object.assign(copy.fr, {
   "Purchase a fixed-price taxi coupon inside the terminal or use the Loca ride-hailing app.":
     "Demandez le tarif au comptoir des taxis du terminal ou comparez avec l’application Loca.",
 });
+
+for (const line of "Arrival checklist|Liste d’arrivée|到达清单|รายการเมื่อมาถึง|到着チェックリスト|Danh sách khi đến|ລາຍການຂາເຂົ້າ|បញ្ជីពេលមកដល់\nChange|Modifier|更改|เปลี่ยน|変更|Thay đổi|ປ່ຽນ|ផ្លាស់ប្តូរ\nGet connected|Se connecter|连接网络|เชื่อมต่ออินเทอร์เน็ต|ネット接続|Kết nối mạng|ເຊື່ອມຕໍ່|ភ្ជាប់អ៊ីនធឺណិត\nDo you have internet?|Avez-vous accès à Internet ?|您能上网吗？|มีอินเทอร์เน็ตไหม|ネットに接続済みですか？|Bạn có mạng không?|ມີອິນເຕີເນັດບໍ?|មានអ៊ីនធឺណិតទេ?\nI’m connected|Je suis en ligne|已连接|เชื่อมต่อแล้ว|接続済み|Đã kết nối|ເຊື່ອມຕໍ່ແລ້ວ|បានភ្ជាប់\nFind an eSIM|Trouver une eSIM|查找 eSIM|หา eSIM|eSIMを探す|Tìm eSIM|ຊອກຫາ eSIM|រក eSIM\nImmigration|Immigration|入境检查|ตรวจคนเข้าเมือง|入国審査|Nhập cảnh|ກວດຄົນເຂົ້າເມືອງ|អន្តោប្រវេសន៍\nBags & customs|Bagages et douane|行李与海关|สัมภาระและศุลกากร|荷物と税関|Hành lý và hải quan|ກະເປົາແລະພາສີ|អីវ៉ាន់ និងគយ\nYour hotel|Votre hôtel|您的酒店|โรงแรมของคุณ|宿泊先|Khách sạn|ໂຮງແຮມ|សណ្ឋាគារ\nGetting there|Trajet|交通|การเดินทาง|移動手段|Di chuyển|ການເດີນທາງ|ការធ្វើដំណើរ\nFind food|Où manger|寻找美食|หาร้านอาหาร|食事を探す|Tìm quán ăn|ຊອກຫາອາຫານ|រកអាហារ\nPlan your stay|Organiser votre séjour|规划行程|วางแผนการพัก|滞在計画|Lên lịch trình|ວາງແຜນ|រៀបគម្រោង\nPhrases|Phrases|常用语|วลี|会話|Mẫu câu|ປະໂຫຍກ|ឃ្លា\nShare|Partager|分享|แชร์|共有|Chia sẻ|ແບ່ງປັນ|ចែករំលែក\nPlan trip|Planifier|规划|วางแผน|旅程|Lên kế hoạch|ວາງແຜນ|រៀបផែនការ\nDone|Terminé|完成|เสร็จ|完了|Xong|ສຳເລັດ|រួចរាល់\nSkip for now →|Passer →|跳过 →|ข้าม →|スキップ →|Bỏ qua →|ຂ້າມ →|រំលង →".split(
+  "\n",
+)) {
+  const [key, ...words] = line.split("|");
+  "fr zh th ja vi lo km".split(" ").forEach((lang, i) => {
+    copy[lang][key] = words[i];
+  });
+}
+Object.assign(copy.fr, {
+  "Open Wi-Fi settings and look for AOT Airport Free Wi-Fi by NT. Confirm the name on airport signs, then follow the sign-in page.":
+    "Ouvrez les réglages Wi-Fi et cherchez AOT Airport Free Wi-Fi by NT. Vérifiez le nom sur les panneaux, puis suivez la page de connexion.",
+  "Check the Wi-Fi name on airport signs. Join in phone settings and open the sign-in page, or ask at the SIM counter.":
+    "Vérifiez le nom du Wi-Fi sur les panneaux. Connectez-vous dans les réglages ou demandez au comptoir des cartes SIM.",
+  "Ask for Wi-Fi in": "Demander le Wi-Fi en",
+  "Passport country or region": "Pays ou région du passeport",
+  "Flying from": "Pays de départ",
+  "Choose a country or region": "Choisir un pays ou une région",
+  "Arrival form": "Formulaire d’arrivée",
+  "Visa & stay rules": "Visa et durée du séjour",
+  "Next stop": "Prochaine étape",
+  "Arrival date": "Date d’arrivée",
+  Days: "Jours",
+  "Build my trip": "Créer mon voyage",
+  Beaches: "Plages",
+  Hills: "Collines",
+  Hello: "Bonjour",
+  "Where can I use Wi-Fi?": "Où puis-je utiliser le Wi-Fi ?",
+  "Please take me to this address.": "Veuillez me conduire à cette adresse.",
+  "Thank you": "Merci",
+  "Mark incomplete": "Marquer comme à faire",
+  Checklist: "Liste",
+  "Open Translate": "Ouvrir le traducteur",
+  "Reset progress": "Réinitialiser",
+  "Ask jetgo AI": "Demander à l’IA jetgo",
+});

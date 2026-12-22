@@ -61,3 +61,27 @@ test("Every destination quiz has five distinct challenges and usable prompts", (
   for (const path of Object.values(files))
     assert.ok(statSync("web/public" + path).size > 1000);
 });
+
+import { createReadQueue } from "../web/src/readQueue.js";
+test("Feed reads yield to account startup, release slots on failure and never queue translation", async () => {
+  const run = createReadQueue(),
+    order = [];
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  const one = (name) =>
+    run(name, { action: "public" }, async () => {
+      order.push(name);
+      await gate;
+      if (name === "me") throw Error("temporary");
+    });
+  const all = Promise.allSettled(
+    ["ticker", "profiles", "browse", "me", "capabilities"].map(one),
+  );
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(order, ["capabilities", "me"]);
+  assert.equal(await run("interpret", {}, async () => "ok"), "ok");
+  release();
+  const results = await all;
+  assert.equal(results.filter((r) => r.status === "rejected").length, 1);
+  assert.equal(order.length, 5);
+});

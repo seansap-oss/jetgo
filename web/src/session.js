@@ -1,3 +1,5 @@
+import { createReadQueue } from "./readQueue.js";
+const scheduleRead = createReadQueue();
 import { sensitive } from "../../modules/security/policy.mjs";
 const key = "jetgo-session-times";
 function readTimes() {
@@ -107,7 +109,7 @@ export async function api(name, body = {}) {
     body = { ...body, confirmPassword: await password() };
   if (!["login", "logout", "register", "capabilities"].includes(name))
     await ensure();
-  const result = await post(name, body);
+  const result = await scheduleRead(name, body, () => post(name, body));
   if (name === "logout" || name === "logoutAll" || name === "password") clear();
   if (result?.session && ["me", "login"].includes(name))
     remember({ ...result.session, owner: result.user?.id || result.id });

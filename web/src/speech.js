@@ -26,6 +26,7 @@ export function stopSpeech() {
 function failure(job, lang) {
   if (job !== active) return;
   stopSpeech();
+  if (job.onFailure) return job.onFailure(lang);
   const el = document.createElement("div");
   el.role = "alert";
   el.className = "voiceAlert";
@@ -51,10 +52,10 @@ async function clip(index, signal) {
   const file = await response.blob();
   return response.status === 206 ? file : file.slice(start, end, "audio/mpeg");
 }
-export async function speak(text, language = "zh-CN", speed = 1) {
+export async function speak(text, language = "zh-CN", speed = 1, onFailure) {
   stopSpeech();
   document.querySelector(".voiceAlert")?.remove();
-  const job = { controller: new AbortController() };
+  const job = { onFailure, controller: new AbortController() };
   active = job;
   const code = baseLanguage(language),
     lang = speechLocale(language);
@@ -119,7 +120,7 @@ export async function speak(text, language = "zh-CN", speed = 1) {
     if (tried) return;
     if (!file && index < 0) return fail();
     tried = true;
-    if (index < 0) {
+    if (index < 0 && !onFailure) {
       const info = document.createElement("div");
       info.role = "status";
       info.className = "voiceAlert";
@@ -157,13 +158,13 @@ export async function speak(text, language = "zh-CN", speed = 1) {
     )
       return fallback();
     if (job !== active) return;
-    if (!synth.getVoices().length)
+    if (!pickVoice(synth.getVoices(), lang, preferred) && !file && index < 0)
       await new Promise((resolve) => {
         synth.addEventListener?.("voiceschanged", resolve, {
           once: true,
           signal: job.controller.signal,
         });
-        setTimeout(resolve, 350);
+        setTimeout(resolve, 900);
       });
     if (job !== active) return;
     const voices = synth.getVoices(),

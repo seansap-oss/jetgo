@@ -247,3 +247,24 @@
 .jtDestination select {
   width: 100%;
 }
+
+.jtResult .jtAudioHelp {
+  position: static;
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fff6df;
+  color: #653500;
+  overflow-wrap: anywhere;
+}
+.jtAudioHelp p {
+  margin: 6px 0;
+  font-size: 0.94rem;
+}
+.jtAudioHelp button {
+  color: #075d54;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 700;
+}

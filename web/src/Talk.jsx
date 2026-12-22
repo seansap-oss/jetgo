@@ -188,6 +188,11 @@ export function Talk({
     target = fromMandarin ? lang : localCode,
     source = fromMandarin ? localCode : lang;
   const translated = result?.translation;
+  const [audioIssue, showIssue] = useState(null);
+  function playResult(speed) {
+    showIssue(null);
+    speak(translated, voice, speed, (locale) => showIssue({ result, locale }));
+  }
   const billing = premium
     ? "Gemini first, then approved free services"
     : "approved free services";
@@ -489,17 +494,46 @@ export function Talk({
           </p>
         )}
         <div className="jtBar">
-          <button onClick={() => speak(translated, voice)}>
+          <button onClick={() => playResult(1)}>
             <SpeakerHigh />
             Listen
           </button>
-          <button onClick={() => speak(translated, voice, 0.68)}>Slow</button>
+          <button onClick={() => playResult(0.68)}>Slow</button>
           <button onClick={() => dialog.current.showModal()}>
             <ArrowsOut />
             Show large
           </button>
           <button onClick={() => copyText(translated)}>Copy</button>
         </div>
+        {audioIssue && audioIssue.result === result && (
+          <div role="status" className="jtAudioHelp">
+            <strong>Audio unavailable · {audioIssue.locale}</strong>
+            <p>Try another voice under Voice options, or use Show large.</p>
+            {translated.length <= 1500 && (
+              <>
+                <p>
+                  Opening Google Translate shares this translation with Google.
+                  Tap the speaker under the original text there.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = new URL("https://translate.google.com/");
+                    url.search = new URLSearchParams({
+                      sl: target,
+                      tl: target === "en" ? "es" : "en",
+                      text: translated,
+                      op: "translate",
+                    }).toString();
+                    window.open(url.href, "_blank", "noopener,noreferrer");
+                  }}
+                >
+                  Open Google Translate ↗
+                </button>
+              </>
+            )}
+          </div>
+        )}
         <VoiceOptions
           key={result.id + target}
           text={translated}

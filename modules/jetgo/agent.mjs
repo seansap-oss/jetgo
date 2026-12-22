@@ -8,12 +8,12 @@ import { randomUUID } from "node:crypto";
 import { check, write } from "../storage/sqlite.mjs";
 import { cityNames } from "../journey/markets.mjs";
 import { inputLanguages } from "../translation/inputs.mjs";
-const rates = { groq: [17, 36], gemini: [25, 150] };
+const rates = { speech: [100, 2000], groq: [17, 36], gemini: [25, 150] };
 // Rates above are hundredths of one dollar per million tokens. Aggregate in nano-USD before rounding.
 export function estimate(provider, input, output) {
   const [a, b] = rates[provider];
   const nanoUSD = 10 * (a * input + b * output);
-  return { nanoUSD, priceNanoUSD: provider === "gemini" ? nanoUSD * 2 : 0 };
+  return { nanoUSD, priceNanoUSD: provider !== "groq" ? nanoUSD * 2 : 0 };
 }
 export function aiAgent(
   db,
@@ -87,7 +87,22 @@ export function aiAgent(
     const key = provider === "groq" ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
     check(key, "This provider is not configured.");
     let task;
-    if (route === "interface") {
+    const spoken = route === "speech";
+    if (spoken) {
+      check(
+        provider === "gemini" &&
+          text.length <= 240 &&
+          lang !== "auto" &&
+          inputLanguages.some(([code]) => code === lang),
+        "Choose a language and up to 240 characters.",
+      );
+      task =
+        "Read this aloud once in natural conversational " +
+        new Intl.DisplayNames(["en"], { type: "language" }).of(lang) +
+        " (" +
+        lang +
+        "). Use a native accent, warm phrasing and a relaxed pace. Read only the following text verbatim, with no introduction or translation:\n";
+    } else if (route === "interface") {
       const display = inputLanguages.find(([key]) => key === lang);
       check(display && provider === "groq");
       task =
@@ -202,70 +217,86 @@ export function aiAgent(
     // Persist the reservation before dispatch. A concurrent writer must succeed first or no API call is made.
     await checkpoint();
     const groq = provider === "groq";
-    const url = groq
-      ? "https://api.groq.com/openai/v1/chat/completions"
-      : "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent";
-    const body = groq
+    const url = spoken
+      ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
+      : groq
+        ? "https://api.groq.com/openai/v1/chat/completions"
+        : "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent";
+    const body = spoken
       ? {
-          model: "openai/gpt-oss-20b",
-          messages: [
-            { role: "system", content: prompt },
-            { role: "user", content: text },
-          ],
-          reasoning_effort: "low",
-          reasoning_format: "hidden",
-          max_completion_tokens: ["assist", "interpret", "interface"].includes(
-            route,
-          )
-            ? 1600
-            : route === "scan" || route === "meaning"
-              ? 1000
-              : 640,
-          ...(["interpret", "interface"].includes(route)
-            ? { response_format: { type: "json_object" } }
-            : {}),
-        }
-      : {
-          systemInstruction: { parts: [{ text: prompt }] },
-          contents: [
-            {
-              parts:
-                route === "assist"
-                  ? [
-                      { text },
-                      {
-                        inlineData: {
-                          mimeType:
-                            data.kind === "video" ? "video/mp4" : "image/jpeg",
-                          data: data.media,
-                        },
-                      },
-                    ]
-                  : route === "scan"
-                    ? [
-                        { text: "Read the photo." },
-                        {
-                          inlineData: {
-                            mimeType: "image/jpeg",
-                            data: data.image,
-                          },
-                        },
-                      ]
-                    : [{ text }],
-            },
-          ],
+          contents: [{ parts: [{ text: task + text }] }],
           generationConfig: {
-            maxOutputTokens: ["assist", "interpret"].includes(route)
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: "Sulafat" } },
+            },
+          },
+        }
+      : groq
+        ? {
+            model: "openai/gpt-oss-20b",
+            messages: [
+              { role: "system", content: prompt },
+              { role: "user", content: text },
+            ],
+            reasoning_effort: "low",
+            reasoning_format: "hidden",
+            max_completion_tokens: [
+              "assist",
+              "interpret",
+              "interface",
+            ].includes(route)
               ? 1600
               : route === "scan" || route === "meaning"
                 ? 1000
                 : 640,
-            ...(["assist", "interpret"].includes(route)
-              ? { responseMimeType: "application/json" }
+            ...(["interpret", "interface"].includes(route)
+              ? { response_format: { type: "json_object" } }
               : {}),
-            thinkingConfig: { thinkingLevel: "minimal" },
-          },
-        };
+          }
+        : {
+            systemInstruction: { parts: [{ text: prompt }] },
+            contents: [
+              {
+                parts:
+                  route === "assist"
+                    ? [
+                        { text },
+                        {
+                          inlineData: {
+                            mimeType:
+                              data.kind === "video"
+                                ? "video/mp4"
+                                : "image/jpeg",
+                            data: data.media,
+                          },
+                        },
+                      ]
+                    : route === "scan"
+                      ? [
+                          { text: "Read the photo." },
+                          {
+                            inlineData: {
+                              mimeType: "image/jpeg",
+                              data: data.image,
+                            },
+                          },
+                        ]
+                      : [{ text }],
+              },
+            ],
+            generationConfig: {
+              maxOutputTokens: ["assist", "interpret"].includes(route)
+                ? 1600
+                : route === "scan" || route === "meaning"
+                  ? 1000
+                  : 640,
+              ...(["assist", "interpret"].includes(route)
+                ? { responseMimeType: "application/json" }
+                : {}),
+              thinkingConfig: { thinkingLevel: "minimal" },
+            },
+          };
     let response,
       output,
       usage,
@@ -294,14 +325,24 @@ export function aiAgent(
           n >= 0 &&
           m >= 0
         )
-          usage = estimate(provider, n, m);
-        output = groq
-          ? r.choices[0].message.content
-          : r.candidates[0].content.parts.map((p) => p.text).join("");
+          usage = estimate(spoken ? "speech" : provider, n, m);
+        const audio = spoken
+          ? r.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)
+              ?.inlineData
+          : null;
+        output = spoken
+          ? /^audio\/(l16|pcm)(;|$)/i.test(audio?.mimeType || "")
+            ? audio.data
+            : null
+          : groq
+            ? r.choices[0].message.content
+            : r.candidates[0].content.parts.map((p) => p.text).join("");
         success = !!(
           typeof output === "string" &&
           output.trim() &&
-          output.length < 4000
+          (spoken
+            ? output.length <= 2100000 && /^[A-Za-z0-9+/]+=*$/.test(output)
+            : output.length < 4000)
         );
       }
     } catch {}
@@ -345,6 +386,7 @@ export function aiAgent(
       );
       return { provider, copy: { ru: copy.ru, en: copy.en, de: copy.de } };
     }
+    if (spoken) return { pcm: output };
     if (route === "assist") return parseAssist(output);
     if (route === "interpret") return readTranslation(output, data);
     return output.trim();

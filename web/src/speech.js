@@ -1,10 +1,17 @@
-import { baseLanguage, pickVoice } from "../../modules/translation/travel.mjs";
+import neural from "./neural.json";
+import {
+  baseLanguage,
+  pickVoice,
+  speechLocale,
+  spokenText,
+} from "../../modules/translation/travel.mjs";
 import { normalize } from "../../modules/translation/cards.mjs";
 import phrases from "../../modules/translation/mandarin.json";
 import offsets from "../../modules/translation/audio-index.json";
 import files from "./voices.json";
 let active;
 export function stopSpeech() {
+  window.dispatchEvent(new Event("jetgo-stop-audio"));
   const old = active;
   active = null;
   if (!old) return;
@@ -50,7 +57,11 @@ export async function speak(text, language = "zh-CN", speed = 1) {
   const job = { controller: new AbortController() };
   active = job;
   const code = baseLanguage(language),
-    lang = code === "tl" ? "fil" : language;
+    lang = speechLocale(language);
+  let preferred;
+  try {
+    preferred = localStorage.getItem("jetgo-voice-" + code);
+  } catch {}
   const synth = window.speechSynthesis;
   const finish = () => {
     if (job === active) stopSpeech();
@@ -67,6 +78,40 @@ export async function speak(text, language = "zh-CN", speed = 1) {
         k.startsWith(code + ":") &&
         normalize(k.slice(code.length + 1)) === normalize(text),
     )?.[1];
+  if (!preferred && file && neural.includes(file)) {
+    try {
+      const cached = await window.caches?.match(file).catch(() => null);
+      if (active !== job) return;
+      const r =
+        cached || (await fetch(file, { signal: job.controller.signal }));
+      if (!r.ok || !r.headers.get("content-type")?.startsWith("audio/"))
+        throw Error();
+      const blob = await r.blob();
+      if (active !== job) return;
+      const a = new Audio(URL.createObjectURL(blob));
+      job.audio = a;
+      a.playbackRate = speed;
+      a.onended = finish;
+      await a.play();
+      if (!cached && window.caches)
+        window.caches
+          .open("jetgo-neural-v22")
+          .then((cache) =>
+            cache.put(
+              file,
+              new Response(blob, { headers: { "Content-Type": "audio/mpeg" } }),
+            ),
+          )
+          .catch(() => {});
+      return;
+    } catch {
+      if (job !== active) return;
+      if (job.audio) {
+        URL.revokeObjectURL(job.audio.src);
+        job.audio = null;
+      }
+    }
+  }
   let tried = false;
   async function fallback() {
     if (active !== job) return;
@@ -74,6 +119,14 @@ export async function speak(text, language = "zh-CN", speed = 1) {
     if (tried) return;
     if (!file && index < 0) return fail();
     tried = true;
+    if (index < 0) {
+      const info = document.createElement("div");
+      info.role = "status";
+      info.className = "voiceAlert";
+      info.textContent = "Basic audio · No matching device voice available.";
+      (document.querySelector("dialog[open]") || document.body).append(info);
+      setTimeout(() => info.remove(), 3000);
+    }
     job.timer = setTimeout(fail, 10000);
     try {
       let blob = null;
@@ -114,13 +167,17 @@ export async function speak(text, language = "zh-CN", speed = 1) {
       });
     if (job !== active) return;
     const voices = synth.getVoices(),
-      voice = pickVoice(voices, lang);
+      voice = pickVoice(
+        voices.filter((v) => navigator.onLine || v.localService !== false),
+        lang,
+        preferred,
+      );
     if (!voice && (voices.length || file || index >= 0)) return fallback();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(spokenText(text, code));
     job.utterance = u;
     u.lang = voice?.lang || lang;
     if (voice) u.voice = voice;
-    u.rate = speed;
+    u.rate = speed === 1 && ["it", "vi", "th"].includes(code) ? 0.94 : speed;
     u.onstart = () => clearTimeout(job.timer);
     u.onend = () => {
       if (!tried) finish();

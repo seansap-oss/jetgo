@@ -131,7 +131,7 @@ define("reserve", "id quantity");
 define("cancel redeem", "code");
 define("draft", "title consent");
 define(
-  "interpret meaning scan package suggest translate order assist",
+  "speech interpret meaning scan package suggest translate order assist",
   "text lang language consent premium fromMandarin city reply kind media image reference target source",
 );
 const otp = z.string().max(20).optional();

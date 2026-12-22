@@ -10,7 +10,7 @@ export const asiaGuides = {
     currency: "JPY (¥)",
     photo: "/asia-japan.jpg",
     tagline: "Rail passes, temples, street food & seamless city arrivals.",
-    entryUrl: "https://www.vjw.digital.go.jp/",
+    entryUrl: "https://services.digital.go.jp/en/visit-japan-web/",
     entryLabel: "Visit Japan Web",
     railUrl: "https://www.japan.travel/en/plan/getting-around/jr/",
     railLabel: "Japan rail guide",
@@ -145,14 +145,14 @@ export const asiaGuides = {
       },
       {
         situation: "Food",
-        local: "ไม่เผ็ดนะครับ / คะ",
-        roman: "Mai phet na khrap / kha",
+        local: "ขอแบบไม่เผ็ดนะครับ / คะ",
+        roman: "Kho baep mai phet na khrap / kha",
         en: "Not spicy, please",
       },
       {
         situation: "Payment",
-        local: "อันนี้ราคาเท่าไหร่?",
-        roman: "An nee raakaa thao rai?",
+        local: "ชิ้นนี้ราคาเท่าไหร่?",
+        roman: "Chin nee raakaa thao rai?",
         en: "How much is this?",
       },
       {
@@ -362,8 +362,8 @@ export const asiaGuides = {
     tagline: "Misty Mekong peaks, slow travel & cross-border rail links.",
     entryUrl: "https://laoevisa.gov.la/",
     entryLabel: "Laos e-Visa",
-    railUrl: "https://www.laotourism.org/",
-    railLabel: "Visit Laos",
+    railUrl: "https://www.seat61.com/Laos",
+    railLabel: "Laos rail guide · Seat 61",
     arrival: [
       {
         name: "Landed",

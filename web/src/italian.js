@@ -1,5 +1,14 @@
 export const italian = Object.fromEntries(
   `Languages|Lingue
+Translate into|Traduci in
+Reply spoken in|Lingua della risposta
+Listen to original|Ascolta l’originale
+Voice options|Opzioni vocali
+Device voice|Voce del dispositivo
+Automatic · best available|Automatica · migliore disponibile
+Listen with Gemini|Ascolta con Gemini
+Replay AI voice|Riascolta la voce IA
+Type here|Scrivi qui
 Course|Corso
 days|giorni
 ← Topics|← Argomenti

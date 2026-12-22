@@ -1,3 +1,5 @@
+import VoiceOptions from "./VoiceOptions";
+import { speechLocale } from "../../modules/translation/travel.mjs";
 import mandarin from "../../modules/translation/mandarin.json";
 import { deviceTranslation } from "./device.js";
 import { stopSpeech } from "./speech";
@@ -66,14 +68,7 @@ export function Mic({ lang, onText }) {
     try {
       const input = new Speech();
       ref.current = input;
-      input.lang =
-        lang === "zh"
-          ? "zh-CN"
-          : lang === "tl"
-            ? "fil"
-            : lang === "auto"
-              ? navigator.language
-              : lang;
+      input.lang = lang === "auto" ? navigator.language : speechLocale(lang);
       input.onresult = (e) => onText(e.results[0][0].transcript);
       input.onend = () => set(false);
       input.onerror = () =>
@@ -143,9 +138,15 @@ export function Talk({
   lang,
   setLang,
 }) {
-  const localCode = guide?.langCode.split("-")[0] || "zh",
-    localName = guide?.language || "Mandarin";
   const initial = user ? loginDraft?.current : null;
+  const destination = guide?.langCode.split("-")[0] || "zh";
+  const [manual, selectTarget] = useState(initial?.manual || "");
+  const localCode = manual || destination,
+    localName =
+      localCode === destination
+        ? guide?.language || "Mandarin"
+        : names.get(localCode);
+  const travelPair = localCode === destination;
   useEffect(() => {
     if (loginDraft) loginDraft.current = null;
   }, []);
@@ -166,7 +167,7 @@ export function Talk({
   const key =
     "jetgo-saved-phrases-" +
     (user?.user.id || "guest") +
-    (guide ? "-" + localCode : "");
+    (guide ? "-" + destination : "");
   const [saved, save] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(key) || "[]");
@@ -216,7 +217,8 @@ export function Talk({
     money("");
   }
   function direction(v) {
-    if (v && ["auto", localCode].includes(lang)) setLang("en");
+    if (v && ["auto", localCode].includes(lang))
+      setLang(localCode === "en" ? "es" : "en");
     reverse(v);
     update("");
     backup("");
@@ -228,7 +230,7 @@ export function Talk({
     stopSpeech();
     toggleAttach(n === "Camera");
     if (n === "Conversation" && ["auto", localCode].includes(lang)) {
-      setLang("en");
+      setLang(localCode === "en" ? "es" : "en");
       reset();
     }
   }
@@ -247,6 +249,7 @@ export function Talk({
   function prepared() {
     const common = everyday(source, target, reference, text);
     if (common) return common;
+    if (!travelPair) return null;
     if (guide) {
       const card = guide.phrases.find(
         (p) =>
@@ -330,7 +333,7 @@ export function Talk({
       if (n !== revision.current) return;
       if (!local && !user) {
         if (loginDraft)
-          loginDraft.current = { tab, text, fromMandarin, currency };
+          loginDraft.current = { tab, text, fromMandarin, currency, manual };
         return open("Sign in");
       }
       if (!local && !(premium ? features.gemini : features.translate))
@@ -354,6 +357,7 @@ export function Talk({
         corrected: fix ? value : null,
         text,
         lang,
+        manual,
         fromMandarin,
         base: reference,
         currency,
@@ -395,7 +399,9 @@ export function Talk({
   }
   function restore(r) {
     reset();
+    selectTarget(r.manual || "");
     setLang(r.lang);
+    remember(null);
     reverse(r.fromMandarin);
     type(r.text);
     backup("");
@@ -426,9 +432,14 @@ export function Talk({
               {refName} · {result.corrected ? "Your correction" : "Meaning"}
             </b>
             {edit === null && (
-              <button onClick={() => correct(result.reference)}>
-                Edit meaning
-              </button>
+              <>
+                <button onClick={() => speak(result.reference, reference)}>
+                  <SpeakerHigh /> Listen
+                </button>
+                <button onClick={() => correct(result.reference)}>
+                  Edit meaning
+                </button>
+              </>
             )}
           </div>
           {edit === null ? (
@@ -482,6 +493,12 @@ export function Talk({
           </button>
           <button onClick={() => copyText(translated)}>Copy</button>
         </div>
+        <VoiceOptions
+          key={result.id + target}
+          text={translated}
+          target={target}
+          cloud={features.gemini && user?.canUpgrade}
+        />
       </div>
       <SendTo
         key={result.id}
@@ -640,6 +657,7 @@ export function Talk({
               speak={speak}
               Mic={Mic}
               usePhrase={(phrase, otherCourse) => {
+                selectTarget("");
                 direction(!otherCourse);
                 if (otherCourse) setLang("zh");
                 update(phrase);
@@ -662,14 +680,16 @@ export function Talk({
                   ? last.fromMandarin
                     ? last.text
                     : last.translation
-                  : guide?.phrases[0]?.local || "您好！请用普通话回答。"}
+                  : !travelPair
+                    ? "…"
+                    : guide?.phrases[0]?.local || "您好！请用普通话回答。"}
               </h2>
               {last && (
                 <button
                   onClick={() =>
                     speak(
                       last.fromMandarin ? last.text : last.translation,
-                      guide?.langCode || "zh-CN",
+                      localCode,
                     )
                   }
                 >
@@ -697,6 +717,31 @@ export function Talk({
                   </b>
                   {switchSide}
                 </div>
+                <label className="jtDestination">
+                  {fromMandarin ? "Reply spoken in" : "Translate into"}
+                  <select
+                    value={manual}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      reset();
+                      remember(null);
+                      selectTarget(next);
+                      if ((next || destination) === lang)
+                        setLang(lang === localCode ? "auto" : localCode);
+                    }}
+                  >
+                    <option value="">
+                      Travel · {guide?.language || "Mandarin"}
+                    </option>
+                    {inputLanguages
+                      .filter(([k]) => k !== "auto")
+                      .map(([k, s]) => (
+                        <option translate="no" key={k} value={k}>
+                          {s}
+                        </option>
+                      ))}
+                  </select>
+                </label>
                 <div className="two">
                   <Language
                     localCode={localCode}
@@ -753,11 +798,13 @@ export function Talk({
                       ref={input}
                       maxLength={600}
                       placeholder={
-                        fromMandarin
-                          ? guide?.phrases[0]?.local || "请在这里等。"
-                          : copy[lang]?.[guide?.phrases[0]?.en] ||
-                            guide?.phrases[0]?.en ||
-                            label(lessons, 0)
+                        !travelPair
+                          ? "Type here"
+                          : fromMandarin
+                            ? guide?.phrases[0]?.local || "请在这里等。"
+                            : copy[lang]?.[guide?.phrases[0]?.en] ||
+                              guide?.phrases[0]?.en ||
+                              label(lessons, 0)
                       }
                       value={text}
                       onChange={(e) => update(e.target.value)}
@@ -804,6 +851,11 @@ export function Talk({
                   />
                 )}
                 <div className="jtBar">
+                  {source !== "auto" && text.trim() && (
+                    <button onClick={() => speak(text, source)}>
+                      <SpeakerHigh /> Listen to original
+                    </button>
+                  )}
                   <Mic key={source + tab} lang={source} onText={update} />
                   <button onClick={() => copyText(text)} disabled={!text}>
                     Copy
@@ -871,7 +923,7 @@ export function Talk({
               Close
             </button>
           </dialog>
-          {guide ? (
+          {!travelPair ? null : guide ? (
             <details className="panel jtPhrases">
               <summary>Airport phrases · {localName}</summary>
               {guide.phrases.map((p) => (

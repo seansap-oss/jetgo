@@ -31,18 +31,12 @@ export function taskFor(route, data) {
   const source =
     data.lang === "auto" ? "the detected language" : language(data.lang);
   const target = language(data.target);
-  check(
-    ["zh", "ja", "th", "km", "vi", "lo"].some(
-      (code) => code === data.target || code === data.lang,
-    ) || data.lang === data.reference,
-    "Select a supported destination language.",
-  );
   return (
     "Translate directly from " +
     source +
     " into " +
     target +
-    " for a traveler. Keep all amounts, dates and times in the original digits, and keep currency codes. Return only a JSON object with string fields translation (the target text only) and reference (" +
+    " for a traveler. Use idiomatic everyday wording, with natural verbs for food and drinks. Preserve intent and do not invent details. Keep all amounts, dates and times in the original digits, and keep currency codes. Return only a JSON object with string fields translation (the target text only) and reference (" +
     (ref
       ? "a faithful separate translation of the input into " + ref
       : "empty string") +

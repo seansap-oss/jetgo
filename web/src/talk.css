@@ -225,3 +225,25 @@
     scroll-margin-top: 18px;
   }
 }
+
+.jtDestination,
+.jtVoices {
+  display: block;
+  margin-block: 12px;
+}
+.jtVoices summary {
+  cursor: pointer;
+  color: #07564f;
+  font-weight: 700;
+}
+.jtVoices label,
+.jtVoices small {
+  display: block;
+  margin-top: 10px;
+}
+.jtVoices select {
+  max-width: 100%;
+}
+.jtDestination select {
+  width: 100%;
+}

@@ -79,6 +79,7 @@ export function application(db, env, checkpoint, secure = false) {
     if (
       [
         "assist",
+        "speech",
         "interpret",
         "meaning",
         "scan",

@@ -2,27 +2,50 @@ import * as ort from "./ort.wasm.bundle.min.mjs";
 import { G2P } from "./g2p.js";
 import { loadTextToSpeech, loadVoiceStyle, isValidLang } from "./super.js";
 ort.env.wasm.numThreads = 1;
-let total = 0,
-  reported = -1;
+import manifest from "./chunks.js";
+let total = 0;
 async function asset(path) {
-  const r = await fetch(path, { cache: "force-cache" });
-  if (!r.ok) throw Error("Asset unavailable");
-  const reader = r.body.getReader();
-  const chunks = [];
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    total += value.length;
-    const mb = Math.floor(total / 1000000);
-    if (mb > reported) {
-      reported = mb;
-      self.postMessage({ loaded: mb });
+  const name = path.split("/").pop(),
+    { size, parts } = manifest[name];
+  const output = new Uint8Array(size);
+  let next = 0;
+  async function fetchPart() {
+    while (next < parts.length) {
+      const [offset, length, hash] = parts[next++];
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          const response = await fetch(hash + ".bin", {
+            cache: attempt ? "reload" : "force-cache",
+            signal: AbortSignal.timeout(45000),
+          });
+          if (!response.ok) throw Error("Voice file unavailable");
+          const data = await response.arrayBuffer();
+          const digest = new Uint8Array(
+            await crypto.subtle.digest("SHA-256", data),
+          );
+          if (
+            data.byteLength !== length ||
+            Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join(
+              "",
+            ) !== hash
+          )
+            throw Error("Incomplete voice file");
+          output.set(new Uint8Array(data), offset);
+          total += length;
+          self.postMessage({ loaded: Math.floor(total / 1000000) });
+          break;
+        } catch (error) {
+          if (attempt === 3) throw error;
+          await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+        }
+      }
     }
   }
-  return new Uint8Array(await new Blob(chunks).arrayBuffer());
+  await Promise.all(
+    Array.from({ length: Math.min(4, parts.length) }, fetchPart),
+  );
+  return output;
 }
-
 const options = { executionProviders: ["wasm"], enableCpuMemArena: false };
 const json = async (path) => (await fetch(path)).json();
 let engine;
@@ -31,7 +54,9 @@ async function load(thai) {
   if (thai) {
     const [{ vocab }, dict, session] = await Promise.all([
       json("config.json"),
-      json("dict.json"),
+      asset("dict.json").then((bytes) =>
+        JSON.parse(new TextDecoder().decode(bytes)),
+      ),
       asset("paradee_thai_int8.onnx").then((data) =>
         ort.InferenceSession.create(data, options),
       ),

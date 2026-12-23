@@ -66,6 +66,7 @@ const mime = {
   ".txt": "text/plain",
   ".wasm": "application/wasm",
   ".mjs": "text/javascript",
+  ".bin": "application/octet-stream",
   ".onnx": "application/octet-stream",
   ".json": "application/json",
   ".mp3": "audio/mpeg",
@@ -96,7 +97,7 @@ createServer(async (req, res) => {
   if (req.method === "GET") {
     const file = url === "/" ? "/index.html" : url;
     if (
-      !/^\/voicekit\/[\w.-]+\.(?:mjs|js|txt|json|onnx|wasm)$/.test(file) &&
+      !/^\/voicekit\/[\w.-]+\.(?:mjs|js|txt|json|onnx|bin|wasm)$/.test(file) &&
       !/^\/(?:(?:assets|voices)\/)?[\w.-]+\.(?:html|css|js|woff2|png|jpg|webp|mp3|mp4|webmanifest)$/.test(
         file,
       )

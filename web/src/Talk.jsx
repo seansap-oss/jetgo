@@ -1,3 +1,4 @@
+import NaturalVoice from "./NaturalVoice";
 import VoiceOptions from "./VoiceOptions";
 import { speechLocale } from "../../modules/translation/travel.mjs";
 import mandarin from "../../modules/translation/mandarin.json";
@@ -189,7 +190,9 @@ export function Talk({
     source = fromMandarin ? localCode : lang;
   const translated = result?.translation;
   const [audioIssue, showIssue] = useState(null);
+  const natural = useRef(null);
   function playResult(speed) {
+    if (natural.current) return natural.current(speed);
     showIssue(null);
     speak(translated, voice, speed, (locale) => showIssue({ result, locale }));
   }
@@ -505,6 +508,13 @@ export function Talk({
           </button>
           <button onClick={() => copyText(translated)}>Copy</button>
         </div>
+        <NaturalVoice
+          key={JSON.stringify([translated, target])}
+          controls={natural}
+          text={translated}
+          target={target}
+          clearError={() => showIssue(null)}
+        />
         {audioIssue && audioIssue.result === result && (
           <div role="status" className="jtAudioHelp">
             <strong>Audio unavailable · {audioIssue.locale}</strong>

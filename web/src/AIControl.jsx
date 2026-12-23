@@ -6,6 +6,7 @@ const date = (n) => new Date(n).toLocaleString();
 export default function AIControl() {
   const [model, set] = useState(),
     [active, remember] = useState([]),
+    [secret, enter] = useState(""),
     [busy, wait] = useState(false),
     [message, tell] = useState(""),
     [consent, verify] = useState(false),
@@ -17,6 +18,10 @@ export default function AIControl() {
     try {
       const data = { action };
       if (id) data.id = id;
+      if (action === "credential") {
+        data.body = secret.trim();
+        enter("");
+      }
       if (action === "save") {
         const rows = model.providers;
         data.consent = consent;
@@ -35,11 +40,13 @@ export default function AIControl() {
       mark(false);
       verify(false);
       tell(
-        action === "save"
-          ? "Saved. Provider settings updated."
-          : action === "test"
-            ? "Provider returned a valid response."
-            : "",
+        action === "credential"
+          ? "Groq key saved. Verify your free plan before enabling it."
+          : action === "save"
+            ? "Saved. Provider settings updated."
+            : action === "test"
+              ? "Provider returned a valid response."
+              : "",
       );
     } catch (err) {
       tell(err.message);
@@ -115,6 +122,10 @@ export default function AIControl() {
               onChange={(e) => update({ markup: Number(e.target.value) })}
             />
           </label>
+          <p>
+            Admin tests share the site allowance. Traveler limits do not apply.
+            Provider quotas and paid usage blocks still apply.
+          </p>
           <h2>Provider priority</h2>
           <p>
             Move providers up or down. Calls include failed attempts. The bars
@@ -169,6 +180,38 @@ export default function AIControl() {
                         : "Configured · off"}
                 </label>
                 <code>{p.keys.join(" + ")}</code>
+                {p.id === "groq" && model.vaultReady && (
+                  <details>
+                    <summary>
+                      {model.groqStored
+                        ? "Replace stored Groq key"
+                        : "Save Groq key"}
+                    </summary>
+                    <p>
+                      One active Groq key. Saving replaces the stored key and
+                      overrides Vercel. Disable Groq and save pending changes
+                      first.
+                    </p>
+                    <label>
+                      Groq API key
+                      <input
+                        type="password"
+                        autoComplete="new-password"
+                        disabled={dirty || p.enabled}
+                        value={secret}
+                        onChange={(e) => enter(e.target.value)}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      className="primary"
+                      disabled={dirty || p.enabled || !secret.trim()}
+                      onClick={() => load("credential", "groq")}
+                    >
+                      Save encrypted key
+                    </button>
+                  </details>
+                )}
                 <progress
                   max="1"
                   value={Math.min(1, ratio)}

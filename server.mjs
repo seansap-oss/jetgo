@@ -63,6 +63,11 @@ const mime = {
   ".woff2": "font/woff2",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".txt": "text/plain",
+  ".wasm": "application/wasm",
+  ".mjs": "text/javascript",
+  ".onnx": "application/octet-stream",
+  ".json": "application/json",
   ".mp3": "audio/mpeg",
   ".mp4": "video/mp4",
   ".webp": "image/webp",
@@ -78,7 +83,7 @@ createServer(async (req, res) => {
   );
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; connect-src 'self' https://api.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-src https://www.openstreetmap.org; frame-ancestors 'none'",
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://images.unsplash.com https://res.cloudinary.com; media-src 'self' blob: https://res.cloudinary.com; connect-src 'self' https://api.cloudinary.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'self'; base-uri 'none'; frame-src https://www.openstreetmap.org; frame-ancestors 'none'",
   );
   const url = req.url.split("?")[0];
   if (req.headers.host !== host) return res.writeHead(403).end();
@@ -91,6 +96,7 @@ createServer(async (req, res) => {
   if (req.method === "GET") {
     const file = url === "/" ? "/index.html" : url;
     if (
+      !/^\/voicekit\/[\w.-]+\.(?:mjs|js|txt|json|onnx|wasm)$/.test(file) &&
       !/^\/(?:(?:assets|voices)\/)?[\w.-]+\.(?:html|css|js|woff2|png|jpg|webp|mp3|mp4|webmanifest)$/.test(
         file,
       )

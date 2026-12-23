@@ -1,3 +1,4 @@
+import { seal, unseal } from "../security/vault.mjs";
 import { createHash } from "node:crypto";
 import { check } from "../storage/sqlite.mjs";
 const day = 86400000;
@@ -82,8 +83,44 @@ export function category(route) {
 export function freePolicy(db, env, clock) {
   db.exec(`CREATE TABLE IF NOT EXISTS ai_settings (id INTEGER PRIMARY KEY, body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS ai_events (id TEXT PRIMARY KEY, category TEXT NOT NULL, units INTEGER NOT NULL);`);
+  const scope = "jetgo:groq:1";
+  function stored() {
+    return db.prepare("SELECT body FROM ai_settings WHERE id=2").get()?.body;
+  }
+  function groqKey() {
+    const entry = stored();
+    if (!entry) return env.GROQ_API_KEY;
+    try {
+      return unseal(
+        env.JETGO_VAULT_KEY,
+        scope,
+        Buffer.from(entry, "base64"),
+      ).toString();
+    } catch {
+      return "";
+    }
+  }
+  function credential(d) {
+    check(
+      d.id === "groq" &&
+        typeof d.body === "string" &&
+        /^gsk_[a-zA-Z0-9_-]{24,200}$/.test(d.body),
+      "Enter a valid Groq API key.",
+    );
+    check(!read().verified.groq, "Disable Groq and save first.");
+    const value = seal(
+      env.JETGO_VAULT_KEY,
+      scope,
+      Buffer.from(d.body),
+    ).toString("base64");
+    db.prepare(
+      "INSERT INTO ai_settings(id,body) VALUES(2,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body",
+    ).run(value);
+  }
   function fingerprint(id) {
-    const values = catalog[id].keys.map((k) => env[k]?.trim());
+    const values = catalog[id].keys.map((k) =>
+      (id === "groq" ? groqKey() : env[k])?.trim(),
+    );
     if (!values.every(Boolean)) return "";
     if (id === "cloudflare" && !/^[a-f0-9]{32}$/i.test(values[1])) return "";
     if (id.startsWith("azure") && !/^[a-z0-9]{2,40}$/.test(values[1]))
@@ -223,6 +260,7 @@ CREATE TABLE IF NOT EXISTS ai_events (id TEXT PRIMARY KEY, category TEXT NOT NUL
         units(id, now) + size <= catalog[id].characters,
         "Free character quota reached (rolling 31 days).",
       );
+    if (user.role === "reviewer") return;
     const minute = db
       .prepare("SELECT count(*) n FROM usage_log WHERE provider=? AND stamp>?")
       .get(id, now - 60000);
@@ -261,6 +299,8 @@ CREATE TABLE IF NOT EXISTS ai_events (id TEXT PRIMARY KEY, category TEXT NOT NUL
       automatic: p.automatic,
       markup: p.markup,
       paid: false,
+      groqStored: !!stored(),
+      vaultReady: /^[\w-]{43}$/.test(env.JETGO_VAULT_KEY?.trim() || ""),
       providers: p.order.map((id) => {
         const { name, keys, types, characters } = catalog[id],
           count = counts(id, now),
@@ -290,5 +330,5 @@ CREATE TABLE IF NOT EXISTS ai_events (id TEXT PRIMARY KEY, category TEXT NOT NUL
       }),
     };
   }
-  return { state, save, guard, candidates, report, read };
+  return { state, save, credential, groqKey, guard, candidates, report, read };
 }

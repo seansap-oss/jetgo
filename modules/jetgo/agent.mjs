@@ -51,7 +51,8 @@ export function aiAgent(
         ? "custom"
         : db.prepare("SELECT tier FROM memberships WHERE owner=?").get(user.id)
             ?.tier || "free";
-    const [image, video] = limits[tier] || limits.free;
+    const [image, video] =
+      user.role === "reviewer" ? [10000, 10000] : limits[tier] || limits.free;
     const used = db
       .prepare(
         "SELECT count(*) FILTER(WHERE kind='image') images, count(*) FILTER(WHERE kind='video') videos FROM attachment_usage WHERE owner=? AND stamp>?",
@@ -267,7 +268,7 @@ export function aiAgent(
       }
       await checkpoint();
       const groq = provider === "groq";
-      const key = groq ? env.GROQ_API_KEY : env.GEMINI_API_KEY;
+      const key = groq ? policy.groqKey() : env.GEMINI_API_KEY;
       const url = spoken
         ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
         : groq
@@ -468,6 +469,7 @@ export function aiAgent(
   async function control(user, d) {
     check(user.role === "reviewer", "Administrator only.");
     if (d.action === "save") policy.save(d);
+    if (d.action === "credential") policy.credential(d);
     if (d.action === "test") {
       check(
         Object.hasOwn(catalog, d.id) &&

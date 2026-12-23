@@ -25,3 +25,13 @@ All eight connections start off. Existing keys stay stored. Device translation, 
 Automatic switching may send the same content to several approved processors. Review privacy obligations before enabling them. Only compatible providers are eligible. Gemini preference changes priority and cannot buy additional quota. Media requires Gemini. No paid fallback or background retry runs when options run out.
 
 The dashboard counts Jetgo attempts over a rolling 24 hours. Failed attempts consume site capacity. A translation with a reference language can involve multiple upstream requests. Character reservations for dedicated translation and speech services cover 31 days. Provider accounting can differ. Refresh status after errors and check the pause time before retrying. Gemini voice throttling is tracked separately from text. Disable a connection and save to stop new requests. Revoke compromised credentials at the source immediately.
+
+## Jetgo 2.4
+
+Reviewer accounts share the site's remaining provider allowance without the traveler daily category or five-call application throttle. The provider's own restrictions, site caps, safety checks and transport throttles still apply. Saving a single Groq key in Admin requires authenticated staff access, password confirmation and a configured vault. Disable Groq first. The encrypted key overrides the environment key and stays disabled until separately approved. Rotate at the issuer and save the replacement here. Do not pool free accounts to exceed service limits.
+
+## Natural voice
+
+Translate → Natural voice runs locally in a module worker via ONNX Runtime Web. It supports up to 240 characters. Thai uses [MakHamTTS](https://github.com/wannaphong/MakHamTTS/tree/main/webdemo) (Apache 2.0). The other 31 languages use [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) with the [INT8 conversion](https://huggingface.co/soniqo/Supertonic-3-ONNX-INT8/tree/11f5965fd0bc7dfb191a16d83772fc658a3c03d8), F1 style and the [MIT web helper](https://github.com/supertone-inc/supertonic/tree/main/web) adapted for local modules. The model is subject to the included OpenRAIL-M terms including Attachment A. Model and code licenses are shipped under /voicekit/. Do not use generated speech for medical advice or consequential decisions.
+
+The browser loads only the selected model after opt-in. Download and processing time vary by device. The browser may evict cached assets. Live server speech, standard recordings and browser voices are separate paths. Generating a clip uses no inference API. Serving model files uses hosting bandwidth.

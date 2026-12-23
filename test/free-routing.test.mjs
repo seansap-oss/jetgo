@@ -203,3 +203,51 @@ test("Gemini speech throttling leaves verified free text available for travelers
     "gemini",
   );
 });
+
+test("Admin may use all site calls while traveler and provider guards remain", async (t) => {
+  const { agent, enable, advance } = setup(t, async () =>
+    Response.json({
+      choices: [{ message: { content: JSON.stringify(json) } }],
+    }),
+  );
+  await enable(["groq"], true, true, 100);
+  for (let i = 0; i < 60; i++) {
+    if (i % 5 === 0) advance(61000);
+    await agent.run(user, "interpret", data);
+  }
+  advance(61000);
+  await assert.rejects(
+    agent.run(user, "interpret", data),
+    /Account translation/,
+  );
+  for (let i = 0; i < 40; i++) await agent.run(admin, "interpret", data);
+  await assert.rejects(agent.run(admin, "interpret", data), /Daily AI/);
+});
+test("A single encrypted Groq credential requires verification and never appears in reports", async (t) => {
+  const key = "gsk_" + "x".repeat(45);
+  let used;
+  const { env, db, agent, enable } = setup(t, async (url, opts) => {
+    used = opts.headers.Authorization;
+    return Response.json({
+      choices: [{ message: { content: JSON.stringify(json) } }],
+    });
+  });
+  env.JETGO_VAULT_KEY = Buffer.alloc(32, 5).toString("base64url");
+  const d = { action: "credential", id: "groq", body: key };
+  assert.throws(() => body("aiControl", d), /password/);
+  await assert.rejects(agent.control(user, d), /Administrator/);
+  const status = await agent.control(admin, d);
+  assert.ok(status.groqStored);
+  assert.ok(!JSON.stringify(status).includes(key));
+  assert.ok(
+    !db
+      .prepare("SELECT body FROM ai_settings WHERE id=2")
+      .get()
+      .body.includes(key),
+  );
+  assert.equal(agent.state.translate, false);
+  await enable(["groq"]);
+  await agent.run(admin, "interpret", data);
+  assert.equal(used, "Bearer " + key);
+  await assert.rejects(agent.control(admin, d), /Disable/);
+});

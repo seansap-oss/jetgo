@@ -1,5 +1,5 @@
 // Adapted for Jetgo from Supertone's MIT web helper. See Supertonic-LICENSE.txt.
-import * as ort from './ort.wasm.min.mjs';
+import * as ort from './ort.wasm.bundle.min.mjs';
 
 // Available languages for multilingual TTS
 export const AVAILABLE_LANGS = ['en', 'ko', 'ja', 'ar', 'bg', 'cs', 'da', 'de', 'el', 'es', 'et', 'fi', 'fr', 'hi', 'hr', 'hu', 'id', 'it', 'lt', 'lv', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'tr', 'uk', 'vi', 'na'];
@@ -437,8 +437,7 @@ export async function loadOnnx(onnxPath, options) {
 /**
  * Load all TTS components
  */
-export async function loadTextToSpeech(onnxDir, sessionOptions = {}, progressCallback = null) {
-    console.log('Using WebAssembly/WebGPU for inference');
+export async function loadTextToSpeech(onnxDir, sessionOptions = {}, progressCallback = null, asset = async path=>path) {
 
     const cfgs = await loadCfgs(onnxDir);
 
@@ -459,7 +458,7 @@ export async function loadTextToSpeech(onnxDir, sessionOptions = {}, progressCal
         if (progressCallback) {
             progressCallback(modelPaths[i].name, i + 1, modelPaths.length);
         }
-        const session = await loadOnnx(modelPaths[i].path, sessionOptions);
+        const session = await loadOnnx(await asset(modelPaths[i].path), sessionOptions);
         sessions.push(session);
     }
 

@@ -1,17 +1,40 @@
-import * as ort from "./ort.wasm.min.mjs";
+import * as ort from "./ort.wasm.bundle.min.mjs";
 import { G2P } from "./g2p.js";
 import { loadTextToSpeech, loadVoiceStyle, isValidLang } from "./super.js";
 ort.env.wasm.numThreads = 1;
-ort.env.wasm.wasmPaths = new URL("./", self.location.href).href;
+let total = 0,
+  reported = -1;
+async function asset(path) {
+  const r = await fetch(path, { cache: "force-cache" });
+  if (!r.ok) throw Error("Asset unavailable");
+  const reader = r.body.getReader();
+  const chunks = [];
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    total += value.length;
+    const mb = Math.floor(total / 1000000);
+    if (mb > reported) {
+      reported = mb;
+      self.postMessage({ loaded: mb });
+    }
+  }
+  return new Uint8Array(await new Blob(chunks).arrayBuffer());
+}
+
 const options = { executionProviders: ["wasm"], enableCpuMemArena: false };
 const json = async (path) => (await fetch(path)).json();
 let engine;
 async function load(thai) {
+  ort.env.wasm.wasmBinary = await asset("ort-wasm-simd-threaded.wasm");
   if (thai) {
     const [{ vocab }, dict, session] = await Promise.all([
       json("config.json"),
       json("dict.json"),
-      ort.InferenceSession.create("paradee_thai_int8.onnx", options),
+      asset("paradee_thai_int8.onnx").then((data) =>
+        ort.InferenceSession.create(data, options),
+      ),
     ]);
     const g = new G2P();
     g.setDictionary(dict);
@@ -30,7 +53,7 @@ async function load(thai) {
     };
   }
   const [{ textToSpeech: tts }, style] = await Promise.all([
-    loadTextToSpeech(".", options),
+    loadTextToSpeech(".", options, null, asset),
     loadVoiceStyle(["F1.json"]),
   ]);
   return async (text, lang) => {
@@ -55,6 +78,7 @@ self.onmessage = async ({ data: { text, lang } }) => {
     )
       throw Error("Unsupported input");
     engine ??= await load(lang === "th");
+    self.postMessage({ preparing: true });
     const audio = await engine(text, lang);
     if (
       audio.samples.length < 1000 ||

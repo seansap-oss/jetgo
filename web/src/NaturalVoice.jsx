@@ -10,6 +10,7 @@ const languages = new Set(
 export default function NaturalVoice({ text, target, controls, clearError }) {
   const thai = target === "th";
   const [status, set] = useState("idle");
+  const [progress, report] = useState("");
   const [agreed, agree] = useState(false);
   const saved = useRef(null);
   const running = useRef(null);
@@ -51,6 +52,7 @@ export default function NaturalVoice({ text, target, controls, clearError }) {
       const ctx = new AudioContext();
       job = { ctx };
       running.current = job;
+      report("");
       set("working");
       await ctx.resume();
       if (running.current !== job) return;
@@ -58,10 +60,20 @@ export default function NaturalVoice({ text, target, controls, clearError }) {
         const worker = new Worker("/voicekit/engine.js", { type: "module" });
         job.worker = worker;
         const { samples, rate } = await new Promise((resolve, reject) => {
-          job.timer = setTimeout(reject, 120000);
+          const reset = () => {
+            clearTimeout(job.timer);
+            job.timer = setTimeout(reject, 180000);
+          };
+          reset();
           worker.onerror = () => reject();
-          worker.onmessage = ({ data }) =>
+          worker.onmessage = ({ data }) => {
+            if (running.current !== job) return;
+            reset();
+            if (data.preparing) return report("Preparing audio…");
+            if (data.loaded !== undefined)
+              return report("Loading voice · " + data.loaded + " MB");
             data.error ? reject() : resolve(data);
+          };
           worker.postMessage({ lang: target, text: spokenText(text, target) });
         });
         worker.terminate();
@@ -141,7 +153,7 @@ export default function NaturalVoice({ text, target, controls, clearError }) {
         <>
           <span role="status">
             {status === "working"
-              ? "Loading voice and preparing audio…"
+              ? progress || "Loading voice and preparing audio…"
               : status === "playing"
                 ? "Playing natural voice"
                 : status === "failed"

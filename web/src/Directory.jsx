@@ -112,7 +112,10 @@ export function Place({
       return;
     const stops = customStops(t, day);
     if (stops.length >= 16) return say("Choose another day or remove a stop.");
-    const name = p.name + (p.sample ? " (sample)" : "");
+    const name =
+      p.name +
+      (p.regional ? ", " + p.address : "") +
+      (p.sample ? " (sample)" : "");
     const next = {
       ...t,
       routes: {
@@ -166,7 +169,7 @@ export function Place({
           {p.video && (
             <video controls playsInline preload="none" src={p.video} />
           )}
-          {(p.point || (!pictures.length && !p.video)) && (
+          {!p.regional && (p.point || (!pictures.length && !p.video)) && (
             <div className="jgInline">
               <Atlas
                 city={p.city}
@@ -213,10 +216,23 @@ export function Place({
             <button className="primary" onClick={add}>
               <Plus /> Add to trip
             </button>
-            <Directions
-              city={p.city}
-              name={p.guide ? p.name : p.address + " " + p.name}
-            />
+            {p.regional ? (
+              <a
+                href={
+                  (p.address.endsWith(", China")
+                    ? "https://uri.amap.com/search?keyword="
+                    : "https://www.google.com/maps/search/?api=1&query=") +
+                  encodeURIComponent(p.name + ", " + p.address)
+                }
+              >
+                Find on map ↗
+              </a>
+            ) : (
+              <Directions
+                city={p.city}
+                name={p.guide ? p.name : p.address + " " + p.name}
+              />
+            )}
           </div>
           {!p.sample && !p.guide && (
             <Contact {...{ p, user, open, onThread }} />

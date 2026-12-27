@@ -1,3 +1,5 @@
+import { matchingSight } from "../../modules/journey/arrival.mjs";
+import { Gateway } from "./Regions";
 import React, { useState, useRef, useEffect } from "react";
 import { NavigationArrow } from "@phosphor-icons/react";
 import { Atlas } from "./Atlas";
@@ -125,7 +127,7 @@ export function DestinationPicker({ value, choose }) {
         <input
           type="search"
           value={query}
-          placeholder="Tokyo, Hà Nội, BKK…"
+          placeholder="Tokyo, Angkor Wat, BKK…"
           onChange={(e) => {
             search(e.target.value);
             change("");
@@ -138,6 +140,15 @@ export function DestinationPicker({ value, choose }) {
       </label>
       {current && (
         <>
+          {matchingSight(current.city, query) && (
+            <p>
+              Regional sight ·{" "}
+              <b translate="no">{matchingSight(current.city, query)}</b>
+              <br />
+              Map shows the destination city. Open Regional sights to find the
+              attraction.
+            </p>
+          )}
           <Atlas
             city={current.city}
             rows={[
@@ -167,7 +178,11 @@ export function DestinationPicker({ value, choose }) {
               onClick={() => change(p.id)}
             >
               {p.label}
-              <small>{p.region}</small>
+              <small>
+                {[p.region, matchingSight(p.city, query)]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </small>
             </button>
           ))}
         </div>
@@ -187,7 +202,7 @@ export function AirportGuide({ city, onAirport }) {
   const [code, set] = useState(
     () => localStorage.getItem("jetgo-port-" + city) || "",
   );
-  const ports = gateways(city, code);
+  const ports = gateways(city, code, true);
   const port = ports[0];
   if (!port) return null;
   const route = guideFor(city)
@@ -226,6 +241,7 @@ export function AirportGuide({ city, onAirport }) {
         Check your ticket and terminal. Compare public transport and official
         taxis at arrivals. Confirm the last departure before leaving.
       </p>
+      <Gateway port={port} />
       <Atlas
         city={city}
         rows={[port, { name: city, point: cityPoint(city) }]}

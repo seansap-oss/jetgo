@@ -1,3 +1,4 @@
+import { RegionalSights } from "./Regions";
 import { speak as speakPhrase } from "./speech";
 import { labelFor } from "./hybrid";
 import { Filters, Expand } from "./Campaigns";
@@ -114,6 +115,7 @@ export function Discover({
           </button>
         </div>
       )}
+      <RegionalSights city={city} visit={visit} />
       {(full
         ? layout.order.filter((s) => !layout.hidden.includes(s))
         : sections.slice(0, 2)

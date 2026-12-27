@@ -1,3 +1,4 @@
+import { topics, travelCourse } from "../../modules/translation/field.mjs";
 import { Scenarios } from "./Scenarios";
 import React, { useState, useEffect } from "react";
 import {
@@ -57,7 +58,7 @@ export default function Lessons(props) {
       )}
       <Study
         {...props}
-        key={String(other)}
+        key={(props.guide?.code || "CN") + String(other)}
         guide={other ? null : props.guide}
         usePhrase={(v) => props.usePhrase(v, other)}
       />
@@ -67,10 +68,8 @@ export default function Lessons(props) {
 function Study({ guide, practice, lang, user, speak, Mic, usePhrase }) {
   const code = guide?.langCode || "zh-CN",
     name = guide?.language || "Mandarin",
-    routes = guide ? ["Essentials"] : allRoutes,
-    phrases = guide
-      ? guide.phrases.map((p) => ["Essentials", p.en, p.local, p.roman])
-      : mandarin;
+    routes = guide ? topics : allRoutes,
+    phrases = guide ? travelCourse(guide) : mandarin;
   const key =
     (guide ? "jetgo-study-1-" + code + "-" : "jetgo-study-1-") +
     (user?.user.id || "guest");
@@ -159,7 +158,7 @@ function Study({ guide, practice, lang, user, speak, Mic, usePhrase }) {
   const done = round ? Math.min(5, round.at + Number(!!feedback)) : 0;
   return (
     <section className="panel learning">
-      {!guide && <Scenarios {...{ speak, usePhrase }} />}
+      <Scenarios {...{ speak, usePhrase, guide, phrases }} />
       <div className="learnBar">
         <strong>
           <Icon weight="duotone" />{" "}

@@ -1,3 +1,4 @@
+import { Gateway } from "./Regions";
 import React, { useState, useEffect, useRef } from "react";
 import {
   AirplaneLanding,
@@ -93,7 +94,7 @@ export function Landing({
   const [code, setCode] = useState(
     () => shared?.port || localStorage.getItem("jetgo-port-" + city),
   );
-  const ports = gateways(city, code),
+  const ports = gateways(city, code, true),
     port = ports[0],
     key = "jetgo-landing-" + owner + "-" + city + "-" + port.code;
   const [p, set] = useState(() => {
@@ -477,6 +478,7 @@ export function Landing({
         </div>
       </header>
       <div className="landBody" ref={body}>
+        <Gateway port={port} />
         {shared && (
           <div className="landDetail">
             <b>
@@ -630,8 +632,8 @@ export function Landing({
                 onChange={(e) => ask(e.target.value)}
               />
               <small>
-                Only your question, airport and destination go to approved free AI services. Leave
-                out personal details.
+                Only your question, airport and destination go to approved free
+                AI services. Leave out personal details.
               </small>
               <button
                 disabled={busy || !question.trim()}

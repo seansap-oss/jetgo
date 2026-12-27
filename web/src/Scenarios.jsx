@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { SpeakerHigh, Star } from "@phosphor-icons/react";
 import { pinyin } from "pinyin-pro";
-const lessons = [
+const mandarin = [
   [
     "Food",
     "🥟",
@@ -99,7 +99,30 @@ const lessons = [
     "大家 addresses everyone. Pause after the greeting.",
   ],
 ];
-export function Scenarios({ speak, usePhrase }) {
+export function Scenarios({ speak, usePhrase, guide, phrases }) {
+  const code = guide?.langCode || "zh-CN";
+  const lessons = guide
+    ? [
+        ["Station", "🚆", "You’re buying a ticket."],
+        ["Food", "🍜", "You’re ordering a meal."],
+        ["Stays", "🏨", "You’re checking in."],
+        ["Directions", "🗺️", "You’re finding your way."],
+      ].flatMap(([title, icon, prompt]) => {
+        const pool = phrases.filter((r) => r[0] === title);
+        return [0, 2].map((n, i) => [
+          title + " " + (i + 1),
+          icon,
+          prompt,
+          pool[n][2],
+          pool[n][1],
+          pool[4][1],
+          pool[n + 1][2],
+          pool[n + 1][1],
+          pool[n][1],
+          "",
+        ]);
+      })
+    : mandarin;
   const [topic, pick] = useState(0),
     [part, next] = useState(0),
     [answer, choose] = useState(null),
@@ -121,7 +144,11 @@ export function Scenarios({ speak, usePhrase }) {
   }
   return (
     <details className="jgLesson">
-      <summary>Everyday Mandarin · 8 mini lessons</summary>
+      <summary>
+        {guide
+          ? guide.language + " · 8 mini lessons"
+          : "Everyday Mandarin · 8 mini lessons"}
+      </summary>
       <div className="jgLine">
         <select
           aria-label="Practice situation"
@@ -171,13 +198,13 @@ export function Scenarios({ speak, usePhrase }) {
       <button
         type="button"
         className="jgPhrase"
-        lang="zh"
-        onClick={() => speak(phrase, "zh-CN", 0.82)}
+        lang={code}
+        onClick={() => speak(phrase, code, 0.82)}
       >
         <SpeakerHigh />
         {phrase}
       </button>
-      <p>{pinyin(phrase)}</p>
+      {!guide && <p>{pinyin(phrase)}</p>}
       <h3>What does it mean?</h3>
       {choices.map((c) => (
         <button
@@ -198,7 +225,7 @@ export function Scenarios({ speak, usePhrase }) {
         {correct
           ? "Correct! " + row[9]
           : answer
-            ? "Try again. Tap the Mandarin to hear it slowly."
+            ? "Try again. Tap the phrase to hear it slowly."
             : ""}
       </p>
       {correct && (
@@ -213,19 +240,19 @@ export function Scenarios({ speak, usePhrase }) {
         </button>
       )}
       <label>
-        Practise your own Mandarin
+        {guide ? "Practise your own phrase" : "Practise your own Mandarin"}
         <input
           dir="auto"
           maxLength={300}
-          placeholder="Type or paste Chinese here"
+          placeholder="Type or paste here"
           value={written}
           onChange={(e) => write(e.target.value)}
         />
       </label>
       {written.trim() && (
         <>
-          <p>{pinyin(written)}</p>
-          <button type="button" onClick={() => speak(written, "zh-CN", 0.8)}>
+          {!guide && <p>{pinyin(written)}</p>}
+          <button type="button" onClick={() => speak(written, code, 0.8)}>
             Listen to your sentence
           </button>
         </>

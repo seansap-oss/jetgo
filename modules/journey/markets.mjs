@@ -38,6 +38,17 @@ export const cityPoint = (id) =>
   })[id] ||
   centers[id] ||
   asiaCities[id]?.point;
+function regionName(value) {
+  return (
+    {
+      "Thừa Thiên Huế Province": "Huế",
+      Xiagnabouli: "Xayaboury",
+      Loungnamtha: "Luang Namtha",
+      "Ranong province": "Ranong",
+      "Ŏtâr Méanchey": "Oddar Meanchey",
+    }[value] || value
+  );
+}
 export const places = Object.entries(areaLabels).map(([id, label]) => {
   const city = cityOf(id),
     country = getCountryForCity(city);
@@ -46,7 +57,7 @@ export const places = Object.entries(areaLabels).map(([id, label]) => {
     label,
     city,
     country,
-    region: (info[city] || asiaCities[city]).region,
+    region: regionName((info[city] || asiaCities[city]).region),
     point: cityPoint(id),
   };
 });

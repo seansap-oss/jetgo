@@ -1,3 +1,5 @@
+import { regionalNames, areaOf } from "../../modules/journey/regions.mjs";
+import { asiaCities } from "../../modules/journey/asia.mjs";
 import { places } from "../../modules/journey/atlas.mjs";
 import { cities } from "../../modules/journey/plan.mjs";
 import { hasHighlights } from "../../modules/journey/china.mjs";
@@ -103,8 +105,13 @@ export function demo(city) {
   return samples.filter((x) => x.city === city);
 }
 export function guides(city) {
-  if (!hasHighlights(city)) return [];
-  return [...new Set([...cities[city], ...Object.keys(places[city] || {})])]
+  const area = areaOf(city);
+  const local = new Set(
+    hasHighlights(city)
+      ? [...cities[city], ...Object.keys(places[city] || {})]
+      : (asiaCities[city]?.highlights || []).map((h) => h.name),
+  );
+  return [...new Set([...local, ...regionalNames(city)])]
     .filter((name) => !name.endsWith("Airport"))
     .map((name) => ({
       city,
@@ -116,9 +123,11 @@ export function guides(city) {
           : name === "Jinjiang Action Park"
             ? "park"
             : "sight",
-      address: city,
-      description:
-        "Travel guide · Check access, hours and admission with the venue.",
+      regional: !local.has(name),
+      address: local.has(name) ? city : area.region + ", " + area.country,
+      description: !local.has(name)
+        ? "Regional sight · Check distance, opening hours and access before travel."
+        : "Travel guide · Check access, hours and admission with the venue.",
       point: places[city]?.[name],
       guide: true,
     }));

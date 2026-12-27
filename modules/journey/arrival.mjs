@@ -1,3 +1,4 @@
+import { regionalNames } from "./regions.mjs";
 import airports from "./airports.json" with { type: "json" };
 import { places, guideFor, cityPoint } from "./markets.mjs";
 import { asiaCities } from "./asia.mjs";
@@ -82,7 +83,7 @@ export function locate(point, accuracy = 0) {
   );
   return city.km <= 40 ? { id: city.match.id } : null;
 }
-export function gateways(city, selected) {
+export function gateways(city, selected, all = false) {
   const point = cityPoint(city),
     country = iso(city);
   const preferred = [
@@ -100,20 +101,43 @@ export function gateways(city, selected) {
       ...sorted.map((a) => a.code),
     ]),
   ]
-    .slice(0, 4)
+    .slice(0, all ? sorted.length : 4)
     .map((k) => sorted.find((a) => a.code === k));
 }
 export function matchedAirport(query, id) {
   const port = byCode[query.trim().toUpperCase()];
   return port && locate(port.point)?.id === id ? port.code : "";
 }
+const representative = new Map();
+for (const p of places) {
+  const k = p.country + "/" + p.region;
+  if (
+    !representative.has(k) ||
+    asiaCities[p.city]?.highlights?.length ||
+    p.city === p.region
+  )
+    representative.set(k, p.id);
+}
+const sightsById = new Map(
+  [...representative.values()].map((id) => [
+    id,
+    regionalNames(places.find((p) => p.id === id).city).join(" "),
+  ]),
+);
+const norm = (s) =>
+  s
+    .normalize("NFD")
+    .replace(/[đĐ]/g, "d")
+    .replace(/[\u0300-\u036f’']/g, "")
+    .toLowerCase()
+    .trim();
+export function matchingSight(city, term) {
+  const q = norm(term);
+  return q.length >= 2
+    ? regionalNames(city).find((name) => norm(name).includes(q))
+    : "";
+}
 export function searchPlaces(country, region, term) {
-  const norm = (s) =>
-    s
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f’']/g, "")
-      .toLowerCase()
-      .trim();
   const q = norm(term);
   const code = byCode[q.toUpperCase()];
   const airport = code && locate(code.point)?.id;
@@ -125,9 +149,13 @@ export function searchPlaces(country, region, term) {
         (!q ||
           airport === p.id ||
           norm(
-            [p.label, p.region, p.country, asiaCities[p.city]?.airport].join(
-              " ",
-            ),
+            [
+              p.label,
+              p.region,
+              p.country,
+              asiaCities[p.city]?.airport,
+              sightsById.get(p.id),
+            ].join(" "),
           ).includes(q)),
     )
     .sort(

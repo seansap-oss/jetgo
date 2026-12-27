@@ -1,3 +1,4 @@
+import field from "../../modules/translation/field.json" with { type: "json" };
 // Run with node web/scripts/extract-ui.mjs after adding interface copy.
 // Only shipped strings can be passed to the free UI translator.
 import { parse } from "@babel/parser";
@@ -27,6 +28,7 @@ for (const file of readdirSync(source).filter((f) => f.endsWith(".jsx"))) {
     }).program,
   );
 }
+for (const [, prompt] of field) labels.add(prompt);
 for (const g of Object.values(asiaGuides)) {
   for (const s of g.arrival) {
     labels.add(s.name);

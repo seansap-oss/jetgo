@@ -21,7 +21,7 @@ export const asiaGuides = {
       },
       {
         name: "Immigration & Customs",
-        tip: "Have your passport and Visit Japan Web QR codes ready for both immigration and customs lanes.",
+        tip: "Check Visit Japan Web and follow current immigration and customs instructions.",
       },
       {
         name: "Collect luggage",
@@ -111,7 +111,7 @@ export const asiaGuides = {
       },
       {
         name: "Immigration",
-        tip: "Confirm your passport validity (6+ months), return ticket and hotel address before queuing.",
+        tip: "Check passport validity, entry documents and arrival card rules with Thai authorities.",
       },
       {
         name: "Collect luggage",
@@ -201,7 +201,7 @@ export const asiaGuides = {
       },
       {
         name: "Immigration & e-Visa",
-        tip: "Keep a printed copy of your Vietnam e-Visa letter alongside your passport for fast verification.",
+        tip: "Check the entry point and documents required for your passport and visa.",
       },
       {
         name: "Collect luggage",
@@ -291,7 +291,7 @@ export const asiaGuides = {
       },
       {
         name: "e-Arrival & Visa",
-        tip: "Submit the official Cambodia e-Arrival card before landing and bring crisp USD bills if getting Visa on Arrival.",
+        tip: "Check Cambodia e-Arrival and visa requirements separately for your checkpoint.",
       },
       {
         name: "Collect luggage",
@@ -371,7 +371,7 @@ export const asiaGuides = {
       },
       {
         name: "Visa & Immigration",
-        tip: "Carry your e-Visa printout or cash/photo if applying for Visa on Arrival where eligible.",
+        tip: "Verify which checkpoints accept your visa and what documents you need.",
       },
       {
         name: "Collect luggage",

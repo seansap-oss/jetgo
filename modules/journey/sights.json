@@ -1,0 +1,1036 @@
+{
+  "China": {
+    "Anhui": [
+      "Huangshan",
+      "Hongcun Village",
+      "Xidi Village"
+    ],
+    "Beijing": [
+      "Mutianyu Great Wall",
+      "Forbidden City",
+      "Temple of Heaven",
+      "Summer Palace",
+      "Jingshan Park",
+      "Beihai Park"
+    ],
+    "Chongqing": [
+      "Dazu Rock Carvings",
+      "Hongya Cave",
+      "Wulong Karst"
+    ],
+    "Fujian": [
+      "Gulangyu Island",
+      "Fujian Tulou at Yongding",
+      "Wuyi Mountains"
+    ],
+    "Gansu": [
+      "Mogao Caves",
+      "Zhangye Danxia",
+      "Jiayuguan Pass"
+    ],
+    "Guangdong": [
+      "Canton Tower",
+      "Chen Clan Ancestral Hall",
+      "Kaiping Diaolou",
+      "Shenzhen Bay Park"
+    ],
+    "Guangxi": [
+      "Li River",
+      "Longji Rice Terraces",
+      "Yangshuo West Street"
+    ],
+    "Guizhou": [
+      "Huangguoshu Waterfall",
+      "Fanjingshan",
+      "Qingyan Ancient Town"
+    ],
+    "Hainan": [
+      "Yalong Bay",
+      "Nanshan Cultural Tourism Zone",
+      "Haikou Qilou Old Street"
+    ],
+    "Hebei": [
+      "Chengde Mountain Resort",
+      "Shanhaiguan Pass",
+      "Jinshanling Great Wall"
+    ],
+    "Heilongjiang": [
+      "Saint Sophia Cathedral Harbin",
+      "Sun Island Harbin",
+      "Central Street Harbin"
+    ],
+    "Henan": [
+      "Longmen Grottoes",
+      "Shaolin Temple",
+      "Yinxu"
+    ],
+    "Hubei": [
+      "Yellow Crane Tower",
+      "Wudang Mountains",
+      "Hubei Provincial Museum"
+    ],
+    "Hunan": [
+      "Zhangjiajie National Forest Park",
+      "Fenghuang Ancient Town",
+      "Yuelu Academy"
+    ],
+    "Inner Mongolia": [
+      "Hulunbuir Grassland",
+      "Dazhao Temple Hohhot",
+      "Resonant Sand Bay"
+    ],
+    "Jiangsu": [
+      "Humble Administrator’s Garden",
+      "Nanjing City Wall",
+      "West Lake Yangzhou"
+    ],
+    "Jiangxi": [
+      "Lushan National Park",
+      "Jingdezhen Imperial Kiln Museum",
+      "Wuyuan Likeng Village"
+    ],
+    "Jilin": [
+      "Changbai Mountain",
+      "Jingyuetan National Forest Park",
+      "Museum of the Imperial Palace of Manchukuo"
+    ],
+    "Liaoning": [
+      "Shenyang Imperial Palace",
+      "Dalian Xinghai Square",
+      "Benxi Water Cave"
+    ],
+    "Ningxia": [
+      "Western Xia Tombs",
+      "Shapotou",
+      "Helan Mountain Rock Art"
+    ],
+    "Qinghai": [
+      "Qinghai Lake",
+      "Chaka Salt Lake",
+      "Kumbum Monastery"
+    ],
+    "Shaanxi": [
+      "Terracotta Army",
+      "Xi’an City Wall",
+      "Giant Wild Goose Pagoda",
+      "Mount Hua"
+    ],
+    "Shandong": [
+      "Mount Tai",
+      "Temple of Confucius Qufu",
+      "Badaguan Qingdao"
+    ],
+    "Shanghai": [
+      "The Bund",
+      "Yu Garden",
+      "Shanghai Museum",
+      "Shanghai Disneyland",
+      "Zhujiajiao"
+    ],
+    "Shanxi": [
+      "Pingyao Ancient City",
+      "Yungang Grottoes",
+      "Mount Wutai"
+    ],
+    "Sichuan": [
+      "Chengdu Research Base of Giant Panda Breeding",
+      "Jiuzhaigou",
+      "Leshan Giant Buddha",
+      "Mount Emei"
+    ],
+    "Tianjin": [
+      "Five Great Avenues",
+      "Ancient Culture Street",
+      "Tianjin Eye"
+    ],
+    "Tibet": [
+      "Potala Palace",
+      "Jokhang Temple",
+      "Norbulingka"
+    ],
+    "Xinjiang": [
+      "Kashgar Old City",
+      "Heavenly Lake of Tianshan",
+      "Jiaohe Ruins"
+    ],
+    "Yunnan": [
+      "Lijiang Old Town",
+      "Dali Ancient City",
+      "Stone Forest Kunming",
+      "Tiger Leaping Gorge",
+      "Erhai Lake"
+    ],
+    "Zhejiang": [
+      "West Lake Hangzhou",
+      "Wuzhen Water Town",
+      "Lingyin Temple",
+      "Xitang"
+    ]
+  },
+  "Thailand": {
+    "Amnat Charoen": [
+      "Phra Mongkhon Ming Mueang",
+      "Chitsakon Flower Park"
+    ],
+    "Ang Thong": [
+      "Wat Muang",
+      "Wat Khun Inthapramun"
+    ],
+    "Bangkok": [
+      "Grand Palace",
+      "Wat Arun",
+      "Wat Pho",
+      "Chatuchak Weekend Market",
+      "Jim Thompson House"
+    ],
+    "Bueng Kan": [
+      "Three Whale Rock",
+      "Wat Phu Tok"
+    ],
+    "Buriram": [
+      "Phanom Rung",
+      "Muang Tam Sanctuary"
+    ],
+    "Chachoengsao": [
+      "Wat Sothon Wararam",
+      "Ban Mai Market"
+    ],
+    "Chai Nat": [
+      "Chai Nat Bird Park",
+      "Chao Phraya Dam"
+    ],
+    "Chaiyaphum": [
+      "Pa Hin Ngam National Park",
+      "Mo Hin Khao"
+    ],
+    "Chanthaburi": [
+      "Cathedral of the Immaculate Conception",
+      "Chantaboon Waterfront"
+    ],
+    "Chiang Mai": [
+      "Doi Suthep",
+      "Doi Inthanon",
+      "Wat Chedi Luang"
+    ],
+    "Chiang Rai": [
+      "White Temple",
+      "Blue Temple",
+      "Baan Dam Museum"
+    ],
+    "Chon Buri": [
+      "Sanctuary of Truth",
+      "Nong Nooch Tropical Garden",
+      "Ko Lan"
+    ],
+    "Chumphon": [
+      "Thung Wua Laen Beach",
+      "Khao Matsee Viewpoint"
+    ],
+    "Kalasin": [
+      "Sirindhorn Museum",
+      "Lam Pao Dam"
+    ],
+    "Kamphaeng Phet": [
+      "Kamphaeng Phet Historical Park",
+      "Khlong Lan Waterfall"
+    ],
+    "Kanchanaburi": [
+      "Erawan Falls",
+      "Bridge on the River Kwai"
+    ],
+    "Khon Kaen": [
+      "Wat Nong Wang",
+      "Phu Wiang Dinosaur Museum"
+    ],
+    "Krabi": [
+      "Railay Beach",
+      "Phi Phi Islands",
+      "Emerald Pool"
+    ],
+    "Lampang": [
+      "Wat Phra That Lampang Luang",
+      "Kad Kong Ta"
+    ],
+    "Lamphun": [
+      "Wat Phra That Hariphunchai",
+      "Wat Chamthewi"
+    ],
+    "Loei": [
+      "Chiang Khan Walking Street",
+      "Phu Kradueng"
+    ],
+    "Lopburi": [
+      "Phra Prang Sam Yot",
+      "King Narai’s Palace"
+    ],
+    "Mae Hong Son": [
+      "Pai Canyon",
+      "Ban Rak Thai"
+    ],
+    "Maha Sarakham": [
+      "Phra That Na Dun",
+      "Ku Mahathat"
+    ],
+    "Mukdahan": [
+      "Mukdahan Tower",
+      "Phu Pha Thoep"
+    ],
+    "Nakhon Nayok": [
+      "Khun Dan Prakan Chon Dam",
+      "Sarika Waterfall"
+    ],
+    "Nakhon Pathom": [
+      "Phra Pathom Chedi",
+      "Sanam Chandra Palace"
+    ],
+    "Nakhon Phanom": [
+      "Wat Phra That Phanom",
+      "Naga Monument"
+    ],
+    "Nakhon Ratchasima": [
+      "Phimai Historical Park",
+      "Khao Yai National Park"
+    ],
+    "Nakhon Sawan": [
+      "Bueng Boraphet",
+      "Khao Nor"
+    ],
+    "Nakhon Si Thammarat": [
+      "Wat Phra Mahathat",
+      "Khanom Beach"
+    ],
+    "Nan": [
+      "Wat Phumin",
+      "Doi Samer Dao"
+    ],
+    "Narathiwat": [
+      "Ao Manao Forest Park",
+      "Wat Chon Thara Singhe"
+    ],
+    "Nong Bua Lamphu": [
+      "Wat Tham Klong Phen",
+      "Phu Phan Noi"
+    ],
+    "Nong Khai": [
+      "Sala Keoku",
+      "Tha Sadet Market"
+    ],
+    "Nonthaburi": [
+      "Ko Kret",
+      "Wat Chaloem Phra Kiat"
+    ],
+    "Pathum Thani": [
+      "Dream World",
+      "National Science Museum"
+    ],
+    "Pattani": [
+      "Krue Se Mosque",
+      "Pattani Central Mosque"
+    ],
+    "Phang Nga": [
+      "James Bond Island",
+      "Similan Islands"
+    ],
+    "Phatthalung": [
+      "Thale Noi",
+      "Khao Ok Thalu"
+    ],
+    "Phayao": [
+      "Phayao Lake",
+      "Wat Si Khom Kham"
+    ],
+    "Phetchabun": [
+      "Wat Pha Sorn Kaew",
+      "Khao Kho"
+    ],
+    "Phetchaburi": [
+      "Phra Nakhon Khiri",
+      "Cha-am Beach"
+    ],
+    "Phichit": [
+      "Bueng Si Fai",
+      "Wat Tha Luang"
+    ],
+    "Phitsanulok": [
+      "Wat Phra Si Rattana Mahathat",
+      "Phu Hin Rong Kla"
+    ],
+    "Phra Nakhon Si Ayutthaya": [
+      "Wat Mahathat",
+      "Wat Chaiwatthanaram"
+    ],
+    "Phrae": [
+      "Khum Chao Luang",
+      "Phae Mueang Phi"
+    ],
+    "Phuket": [
+      "Phuket Old Town",
+      "Patong Beach",
+      "Promthep Cape"
+    ],
+    "Prachin Buri": [
+      "Chao Phraya Abhaibhubejhr Museum",
+      "Dasada Gallery"
+    ],
+    "Prachuap Khiri Khan": [
+      "Hua Hin Beach",
+      "Phraya Nakhon Cave"
+    ],
+    "Ranong": [
+      "Raksawarin Hot Springs",
+      "Ko Phayam"
+    ],
+    "Ratchaburi": [
+      "Damnoen Saduak Floating Market",
+      "Khao Ngu Stone Park"
+    ],
+    "Rayong": [
+      "Ko Samet",
+      "Mae Ramphueng Beach"
+    ],
+    "Roi Et": [
+      "Wat Burapha Phiram",
+      "Bueng Phlan Chai"
+    ],
+    "Sa Kaeo": [
+      "Pang Sida National Park",
+      "Lalu"
+    ],
+    "Sakon Nakhon": [
+      "Wat Phra That Choeng Chum",
+      "Nong Han Lake"
+    ],
+    "Samut Prakan": [
+      "Ancient City",
+      "Erawan Museum"
+    ],
+    "Samut Sakhon": [
+      "Mahachai Market",
+      "Tha Chalom"
+    ],
+    "Samut Songkhram": [
+      "Amphawa Floating Market",
+      "Maeklong Railway Market"
+    ],
+    "Saraburi": [
+      "Wat Phra Phutthabat",
+      "Chet Sao Noi Waterfall"
+    ],
+    "Satun": [
+      "Ko Lipe",
+      "Tarutao National Park"
+    ],
+    "Si Sa Ket": [
+      "Wat Pa Maha Chedi Kaew",
+      "Wat Sa Kamphaeng Yai"
+    ],
+    "Sing Buri": [
+      "Wat Phra Non Chakkrasi",
+      "Bang Rachan Memorial"
+    ],
+    "Songkhla": [
+      "Samila Beach",
+      "Hat Yai Municipal Park"
+    ],
+    "Sukhothai": [
+      "Sukhothai Historical Park",
+      "Si Satchanalai Historical Park"
+    ],
+    "Suphan Buri": [
+      "Sam Chuk Market",
+      "Dragon Descendants Museum"
+    ],
+    "Surat Thani": [
+      "Ko Samui",
+      "Ko Tao",
+      "Khao Sok National Park"
+    ],
+    "Surin": [
+      "Surin National Museum",
+      "Wat Buraparam"
+    ],
+    "Tak": [
+      "Thi Lo Su Waterfall",
+      "Bhumibol Dam"
+    ],
+    "Trang": [
+      "Emerald Cave Ko Muk",
+      "Ko Kradan"
+    ],
+    "Trat": [
+      "Ko Chang",
+      "Ko Kut"
+    ],
+    "Ubon Ratchathani": [
+      "Wat Nong Pa Phong",
+      "Sam Phan Bok"
+    ],
+    "Udon Thani": [
+      "Red Lotus Sea",
+      "Ban Chiang"
+    ],
+    "Uthai Thani": [
+      "Wat Tha Sung",
+      "Hup Pa Tat"
+    ],
+    "Uttaradit": [
+      "Sirikit Dam",
+      "Laplae Museum"
+    ],
+    "Yala": [
+      "Betong Clock Tower",
+      "Aiyerweng Skywalk"
+    ],
+    "Yasothon": [
+      "Phaya Thaen Park",
+      "Toad Museum"
+    ]
+  },
+  "Japan": {
+    "Aichi": [
+      "Nagoya Castle",
+      "Atsuta Jingu",
+      "Ghibli Park"
+    ],
+    "Akita": [
+      "Kakunodate Samurai District",
+      "Lake Tazawa"
+    ],
+    "Aomori": [
+      "Nebuta Museum Wa Rasse",
+      "Oirase Gorge",
+      "Hirosaki Castle"
+    ],
+    "Chiba": [
+      "Naritasan Shinshoji",
+      "Tokyo DisneySea",
+      "Sawara Historic District"
+    ],
+    "Ehime": [
+      "Dogo Onsen",
+      "Matsuyama Castle"
+    ],
+    "Fukui": [
+      "Eiheiji Temple",
+      "Fukui Prefectural Dinosaur Museum"
+    ],
+    "Fukuoka": [
+      "Dazaifu Tenmangu",
+      "Ohori Park",
+      "Fukuoka Yatai Nakasu"
+    ],
+    "Fukushima": [
+      "Tsuruga Castle",
+      "Ouchi-juku"
+    ],
+    "Gifu": [
+      "Shirakawa-go",
+      "Takayama Old Town",
+      "Gero Onsen"
+    ],
+    "Gunma": [
+      "Kusatsu Onsen",
+      "Tomioka Silk Mill"
+    ],
+    "Hiroshima": [
+      "Peace Memorial Park Hiroshima",
+      "Itsukushima Shrine",
+      "Onomichi Temple Walk"
+    ],
+    "Hokkaido": [
+      "Otaru Canal",
+      "Furano Flower Fields",
+      "Shiretoko National Park",
+      "Sapporo Odori Park"
+    ],
+    "Hyōgo": [
+      "Himeji Castle",
+      "Kobe Harborland",
+      "Kinosaki Onsen"
+    ],
+    "Ibaraki": [
+      "Hitachi Seaside Park",
+      "Kairakuen Garden"
+    ],
+    "Ishikawa": [
+      "Kenrokuen Garden",
+      "Higashi Chaya District",
+      "Kanazawa Castle"
+    ],
+    "Iwate": [
+      "Chusonji Temple",
+      "Jodogahama Beach"
+    ],
+    "Kagawa": [
+      "Ritsurin Garden",
+      "Naoshima Art Island"
+    ],
+    "Kagoshima": [
+      "Sakurajima",
+      "Sengan-en",
+      "Yakushima"
+    ],
+    "Kanagawa": [
+      "Lake Ashi Hakone",
+      "Kamakura Great Buddha",
+      "Yokohama Minato Mirai"
+    ],
+    "Kochi": [
+      "Kochi Castle",
+      "Katsurahama Beach"
+    ],
+    "Kumamoto": [
+      "Kumamoto Castle",
+      "Mount Aso",
+      "Kurokawa Onsen"
+    ],
+    "Kyoto": [
+      "Fushimi Inari Taisha",
+      "Arashiyama Bamboo Grove",
+      "Kiyomizu-dera",
+      "Kinkaku-ji",
+      "Nishiki Market",
+      "Gion"
+    ],
+    "Mie": [
+      "Ise Jingu",
+      "Toba Aquarium"
+    ],
+    "Miyagi": [
+      "Matsushima Bay",
+      "Zuihoden"
+    ],
+    "Miyazaki": [
+      "Takachiho Gorge",
+      "Aoshima Shrine"
+    ],
+    "Nagano": [
+      "Matsumoto Castle",
+      "Jigokudani Monkey Park",
+      "Kamikochi"
+    ],
+    "Nagasaki": [
+      "Glover Garden",
+      "Nagasaki Peace Park",
+      "Dejima"
+    ],
+    "Nara": [
+      "Nara Park",
+      "Todai-ji",
+      "Kasuga Taisha",
+      "Horyu-ji"
+    ],
+    "Niigata": [
+      "Sado Island",
+      "Yahiko Shrine"
+    ],
+    "Oita": [
+      "Beppu Hells",
+      "Yufuin Floral Village"
+    ],
+    "Okayama": [
+      "Okayama Korakuen",
+      "Kurashiki Bikan Historical Quarter"
+    ],
+    "Okinawa": [
+      "Churaumi Aquarium",
+      "Shuri Castle Park",
+      "Kokusai Street",
+      "Ishigaki Kabira Bay"
+    ],
+    "Osaka": [
+      "Dotonbori",
+      "Osaka Castle",
+      "Universal Studios Japan",
+      "Kuromon Market"
+    ],
+    "Saga": [
+      "Yutoku Inari Shrine",
+      "Arita Porcelain Park"
+    ],
+    "Saitama": [
+      "Kawagoe Warehouse District",
+      "Chichibu Shrine"
+    ],
+    "Shiga": [
+      "Lake Biwa",
+      "Hikone Castle"
+    ],
+    "Shimane": [
+      "Izumo Taisha",
+      "Matsue Castle"
+    ],
+    "Shizuoka": [
+      "Miho no Matsubara",
+      "Izu Jogasaki Coast",
+      "Fuji Hongu Sengen Taisha"
+    ],
+    "Tochigi": [
+      "Nikko Toshogu",
+      "Kegon Falls",
+      "Ashikaga Flower Park"
+    ],
+    "Tokushima": [
+      "Naruto Whirlpools",
+      "Iya Vine Bridge"
+    ],
+    "Tokyo": [
+      "Senso-ji",
+      "Meiji Jingu",
+      "Shibuya Crossing",
+      "Tokyo Skytree",
+      "Shinjuku Gyoen",
+      "teamLab Planets"
+    ],
+    "Tottori": [
+      "Tottori Sand Dunes",
+      "The Sand Museum"
+    ],
+    "Toyama": [
+      "Tateyama Kurobe Alpine Route",
+      "Gokayama"
+    ],
+    "Wakayama": [
+      "Koyasan Okunoin",
+      "Nachi Falls"
+    ],
+    "Yamagata": [
+      "Yamadera",
+      "Ginzan Onsen"
+    ],
+    "Yamaguchi": [
+      "Kintai Bridge",
+      "Motonosumi Shrine"
+    ],
+    "Yamanashi": [
+      "Lake Kawaguchi",
+      "Chureito Pagoda",
+      "Oshino Hakkai"
+    ]
+  },
+  "Vietnam": {
+    "An Giang": [
+      "Phú Quốc National Park",
+      "Trà Sư Forest"
+    ],
+    "Bac Ninh": [
+      "Dâu Pagoda",
+      "Vĩnh Nghiêm Pagoda"
+    ],
+    "Ca Mau": [
+      "Cape Cà Mau",
+      "U Minh Hạ National Park"
+    ],
+    "Can Tho City": [
+      "Cái Răng Floating Market",
+      "Ninh Kiều Wharf"
+    ],
+    "Cao Bằng Province": [
+      "Bản Giốc Falls",
+      "Ngườm Ngao Cave"
+    ],
+    "Da Nang City": [
+      "Marble Mountains",
+      "Hội An Ancient Town",
+      "Mỹ Sơn Sanctuary",
+      "Golden Bridge"
+    ],
+    "Dak Lak": [
+      "Dray Nur Waterfall",
+      "Gành Đá Đĩa"
+    ],
+    "Dong Nai": [
+      "Cát Tiên National Park",
+      "Bửu Long"
+    ],
+    "Dong Thap": [
+      "Tràm Chim National Park",
+      "Sa Đéc Flower Village"
+    ],
+    "Gia Lai": [
+      "Biển Hồ",
+      "Kỳ Co Beach"
+    ],
+    "Hai Phong": [
+      "Cát Bà Island",
+      "Lan Hạ Bay"
+    ],
+    "Hanoi": [
+      "Hoàn Kiếm Lake",
+      "Temple of Literature",
+      "Old Quarter"
+    ],
+    "Ho Chi Minh City (HCMC)": [
+      "War Remnants Museum",
+      "Củ Chi Tunnels",
+      "Bến Thành Market"
+    ],
+    "Hà Tĩnh Province": [
+      "Thiên Cầm Beach",
+      "Ngã Ba Đồng Lộc"
+    ],
+    "Hưng Yên Province": [
+      "Phố Hiến",
+      "Keo Pagoda"
+    ],
+    "Khanh Hoa": [
+      "Po Nagar Towers",
+      "Nha Trang Beach"
+    ],
+    "Lai Châu Province": [
+      "Rồng Mây Glass Bridge",
+      "Tả Liên Sơn"
+    ],
+    "Lam Dong": [
+      "Đà Lạt Flower Garden",
+      "Mũi Né Sand Dunes"
+    ],
+    "Lao Cai": [
+      "Fansipan",
+      "Mù Cang Chải Rice Terraces"
+    ],
+    "Lạng Sơn Province": [
+      "Tam Thanh Cave",
+      "Mẫu Sơn"
+    ],
+    "Nghệ An Province": [
+      "Kim Liên Historic Site",
+      "Cửa Lò Beach"
+    ],
+    "Ninh Binh": [
+      "Tràng An",
+      "Tam Cốc",
+      "Bái Đính Pagoda"
+    ],
+    "Phu Tho": [
+      "Hùng Kings Temple",
+      "Tam Đảo"
+    ],
+    "Quang Ngai": [
+      "Lý Sơn Island",
+      "Măng Đen"
+    ],
+    "Quang Tri": [
+      "Phong Nha Cave",
+      "Vịnh Mốc Tunnels"
+    ],
+    "Quảng Ninh": [
+      "Hạ Long Bay",
+      "Yên Tử"
+    ],
+    "Sơn La Province": [
+      "Mộc Châu Tea Hills",
+      "Dải Yếm Waterfall"
+    ],
+    "Tay Ninh": [
+      "Black Virgin Mountain",
+      "Cao Đài Holy See"
+    ],
+    "Thai Nguyen": [
+      "Núi Cốc Lake",
+      "Ba Bể National Park"
+    ],
+    "Thanh Hóa Province": [
+      "Sầm Sơn Beach",
+      "Citadel of the Hồ Dynasty"
+    ],
+    "Huế": [
+      "Huế Imperial City",
+      "Thiên Mụ Pagoda"
+    ],
+    "Tuyen Quang": [
+      "Đồng Văn Karst Plateau",
+      "Mã Pí Lèng Pass"
+    ],
+    "Vinh Long": [
+      "An Bình Island",
+      "Ao Bà Om"
+    ],
+    "Điện Biên Province": [
+      "Điện Biên Phủ Museum",
+      "A1 Hill"
+    ]
+  },
+  "Laos": {
+    "Attapu": [
+      "Nong Fa Lake",
+      "Tad Saepha"
+    ],
+    "Bokeo": [
+      "Gibbon Experience",
+      "Wat Chom Khao Manilat"
+    ],
+    "Bolikhamsai": [
+      "Wat Phabath",
+      "Tad Leuk"
+    ],
+    "Champasak Province": [
+      "Vat Phou",
+      "Khone Phapheng Falls",
+      "Tad Fane"
+    ],
+    "Houaphan": [
+      "Vieng Xai Caves",
+      "Hintang Archaeological Park"
+    ],
+    "Khammouane Province": [
+      "Kong Lor Cave",
+      "Tham Pha Fa"
+    ],
+    "Luang Namtha": [
+      "Nam Ha Protected Area",
+      "Luang Namtha Museum"
+    ],
+    "Luang Prabang Province": [
+      "Kuang Si Falls",
+      "Wat Xieng Thong",
+      "Mount Phousi"
+    ],
+    "Oudômxai": [
+      "Nam Kat Yorla Pa",
+      "Chom Ong Cave"
+    ],
+    "Phôngsali": [
+      "Phongsaly Tea Plantations",
+      "Phou Fa"
+    ],
+    "Salavan Province": [
+      "Tad Lo",
+      "Tad Hang"
+    ],
+    "Savannakhet Province": [
+      "That Ing Hang",
+      "Dinosaur Museum Savannakhet"
+    ],
+    "Vientiane": [
+      "Vang Vieng Blue Lagoon",
+      "Nam Ngum Reservoir"
+    ],
+    "Vientiane Prefecture": [
+      "Pha That Luang",
+      "Patuxai",
+      "Buddha Park"
+    ],
+    "Xaisomboun": [
+      "Phou Bia",
+      "Long Tieng"
+    ],
+    "Xayaboury": [
+      "Elephant Conservation Center",
+      "Nam Phouy"
+    ],
+    "Xiangkhoang": [
+      "Plain of Jars",
+      "Muang Khoun"
+    ],
+    "Xékong": [
+      "Tad Faek",
+      "Tad Hua Khon"
+    ]
+  },
+  "Cambodia": {
+    "Banteay Meanchey": [
+      "Banteay Chhmar",
+      "Ang Trapeang Thma"
+    ],
+    "Battambang": [
+      "Wat Banan",
+      "Phnom Sampeau"
+    ],
+    "Kampong Cham": [
+      "Wat Nokor",
+      "Koh Pen"
+    ],
+    "Kampong Chhnang": [
+      "Andong Russei Pottery Village",
+      "Phnom Neang Kang Rey"
+    ],
+    "Kampong Speu Province": [
+      "Kirirom National Park",
+      "Chambok"
+    ],
+    "Kampong Thom": [
+      "Sambor Prei Kuk",
+      "Phnom Santuk"
+    ],
+    "Kampot": [
+      "Bokor National Park",
+      "Kampot Salt Fields"
+    ],
+    "Kandal": [
+      "Phnom Udong",
+      "Phnom Prasith"
+    ],
+    "Kep": [
+      "Kep National Park",
+      "Rabbit Island"
+    ],
+    "Koh Kong": [
+      "Tatai Waterfall",
+      "Peam Krasop"
+    ],
+    "Kratie": [
+      "Kampi Dolphin Pool",
+      "Phnom Sambok"
+    ],
+    "Mondolkiri": [
+      "Bousra Waterfall",
+      "Elephant Valley Project"
+    ],
+    "Pailin": [
+      "Phnom Yat",
+      "Kbal O Chra"
+    ],
+    "Phnom Penh": [
+      "Royal Palace",
+      "National Museum of Cambodia",
+      "Wat Phnom"
+    ],
+    "Preah Sihanouk": [
+      "Koh Rong",
+      "Ream National Park"
+    ],
+    "Preah Vihear": [
+      "Koh Ker",
+      "Preah Khan of Kampong Svay"
+    ],
+    "Prey Veng": [
+      "Ba Phnom",
+      "Prey Veng Lake"
+    ],
+    "Pursat": [
+      "Kampong Luong",
+      "Phnom 1500"
+    ],
+    "Ratanakiri": [
+      "Yeak Laom Lake",
+      "Ka Chanh Waterfall"
+    ],
+    "Siem Reap": [
+      "Angkor Wat",
+      "Bayon Temple",
+      "Ta Prohm",
+      "Banteay Srei"
+    ],
+    "Stung Treng": [
+      "Ramsar Wetlands Stung Treng",
+      "Koh Han"
+    ],
+    "Svay Rieng": [
+      "Bavet",
+      "Prasat Prey Basak"
+    ],
+    "Takeo": [
+      "Phnom Chisor",
+      "Angkor Borei"
+    ],
+    "Tboung Khmum": [
+      "Memot Centre for Archaeology",
+      "Haong Waterfall"
+    ],
+    "Oddar Meanchey": [
+      "Anlong Veng Peace Center",
+      "Samraong Lake"
+    ]
+  }
+}

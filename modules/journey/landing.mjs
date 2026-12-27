@@ -10,7 +10,7 @@ export const entry = {
   ],
   TH: [
     "Thailand Digital Arrival Card",
-    "For eligible arrivals, submit within 3 days including arrival day. The official TDAC is free.",
+    "Check the official submission window and exemptions before you travel.",
     "https://tdac.immigration.go.th/",
     "https://www.thaievisa.go.th/",
   ],
@@ -22,13 +22,13 @@ export const entry = {
   ],
   VN: [
     "Vietnam pre-arrival information",
-    "Check whether your airport participates in the optional pre-arrival program.",
+    "Check the latest requirements for your entry point.",
     "https://prearrival.immigration.gov.vn/",
     "https://evisa.gov.vn/",
   ],
   KH: [
     "Cambodia e-Arrival",
-    "Complete the arrival card within 7 days before arrival. Check the rules for your crossing.",
+    "Check the submission window and rules for your crossing.",
     "https://www.arrival.gov.kh/",
     "https://www.evisa.gov.kh/",
   ],
@@ -125,7 +125,7 @@ export function readShare(hash) {
   const d = Object.fromEntries(new URLSearchParams(hash.slice(9)));
   if (
     !cityNames.includes(d.city) ||
-    (!gateways(d.city).some((a) => a.code === d.port) &&
+    (!gateways(d.city, d.port).some((a) => a.code === d.port) &&
       !matchedAirport(d.port || "", d.city))
   )
     return null;

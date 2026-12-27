@@ -21,3 +21,5 @@ Keep the homepage layout and five navigation tabs consistent across China, Thail
 On normal Explore and Trip launches show a dismissible, connectivity-first airport checklist. Keep inbound shares and other deep links clear. Collapse steps, preserve manual airport choice, and never include hotel addresses, passport details, GPS or private notes in shared arrival URLs.
 
 Travel guides keep the Jetgo header and navigation active. Route only approved informational URLs through GuideHost. Keep provider transactions and user links external. Shared guide URLs contain only public guide IDs. Use the shared speech controller for playback and scope course progress by destination language.
+
+Default maps to English and offer selected, local and hybrid labels. Use destination-specific photography with credits, subtle looping swipe controls, nearby category filters and a compact separate chat launcher. Keep sponsored placements clear and paid usage off until explicitly activated.

@@ -1,3 +1,4 @@
+import { inputLanguages } from "../../modules/translation/inputs.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -48,6 +49,40 @@ export function Atlas({
     events = useRef(),
     markers = useRef([]);
   const [warning, say] = useState("");
+  const [mode, select] = useState(
+    () => localStorage.getItem("jg-map-style") || "english",
+  );
+  const [lang, setLang] = useState(
+    () =>
+      localStorage.getItem("jg-map-lang") ||
+      document.documentElement.lang ||
+      "en",
+  );
+  useEffect(() => {
+    if (!localStorage.getItem("jg-map-lang")) {
+      const update = () => {
+        if (!localStorage.getItem("jg-map-lang"))
+          setLang(document.documentElement.lang || "en");
+      };
+      const observer = new MutationObserver(update);
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"],
+      });
+      update();
+      return () => observer.disconnect();
+    }
+  }, []);
+  const [large, enlarge] = useState(false),
+    [raster, setRaster] = useState(false);
+  useEffect(() => {
+    if (!large) return;
+    const exit = (e) => {
+      if (e.key === "Escape") enlarge(false);
+    };
+    window.addEventListener("keydown", exit);
+    return () => window.removeEventListener("keydown", exit);
+  }, [large]);
   events.current = { onSelect, onPin };
   const signature = JSON.stringify(
     rows.map((r) => [r.id, r.name, r.point, r.price, r.sample]),
@@ -64,12 +99,17 @@ export function Atlas({
     mapRef.current = map;
     L.control.zoom({ position: "topright" }).addTo(map);
     map.attributionControl.setPrefix(false);
-    const tile = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      referrerPolicy: "strict-origin-when-cross-origin",
-      attribution:
-        '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a>',
-    }).addTo(map);
+    const rasterLayer = L.tileLayer(
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        maxZoom: 19,
+        referrerPolicy: "strict-origin-when-cross-origin",
+        attribution:
+          '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a>',
+      },
+    );
+    const tile = rasterLayer;
+    map.raster = tile;
     let timeout;
     tile.on("loading", () => {
       clearTimeout(timeout);
@@ -110,9 +150,39 @@ export function Atlas({
   }, []);
   useEffect(() => {
     const map = mapRef.current;
+    const control = new AbortController();
+    const fallback = () => {
+      if (control.signal.aborted) return;
+      control.abort();
+      setRaster(true);
+      map.raster.addTo(map);
+    };
+    say("");
+    setRaster(false);
+    let timer;
+    if (mode === "basic" || !window.WebGL2RenderingContext) fallback();
+    else {
+      timer = setTimeout(fallback, 14000);
+      import("./vector")
+        .then(({ vectorMap }) =>
+          vectorMap(map, mode, lang, control.signal, fallback),
+        )
+        .then((gl) => gl?.once("load", () => clearTimeout(timer)))
+        .catch(fallback);
+    }
+    return () => {
+      clearTimeout(timer);
+      control.abort();
+      map.raster.remove();
+    };
+  }, [mode, lang]);
+  useEffect(() => {
+    const map = mapRef.current;
     const layer = L.layerGroup().addTo(map);
     const coords = rows.map((r) => r.point).filter(validPoint);
-    if (coords.length)
+    if (!route && city?.startsWith("Chatuchak") && coords.length > 2)
+      map.setView(coords[0], 14);
+    else if (coords.length)
       map.fitBounds(coords, {
         padding: [46, 48],
         maxZoom: route ? 15 : 16,
@@ -246,7 +316,64 @@ export function Atlas({
     );
   }
   return (
-    <div className="atlas">
+    <div className={"atlas" + (large ? " wideAtlas" : "")}>
+      <details className="labelMenu">
+        <summary>
+          🌐{" "}
+          {raster
+            ? "Basic map"
+            : mode === "english"
+              ? "English"
+              : mode === "local"
+                ? "Local"
+                : mode === "hybrid"
+                  ? "Hybrid"
+                  : lang.toUpperCase()}
+        </summary>
+        <label>
+          Map labels
+          <select
+            value={mode}
+            onChange={(e) => {
+              select(e.target.value);
+              localStorage.setItem("jg-map-style", e.target.value);
+            }}
+          >
+            <option value="english">English</option>
+            <option value="preferred">My language</option>
+            <option value="hybrid">Hybrid · selected + English + local</option>
+            <option value="local">Local names</option>
+            <option value="basic">Basic map · local</option>
+          </select>
+        </label>
+        <label>
+          Preferred language
+          <select
+            value={lang}
+            onChange={(e) => {
+              setLang(e.target.value);
+              localStorage.setItem("jg-map-lang", e.target.value);
+              select("hybrid");
+              localStorage.setItem("jg-map-style", "hybrid");
+            }}
+          >
+            {inputLanguages
+              .filter(([k]) => k !== "auto")
+              .map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+          </select>
+        </label>
+        <small>
+          Available names vary by street. Missing translations use English or
+          local names.
+        </small>
+      </details>
+      <button className="mapSize" type="button" onClick={() => enlarge(!large)}>
+        {large ? "Close map" : "Expand map"}
+      </button>
       <div
         className="cartography"
         ref={el}

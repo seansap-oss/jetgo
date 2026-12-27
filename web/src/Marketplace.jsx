@@ -1,3 +1,5 @@
+import { Concierge } from "./Concierge";
+import "./explore26.css";
 import { GuideHost, GuideLinks } from "./Guide";
 import { speak } from "./speech";
 import { Landing } from "./Landing";
@@ -511,7 +513,16 @@ export function App() {
         : { ...prev, trip: { ...prev.trip, airport: savedAirport(city) } },
     );
   }
-  function chooseArea(value, port) {
+  const [focus, focusOn] = useState(""),
+    [topic, selectTopic] = useState("All"),
+    [stories, publishPosts] = useState([]);
+  function selectIdea(value, category) {
+    focusOn(value);
+    selectTopic(category);
+  }
+  function chooseArea(value, port, sight) {
+    selectIdea(sight || "", "All");
+    publishPosts([]);
     if (typeof port === "string" && /^[A-Z]{3}$/.test(port))
       localStorage.setItem("jetgo-port-" + cityOf(value), port);
     setArea(remember("destination", value));
@@ -587,6 +598,9 @@ export function App() {
     !localProfiles.some((p) => p.id === feed.pinned.id)
   )
     localProfiles.unshift(feed.pinned);
+  const localOffers = offers.filter(
+    (o) => o.area === area || (area === city && cityOf(o.area) === city),
+  );
   const [shared, setShared] = useState(() => readShare(location.hash));
   const [landing, setLanding] = useState(
     () =>
@@ -699,6 +713,19 @@ export function App() {
           return true;
         }}
       />
+      {["Explore", "Translate", "Trip", "Book", "Community"].includes(page) &&
+        !landing &&
+        !sheet &&
+        !example && (
+          <Concierge
+            key={city + (user?.user?.id || "guest")}
+            {...{ city, chooseArea, open, user, go, page }}
+            lang={langs[0] || "en"}
+            select={selectIdea}
+            profiles={localProfiles}
+            offers={localOffers.filter((o) => o.available)}
+          />
+        )}
       <Navigation
         guide={guide}
         updates={user?.inbox?.length}
@@ -831,6 +858,8 @@ export function App() {
             }}
           />
           <Hero
+            focus={focus}
+            publishPosts={publishPosts}
             campaigns={feed.hero}
             key={area}
             profiles={localProfiles}
@@ -857,6 +886,10 @@ export function App() {
           />
           <main>
             <Discover
+              topic={topic}
+              selectIdea={selectIdea}
+              stories={stories}
+              offers={localOffers}
               onAirport={onAirport}
               visit={(id) => {
                 go("Businesses");
@@ -1229,8 +1262,8 @@ export function App() {
           {sheet === "Location" && (
             <DestinationPicker
               value={area}
-              choose={(value, port) => {
-                chooseArea(value, port);
+              choose={(value, port, sight) => {
+                chooseArea(value, port, sight);
                 if (fromLanding.current || port) setLanding(true);
                 fromLanding.current = false;
               }}
@@ -1307,8 +1340,8 @@ export function App() {
             >
               <p>
                 We use your chosen area and interests for four hours of in-app
-                promotions. At most two offers daily, from 7 am to 9 pm Shanghai
-                time. Delivery records expire after eight days.
+                promotions. At most two offers daily, from 7 am to 9 pm
+                destination time. Delivery records expire after eight days.
               </p>
               <label>
                 Campaign area

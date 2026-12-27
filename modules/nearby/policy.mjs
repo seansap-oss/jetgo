@@ -1,5 +1,5 @@
 import { inputLanguages } from "../translation/inputs.mjs";
-import { areaLabels } from "../journey/markets.mjs";
+import { areaLabels, places } from "../journey/markets.mjs";
 import { check } from "../storage/sqlite.mjs";
 
 export const plans = Object.freeze({
@@ -26,9 +26,16 @@ export const categories = [
 ];
 export const areas = Object.keys(areaLabels);
 export const hour = 3600_000;
-export const localDay = (timestamp) =>
-  Math.floor((timestamp + 8 * hour) / (24 * hour));
-export const localHour = (timestamp) => Math.floor(timestamp / hour + 8) % 24;
+const offsets = new Map(
+  places.map((p) => [
+    p.id,
+    p.country === "Japan" ? 9 : p.country === "China" ? 8 : 7,
+  ]),
+);
+export const localDay = (timestamp, area) =>
+  Math.floor((timestamp + (offsets.get(area) ?? 8) * hour) / (24 * hour));
+export const localHour = (timestamp, area) =>
+  Math.floor(timestamp / hour + (offsets.get(area) ?? 8)) % 24;
 export function subset(list, allowed, max = allowed.length) {
   check(
     Array.isArray(list) &&

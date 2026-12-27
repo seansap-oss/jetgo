@@ -132,7 +132,7 @@ define("cancel redeem", "code");
 define("aiControl", "body id consent", "status save test credential");
 define("draft", "title consent");
 define(
-  "speech interpret meaning scan package suggest translate order assist",
+  "speech interpret meaning scan package concierge suggest translate order assist",
   "text lang language consent premium fromMandarin city reply kind media image reference target source",
 );
 const otp = z.string().max(20).optional();

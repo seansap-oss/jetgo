@@ -1,3 +1,8 @@
+import {
+  collection,
+  localHour,
+  searchUrl,
+} from "../../modules/journey/local.mjs";
 import { RegionalSights } from "./Regions";
 import { speak as speakPhrase } from "./speech";
 import { labelFor } from "./hybrid";
@@ -14,13 +19,12 @@ import {
   Translate,
 } from "@phosphor-icons/react";
 import { Scene, Panel } from "./Hero";
-import { cities } from "../../modules/journey/plan.mjs";
+
 import { directions } from "../../modules/journey/atlas.mjs";
 import {
   asiaCities,
   asiaGuides,
   isAsiaCity,
-  googleMapsUrl,
 } from "../../modules/journey/asia.mjs";
 import { CitySearch } from "./Directory";
 const sections = [
@@ -33,6 +37,10 @@ const sections = [
 ];
 const defaults = { order: sections, hidden: [], mode: "Grid" };
 export function Discover({
+  topic: category,
+  selectIdea,
+  stories,
+  offers,
   onAirport,
   visit,
   langs,
@@ -51,15 +59,41 @@ export function Discover({
     ),
     [edit, show] = useState(null);
   const [selected, pick] = useState(-1);
-  const asiaCity = isAsiaCity(city) ? asiaCities[city] : null;
-  const names =
-    city === "Beijing"
-      ? ["Summer Palace", "Beihai Park", "Temple of Heaven"]
-      : cities[city] || [];
-  const [category, filter] = useState("All"),
-    [expanded, expand] = useState(false),
+  const hour = localHour(city);
+  const [expanded, expand] = useState(false),
     [inline, toggle] = useState(false);
+  const menu = collection(city);
+
+  const fallback =
+    category !== "All" &&
+    category !== "Community" &&
+    !menu.some((p) => p.category === category);
+
+  const deals = offers
+    .filter(
+      (o) =>
+        category === "All" ||
+        {
+          breakfast: "Food",
+          restaurant: "Food",
+          bar: "Food",
+          hotel: "Stays",
+          attraction: "Sights",
+        }[o.category] === category,
+    )
+    .sort((a, b) =>
+      hour < 11
+        ? Number(b.category === "breakfast") -
+          Number(a.category === "breakfast")
+        : 0,
+    );
   const places = [
+    ...stories.map((p) => ({
+      ...p,
+      category: "Community",
+      externalUrl: p.url,
+      name: p.name || p.handle,
+    })),
     ...campaigns,
     ...profiles
       .filter((p) => p.photo || p.gallery?.length)
@@ -80,17 +114,7 @@ export function Discover({
         photo: p.photo || p.gallery?.[0],
         point: p.point,
       })),
-    ...(asiaCity
-      ? asiaCity.highlights.map((h) => ({
-          name: h.name,
-          category: h.category,
-          photo: asiaCity.photo,
-          externalUrl: googleMapsUrl(city, h.name),
-        }))
-      : names.map((name, i) => ({
-          name,
-          index: city === "Beijing" ? [1, 2, 11][i] : [9, 11, 10][i % 3],
-        }))),
+    ...menu,
   ].filter((p) => category === "All" || (p.category || "Sights") === category);
   const mode = full ? layout.mode : "Grid";
   return (
@@ -115,7 +139,7 @@ export function Discover({
           </button>
         </div>
       )}
-      <RegionalSights city={city} visit={visit} />
+
       {(full
         ? layout.order.filter((s) => !layout.hidden.includes(s))
         : sections.slice(0, 2)
@@ -123,7 +147,7 @@ export function Discover({
         s === sections[0] ? (
           <section key={s}>
             <div className="jgLine">
-              <h2>Near you</h2>
+              <h2>Near you </h2>
               <button
                 onClick={() => (mode === "Map" ? map() : toggle(!inline))}
               >
@@ -133,11 +157,39 @@ export function Discover({
             <Filters
               value={category}
               change={(v) => {
-                filter(v);
+                selectIdea(v, v);
                 pick(-1);
               }}
             />
-            {!places.length && <p>No matching listings in {city} yet.</p>}
+            {deals.length > 0 && (
+              <div className="freshDeals">
+                {deals.map((o) => (
+                  <button
+                    key={o.id}
+                    disabled={!o.available}
+                    onClick={() => open("Reserve", o)}
+                  >
+                    <small>
+                      {o.category === "breakfast"
+                        ? "Breakfast offer"
+                        : "Local offer"}{" "}
+                      · {o.venue}
+                    </small>
+                    <b>{o.versions[0].title}</b> {o.versions[0].price}
+                  </button>
+                ))}
+              </div>
+            )}
+            {(!places.length || fallback) && (
+              <a
+                className="findNearby"
+                href={searchUrl(city, category)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Search for {category.toLowerCase()} in {city} ↗
+              </a>
+            )}
             {(mode === "Map" || inline) && (
               <div className="jgInline">
                 <Atlas
@@ -177,7 +229,20 @@ export function Discover({
             <div className={"jgPlaces " + (expanded ? "jgExpanded" : mode)}>
               {places.map(
                 (
-                  { name, index, photo, href, price, listing, id, externalUrl },
+                  {
+                    name,
+                    index,
+                    photo,
+                    href,
+                    price,
+                    listing,
+                    id,
+                    externalUrl,
+                    category: kind,
+                    handle,
+                    sponsored,
+                    text,
+                  },
                   i,
                 ) => (
                   <a
@@ -199,18 +264,65 @@ export function Discover({
                     rel="noreferrer"
                   >
                     {photo ? (
-                      <img src={photo} alt="" referrerPolicy="no-referrer" />
+                      <img
+                        loading="lazy"
+                        src={photo}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        onError={(e) => (e.currentTarget.hidden = true)}
+                      />
+                    ) : index != null ? (
+                      <Scene index={index} />
                     ) : (
-                      <Scene index={index ?? 11} />
+                      <span className="placeType">{kind}</span>
+                    )}
+                    {!href && (
+                      <small className="intentTag">
+                        {sponsored
+                          ? "Sponsored"
+                          : handle
+                            ? "@" + handle
+                            : listing && !id?.startsWith("guide-")
+                              ? "Local business"
+                              : kind === "Food"
+                                ? "Find this dish"
+                                : kind}
+                      </small>
                     )}
                     {href && <small className="jgSample">Sample</small>}
                     <b>
                       {name}
+                      {text?.includes("09:00") && (
+                        <span>Sat–Sun · 09:00–18:00</span>
+                      )}
                       {href && <span> ¥{price}</span>}
                     </b>
                   </a>
                 ),
               )}
+            </div>
+            <div className="regionalLinks">
+              <RegionalSights city={city} visit={visit} />
+              <details className="photoNotes">
+                <summary>Photo credits</summary>
+                {menu
+                  .filter((p) => p.credit)
+                  .map((v) => (
+                    <div key={v.name} translate="no">
+                      <a href={v.credit} target="_blank" rel="noreferrer">
+                        {v.name} · {v.author}
+                      </a>{" "}
+                      ·{" "}
+                      <a
+                        href={v.terms || v.credit}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {v.license}
+                      </a>
+                    </div>
+                  ))}
+              </details>
             </div>
             {places.length > 1 && (
               <Expand expanded={expanded} change={expand} />

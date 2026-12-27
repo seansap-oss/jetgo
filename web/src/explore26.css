@@ -1,0 +1,408 @@
+.atlas.wideAtlas {
+  position: fixed !important;
+  inset: 0 !important;
+  height: 100dvh !important;
+  width: 100% !important;
+  z-index: 6000 !important;
+  border-radius: 0 !important;
+}
+body:has(.wideAtlas) {
+  overflow: hidden;
+}
+.atlas .mapSize,
+.labelMenu {
+  position: absolute;
+  left: 9px;
+  z-index: 800;
+  background: white;
+  color: #103c39;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: 0 2px 10px #17362530;
+}
+.atlas .mapSize {
+  bottom: 23px;
+  padding: 6px 10px;
+  min-height: 35px;
+}
+.labelMenu {
+  top: 9px;
+  max-width: calc(100% - 68px);
+  padding: 0 11px;
+}
+.labelMenu summary {
+  padding: 9px 0;
+  cursor: pointer;
+  font-weight: 750;
+}
+.labelMenu[open] {
+  width: 300px;
+  z-index: 850;
+  max-height: 92%;
+  overflow: auto;
+  padding-bottom: 9px;
+}
+.labelMenu select {
+  font-size: 14px;
+  width: 100%;
+  padding: 4px;
+  min-height: 36px;
+}
+.labelMenu label,
+.labelMenu small {
+  font-size: 13px;
+  display: block;
+  margin: 2px 0;
+}
+.cartography .maplibregl-canvas {
+  max-width: none !important;
+  max-height: none !important;
+}
+.jgHero .jgPager {
+  gap: 0;
+  background: transparent;
+  backdrop-filter: none;
+  bottom: 2px;
+}
+.jgHero .jgPager button {
+  min-height: 40px;
+  width: 40px;
+  padding: 0;
+  opacity: 0.75;
+  background: none;
+  color: white;
+  filter: drop-shadow(0 1px 3px #000);
+  font-size: 16px;
+}
+.jgDots {
+  display: flex;
+  gap: 5px;
+  padding: 7px 9px;
+  background: #081b2588;
+  border-radius: 16px;
+}
+.jgDots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 8px;
+  background: #ffffff87;
+}
+.jgDots i[data-active="true"] {
+  width: 15px;
+  background: #fff;
+}
+.jgHero .jgCredit {
+  position: absolute;
+  right: 12px;
+  top: 9px;
+  max-width: 55%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  padding: 3px 6px;
+  background: #09132a87;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.jgHero > img {
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.jgHero:after {
+  background:
+    linear-gradient(90deg, #071d29bd, transparent 95%),
+    linear-gradient(0deg, #06162780, transparent 58%);
+}
+.jgHero .jgCopy h1.smallTitle {
+  font-size: clamp(29px, 6.8vw, 72px);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  margin-bottom: 0.4rem;
+}
+.jgHero .jgCopy strong {
+  font-size: clamp(15px, 3vw, 24px);
+  font-weight: 550;
+}
+.jgHero .jgCopy a,
+.jgHero .jgCopy button {
+  font-size: 14px;
+  margin-right: 5px;
+  padding: 0.52rem 0.8rem;
+}
+.jgPlayback {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background: #081725;
+}
+.jgPlayback iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.jgPlayback button {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  background: #09132a;
+  border-radius: 20px;
+}
+.jgPlaces .intentTag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: white;
+  background: #0c2628be;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 24px;
+  padding: 4px 8px;
+  max-width: 88%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jgPlaces a:after {
+  background: linear-gradient(0deg, #001724ed, transparent 75%);
+}
+.jgPlaces a b {
+  line-height: 1.1;
+}
+.jgPlaces .placeType {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(130deg, #228673, #052c40);
+  color: transparent;
+}
+.regionalLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.regionalLinks .jgRegion {
+  flex: 1;
+  padding: 0.35rem 0.6rem;
+  font-size: 14px;
+  border-radius: 14px;
+}
+.regionalLinks .jgRegion[open],
+.photoNotes[open] {
+  flex-basis: 100%;
+}
+.photoNotes {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.freshDeals,
+.askChoices {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.freshDeals button {
+  background: #fff1d7;
+  color: #8b3200;
+  padding: 12px;
+  min-width: 200px;
+  text-align: left;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.freshDeals small,
+.freshDeals b {
+  display: block;
+}
+.tripConcierge {
+  position: fixed;
+  z-index: 1190;
+  bottom: calc(85px + env(safe-area-inset-bottom));
+  right: 14px;
+}
+.askOrb {
+  border-radius: 50%;
+  background: #006457;
+  color: #fff;
+  font-size: 27px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  box-shadow: 0 4px 16px #10263644;
+  border: 2px solid #fff;
+}
+.askOrb:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 2px;
+  background: #fa6320;
+  border: 2px solid white;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: askBlink 1.3s ease-in-out 3;
+}
+@keyframes askBlink {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.72);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .askOrb:after {
+    animation: none;
+  }
+}
+.askPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 28px);
+  width: 390px;
+  max-height: calc(100dvh - 160px - env(safe-area-inset-bottom));
+  padding: 15px;
+  background: white;
+  border: 1px solid #eadcc8;
+  border-radius: 22px;
+  box-shadow: 0 10px 48px #15283d40;
+  font-size: 15px;
+}
+.askPanel header,
+.askPanel form,
+.askPanel label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  margin: 0;
+}
+.askPanel header b {
+  font-size: 21px;
+  color: #07594f;
+}
+.askPanel label {
+  justify-content: flex-start;
+  font-size: 14px;
+}
+.askPanel form input {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+  padding: 10px;
+}
+.askPanel form button {
+  color: white;
+  background: #c34a14;
+  border-radius: 12px;
+}
+.askPanel input[type="checkbox"] {
+  height: 18px;
+  width: 18px;
+  min-height: 0;
+}
+.askPanel .askLog {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 65px;
+  overflow-wrap: anywhere;
+}
+.askLog p {
+  white-space: pre-wrap;
+}
+.askLog button,
+.askChoices button,
+.askMine,
+.askLog a {
+  display: block;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: #07594f;
+  background: #e7f4f0;
+  margin: 4px 0;
+  text-align: start;
+  min-height: 34px;
+}
+.askChoices {
+  flex-shrink: 0;
+}
+.askChoices button {
+  white-space: nowrap;
+  color: #994013;
+  background: #fff1db;
+}
+.askLog .askMine {
+  background: #e9effc;
+  margin-left: 17%;
+}
+body:has(.jgVertical, .wideAtlas) .tripConcierge {
+  display: none;
+}
+@media (min-width: 850px) {
+  .tripConcierge {
+    bottom: 25px;
+    right: 25px;
+  }
+  .jgPlaces:not(.List):not(.jgExpanded) a {
+    flex-basis: calc(33.333% - 8px);
+  }
+}
+.atlas.wideAtlas .cartography {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+}
+.askPanel form button {
+  flex: 0 0 42px;
+  min-width: 42px;
+  padding: 0;
+}
+.labelMenu summary {
+  min-height: 0 !important;
+  line-height: 1.15;
+  font-size: 13px !important;
+}
+.jgHome .regionalLinks {
+  padding-right: 46px;
+}
+.jgHome .regionalLinks:has(details[open]) {
+  padding-right: 0;
+}
+.jgPlaces img {
+  transition: opacity 0.25s;
+}
+.jgPlaces a b span {
+  font-size: 12px;
+  display: block;
+}
+.jgHero .jgCopy {
+  top: 48%;
+}
+@media (max-width: 600px) {
+  .jgHome .jgSearch {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .jgHero .jgCopy strong {
+    font-size: 15px;
+  }
+  .jgHero .jgCopy h1.smallTitle {
+    font-size: 31px;
+  }
+  .jgHome .jgLine h2 {
+    font-size: 22px;
+  }
+  .jgHome .jgPlaces a {
+    min-height: 164px;
+  }
+  .jgHero .jgCredit {
+    font-size: 9px;
+  }
+}

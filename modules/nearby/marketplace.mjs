@@ -198,7 +198,7 @@ export function marketplace(db, requireRole, clock = Date.now) {
     const shop = merchant(token);
     return write(db, () => {
       const now = clock(),
-        day = localDay(now);
+        day = localDay(now, shop.area);
       const offer = get(
         base + active + " AND o.id=? AND o.owner=? AND remaining>0",
         now,
@@ -234,8 +234,8 @@ export function marketplace(db, requireRole, clock = Date.now) {
       const band = audienceBand(get("SELECT count(*) n" + eligible, ...args).n);
       if (send) {
         check(
-          localHour(now) >= 7 && localHour(now) < 21,
-          "Quiet hours in Shanghai (21:00 to 07:00)",
+          localHour(now, shop.area) >= 7 && localHour(now, shop.area) < 21,
+          "Quiet hours at destination (21:00 to 07:00)",
         );
         check(limit > 0, "Daily limit reached");
         check(

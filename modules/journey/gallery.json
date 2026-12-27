@@ -1,0 +1,3695 @@
+{
+  "Queen Sirikit Park": {
+    "photo": "/city/queen-sirikit-park.jpg",
+    "point": [
+      13.80666667,
+      100.55
+    ],
+    "author": "Thanyakij",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Place_ParkQueenSirikit.jpg",
+    "article": "https://en.wikipedia.org/wiki/Queen_Sirikit_Park"
+  },
+  "Rot Fai Park": {
+    "photo": "/city/rot-fai-park.jpg",
+    "point": [
+      13.812,
+      100.554
+    ],
+    "author": "Lerdsuwa",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Wachirabenchatat_park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wachirabenchathat_Park"
+  },
+  "Bangkok": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/960px-4Y1A1159_Bangkok_%2833536795515%29.jpg",
+    "point": [
+      13.7525,
+      100.49416667
+    ],
+    "author": "Ninara from Helsinki, Finland",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:4Y1A1159_Bangkok_(33536795515).jpg",
+    "article": "https://en.wikipedia.org/wiki/Bangkok"
+  },
+  "Wat Pho": {
+    "photo": "/city/wat-pho.jpg",
+    "point": [
+      13.74638889,
+      100.49361111
+    ],
+    "author": "Mastertongapollo",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Pho"
+  },
+  "Chatuchak Weekend Market": {
+    "photo": "/city/chatuchak-weekend-market.jpg",
+    "point": [
+      13.80083333,
+      100.55138889
+    ],
+    "author": "Azreey",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Jatujak_Market_02.JPG",
+    "article": "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market"
+  },
+  "Senso-ji": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Sensoji_2023.jpg/960px-Sensoji_2023.jpg",
+    "point": [
+      35.71472222,
+      139.79675
+    ],
+    "author": "Akonnchiroll",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sens%C5%8D-ji"
+  },
+  "Shibuya Crossing": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/960px-Shibuya_Crossing%2C_Aerial.jpg",
+    "point": [
+      35.6595,
+      139.70056
+    ],
+    "author": "David Kernan",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg",
+    "article": "https://en.wikipedia.org/wiki/Shibuya_Crossing"
+  },
+  "Shinjuku Gyoen": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG/960px-Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG",
+    "point": [
+      35.685,
+      139.71
+    ],
+    "author": "Kakidai",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG",
+    "article": "https://en.wikipedia.org/wiki/Shinjuku_Gyo-en"
+  },
+  "Hoàn Kiếm Lake": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Thap_Rua.jpg/960px-Thap_Rua.jpg",
+    "point": [
+      21.02888889,
+      105.8525
+    ],
+    "author": "Cyril Doussin from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Thap_Rua.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ho%C3%A0n_Ki%E1%BA%BFm_Lake"
+  },
+  "Temple of Literature": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Hanoi_Temple_of_Literature_%28cropped%29.jpg/960px-Hanoi_Temple_of_Literature_%28cropped%29.jpg",
+    "point": [
+      21.02861111,
+      105.83555556
+    ],
+    "author": "The original uploader was Chuoibk at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature_(cropped).jpg",
+    "article": "https://en.wikipedia.org/wiki/Temple_of_Literature%2C_Hanoi"
+  },
+  "Royal Palace": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Le_Palais_Royal_%28Phnom_Penh%29_%286997773481%29.jpg/960px-Le_Palais_Royal_%28Phnom_Penh%29_%286997773481%29.jpg",
+    "point": [
+      11.56365,
+      104.93081
+    ],
+    "author": "Jean-Pierre Dalbéra from Paris, France",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Le_Palais_Royal_(Phnom_Penh)_(6997773481).jpg",
+    "article": "https://en.wikipedia.org/wiki/Royal_Palace_of_Cambodia"
+  },
+  "National Museum of Cambodia": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Entrance_of_the_National_Museum_of_Cambodia.jpg/960px-Entrance_of_the_National_Museum_of_Cambodia.jpg",
+    "point": [
+      11.5658,
+      104.929
+    ],
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Entrance_of_the_National_Museum_of_Cambodia.jpg",
+    "article": "https://en.wikipedia.org/wiki/National_Museum_of_Cambodia"
+  },
+  "Wat Phnom": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/0/03/Wat_Phnom_Doun_Penh.jpg",
+    "point": [
+      11.57611111,
+      104.92305556
+    ],
+    "author": "Khmerloy9",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Wat_Phnom_Doun_Penh.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Phnom"
+  },
+  "Mutianyu Great Wall": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Great_Wall_of_China_July_2006.JPG/960px-Great_Wall_of_China_July_2006.JPG",
+    "point": [
+      40.43801667,
+      116.5619
+    ],
+    "author": "Velatrix",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
+    "article": "https://en.wikipedia.org/wiki/Mutianyu"
+  },
+  "Temple of Heaven": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/960px-Temple_of_Heaven_20160323_01.jpg",
+    "point": [
+      39.8822,
+      116.4066
+    ],
+    "author": "Shujianyang",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  },
+  "Summer Palace": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Longevity_Hill_of_the_Summer_Palace.jpg/960px-Longevity_Hill_of_the_Summer_Palace.jpg",
+    "point": [
+      39.9975,
+      116.2689
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg",
+    "article": "https://en.wikipedia.org/wiki/Summer_Palace"
+  },
+  "Jingshan Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Jingshan_park.jpg/960px-Jingshan_park.jpg",
+    "point": [
+      39.92361111,
+      116.39055556
+    ],
+    "author": "Charlie fong冯成",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Jingshan_park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jingshan_Park"
+  },
+  "Beihai Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Beihai_Park_65414.jpg/960px-Beihai_Park_65414.jpg",
+    "point": [
+      39.92444444,
+      116.38305556
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Beihai_Park_65414.jpg",
+    "article": "https://en.wikipedia.org/wiki/Beihai_Park"
+  },
+  "Buddha Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/5/58/Buddha_Park.jpg",
+    "point": [
+      17.91229,
+      102.765397
+    ],
+    "author": "Dezwitser",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Buddha_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Buddha_Park"
+  },
+  "Kiyomizu-dera": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Kiyomizu.jpg/960px-Kiyomizu.jpg",
+    "point": [
+      34.995,
+      135.785
+    ],
+    "author": "Jordy Meow",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kiyomizu-dera"
+  },
+  "Nishiki Market": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Nishiki_Ichiba_by_matsuyuki.jpg/960px-Nishiki_Ichiba_by_matsuyuki.jpg",
+    "point": [
+      35.00502778,
+      135.76613889
+    ],
+    "author": "matsuyuki",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nishiki_Ichiba_by_matsuyuki.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nishiki_Market"
+  },
+  "Dotonbori": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Osaka_Dotonbori_Ebisu_Bridge.jpg/960px-Osaka_Dotonbori_Ebisu_Bridge.jpg",
+    "point": [
+      34.668708,
+      135.501308
+    ],
+    "author": "Type specimen",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_Ebisu_Bridge.jpg",
+    "article": "https://en.wikipedia.org/wiki/D%C5%8Dtonbori"
+  },
+  "Doi Suthep": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg/960px-Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg",
+    "point": [
+      18.80498,
+      98.92156
+    ],
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Phra_That_Doi_Suthep"
+  },
+  "Angkor Wat": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/960px-Angkor_Wat.jpg",
+    "point": [
+      13.4125,
+      103.86666667
+    ],
+    "author": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
+    "article": "https://en.wikipedia.org/wiki/Angkor_Wat"
+  },
+  "Banteay Srei": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Banteay_Srei_full2.jpg/960px-Banteay_Srei_full2.jpg",
+    "point": [
+      13.59888889,
+      103.96277778
+    ],
+    "author": "Tsui",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Banteay_Srei_full2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Banteay_Srei"
+  },
+  "Kuang Si Falls": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/The_river_of_Kuang_si_waterfalls.jpg/960px-The_river_of_Kuang_si_waterfalls.jpg",
+    "point": [
+      19.74916667,
+      101.99166667
+    ],
+    "author": "NruasPaoYPP",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:The_river_of_Kuang_si_waterfalls.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kuang_Si_Falls"
+  },
+  "Chengdu Research Base of Giant Panda Breeding": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Chengdu_Research_Base_Eingang.jpg/960px-Chengdu_Research_Base_Eingang.jpg",
+    "point": [
+      30.73861111,
+      104.14194444
+    ],
+    "author": "Kreisverkehrsampel",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chengdu_Research_Base_Eingang.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chengdu_Research_Base_of_Giant_Panda_Breeding"
+  },
+  "Terracotta Army": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
+    "point": [
+      34.385,
+      109.273056
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+    "article": "https://en.wikipedia.org/wiki/Terracotta_Army"
+  },
+  "Longmen Grottoes": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/27427-Luoyang_%2849067744628%29.jpg/960px-27427-Luoyang_%2849067744628%29.jpg",
+    "point": [
+      34.55555556,
+      112.46972222
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:27427-Luoyang_(49067744628).jpg",
+    "article": "https://en.wikipedia.org/wiki/Longmen_Grottoes"
+  },
+  "Li River": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/87318-Li-River.jpg/960px-87318-Li-River.jpg",
+    "point": [
+      24.6301,
+      110.64
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:87318-Li-River.jpg",
+    "article": "https://en.wikipedia.org/wiki/Li_River"
+  },
+  "Yalong Bay": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Yalong_Bay_01.jpg/960px-Yalong_Bay_01.jpg",
+    "point": [
+      18.21083333,
+      109.65444444
+    ],
+    "author": "Anna Frodesiak",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Yalong_Bay_01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yalong_Bay"
+  },
+  "Chengde Mountain Resort": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Chengde_Mountain_Resort_22944-Chengde_%2844830038471%29.jpg/960px-Chengde_Mountain_Resort_22944-Chengde_%2844830038471%29.jpg",
+    "point": [
+      40.9875,
+      117.9375
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chengde_Mountain_Resort_22944-Chengde_(44830038471).jpg",
+    "article": "https://en.wikipedia.org/wiki/Chengde_Mountain_Resort"
+  },
+  "Mount Tai": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/50304-Taishan_%2849055660366%29.jpg/960px-50304-Taishan_%2849055660366%29.jpg",
+    "point": [
+      36.25583333,
+      117.1075
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:50304-Taishan_(49055660366).jpg",
+    "article": "https://en.wikipedia.org/wiki/Mount_Tai"
+  },
+  "Yellow Crane Tower": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/CN_-_Hubei_-_Wuhan_-_Kranichpagode.jpg/960px-CN_-_Hubei_-_Wuhan_-_Kranichpagode.jpg",
+    "point": [
+      30.54694444,
+      114.29694444
+    ],
+    "author": "MonsieurRoi",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:CN_-_Hubei_-_Wuhan_-_Kranichpagode.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yellow_Crane_Tower"
+  },
+  "Qinghai Lake": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Qinghai_lake.jpg",
+    "point": [
+      37,
+      100.13333333
+    ],
+    "author": "NASA",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Qinghai_lake.jpg",
+    "article": "https://en.wikipedia.org/wiki/Qinghai_Lake"
+  },
+  "Cát Bà Island": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Cat_Ba_town.JPG/960px-Cat_Ba_town.JPG",
+    "point": [
+      20.8,
+      106.99972222
+    ],
+    "author": "Binh Giang",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Cat_Ba_town.JPG",
+    "article": "https://en.wikipedia.org/wiki/C%C3%A1t_B%C3%A0_Island"
+  },
+  "Cát Tiên National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Cat_Tien_National_Park%2C_Vietnam.jpg/960px-Cat_Tien_National_Park%2C_Vietnam.jpg",
+    "point": [
+      11.5,
+      107.33333333
+    ],
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Cat_Tien_National_Park,_Vietnam.jpg",
+    "article": "https://en.wikipedia.org/wiki/C%C3%A1t_Ti%C3%AAn_National_Park"
+  },
+  "Sado Island": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/MapSado.png/960px-MapSado.png",
+    "point": [
+      38.0675,
+      138.3975
+    ],
+    "author": "Vallee",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:MapSado.png",
+    "article": "https://en.wikipedia.org/wiki/Sado_Island"
+  },
+  "Phú Quốc National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Phu_quoc_plage_sao.jpg/960px-Phu_quoc_plage_sao.jpg",
+    "point": [
+      10.325,
+      103.95
+    ],
+    "author": "ntt",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Phu_quoc_plage_sao.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c_National_Park"
+  },
+  "Tràng An": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/0/08/Muaxuantamcoc.jpg",
+    "point": [
+      20.25666667,
+      105.89638889
+    ],
+    "author": "Kien1980v (thảo luận)",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Muaxuantamcoc.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tr%C3%A0ng_An_Scenic_Landscape_Complex"
+  },
+  "Tateyama Kurobe Alpine Route": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Murodoh.jpg/960px-Murodoh.jpg",
+    "point": [
+      36.56955084,
+      137.53195796
+    ],
+    "author": "Papakuro at Japanese Wikipedia",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Murodoh.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tateyama_Kurobe_Alpine_Route"
+  },
+  "Glover Garden": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Glover_House.jpg/960px-Glover_House.jpg",
+    "point": [
+      32.73361111,
+      129.86916667
+    ],
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Glover_House.jpg",
+    "article": "https://en.wikipedia.org/wiki/Glover_Garden"
+  },
+  "Nara Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Nara_Park_-_panoramio_%282%29.jpg/960px-Nara_Park_-_panoramio_%282%29.jpg",
+    "point": [
+      34.685,
+      135.85
+    ],
+    "author": "Feri88",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nara_Park_-_panoramio_(2).jpg",
+    "article": "https://en.wikipedia.org/wiki/Nara_Park"
+  },
+  "Lake Biwa": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Lake_biwa.jpg/960px-Lake_biwa.jpg",
+    "point": [
+      35.255,
+      136.08
+    ],
+    "author": "Global Land Cover Facility (GLCF)",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Lake_biwa.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Biwa"
+  },
+  "Kusatsu Onsen": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Bath_in_kusatsu.jpg",
+    "point": [
+      36.63833333,
+      138.59333333
+    ],
+    "author": "Olof Sörling",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bath_in_kusatsu.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kusatsu_Onsen"
+  },
+  "Nebuta Museum Wa Rasse": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nebuta_Museum_Wa_Rasse_exterior.jpg/960px-Nebuta_Museum_Wa_Rasse_exterior.jpg",
+    "point": [
+      40.82955556,
+      140.73594444
+    ],
+    "author": "Mccunicano",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nebuta_Museum_Wa_Rasse_exterior.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nebuta_Museum_Wa_Rasse"
+  },
+  "Tsuruga Castle": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/%E8%8B%A5%E6%9D%BE%E5%9F%8E%EF%BC%88%E9%B6%B4%E3%83%B6%E5%9F%8E%EF%BC%8920220917-P1003471.jpg/960px-%E8%8B%A5%E6%9D%BE%E5%9F%8E%EF%BC%88%E9%B6%B4%E3%83%B6%E5%9F%8E%EF%BC%8920220917-P1003471.jpg",
+    "point": [
+      37.48777778,
+      139.92972222
+    ],
+    "author": "くろふね",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E8%8B%A5%E6%9D%BE%E5%9F%8E%EF%BC%88%E9%B6%B4%E3%83%B6%E5%9F%8E%EF%BC%8920220917-P1003471.jpg",
+    "article": "https://en.wikipedia.org/wiki/Aizuwakamatsu_Castle"
+  },
+  "Dâu Pagoda": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/ChuaDau_ToanCanh.JPG/960px-ChuaDau_ToanCanh.JPG",
+    "point": [
+      21.0371,
+      106.0416
+    ],
+    "author": "Bùi Thế Tâm",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:ChuaDau_ToanCanh.JPG",
+    "article": "https://en.wikipedia.org/wiki/D%C3%A2u_Temple"
+  },
+  "Lý Sơn Island": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Mot_phan_quang_canh_Ly_Son.jpg/960px-Mot_phan_quang_canh_Ly_Son.jpg",
+    "point": [
+      15.38083333,
+      109.1175
+    ],
+    "author": "Từ Trung Tâm Dữ Liệu Hoàng Sa",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Mot_phan_quang_canh_Ly_Son.jpg",
+    "article": "https://en.wikipedia.org/wiki/L%C3%BD_S%C6%A1n"
+  },
+  "Ise Jingu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Naiku_04.jpg/960px-Naiku_04.jpg",
+    "point": [
+      34.455,
+      136.72583333
+    ],
+    "author": "N yotarou",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Naiku_04.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ise_Shrine"
+  },
+  "Tràm Chim National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/%C4%90%E1%BB%93ng_c%E1%BB%8F_v%C3%A0_chim_n%C6%B0%E1%BB%9Bc.jpg/960px-%C4%90%E1%BB%93ng_c%E1%BB%8F_v%C3%A0_chim_n%C6%B0%E1%BB%9Bc.jpg",
+    "point": [
+      10.725,
+      105.51666667
+    ],
+    "author": "Quoilp at Vietnamese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%93ng_c%E1%BB%8F_v%C3%A0_chim_n%C6%B0%E1%BB%9Bc.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tr%C3%A0m_Chim_National_Park"
+  },
+  "Hitachi Seaside Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/2025_Hitachi_Seaside_Park_2.jpg/960px-2025_Hitachi_Seaside_Park_2.jpg",
+    "point": [
+      36.40055556,
+      140.59138889
+    ],
+    "author": "Kakidai",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:2025_Hitachi_Seaside_Park_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hitachi_Seaside_Park"
+  },
+  "Hạ Long Bay": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/960px-Ha_Long_Bay_in_2019.jpg",
+    "point": [
+      20.9,
+      107.2
+    ],
+    "author": "Taewangkorea",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg",
+    "article": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay"
+  },
+  "Ko Kret": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Kho-kret-Thailand.JPG/960px-Kho-kret-Thailand.JPG",
+    "point": [
+      13.9069362,
+      100.4733154
+    ],
+    "author": "No machine-readable author provided. LigerCommon assumed (based on copyright claims).",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kho-kret-Thailand.JPG",
+    "article": "https://en.wikipedia.org/wiki/Ko_Kret"
+  },
+  "Cape Cà Mau": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Muicamau.jpg/960px-Muicamau.jpg",
+    "point": [
+      8.62305556,
+      104.71
+    ],
+    "author": "Colalumbu",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Muicamau.jpg",
+    "article": "https://en.wikipedia.org/wiki/Cape_C%C3%A0_Mau"
+  },
+  "Sanctuary of Truth": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Santuaryoftruth2.jpg/960px-Santuaryoftruth2.jpg",
+    "point": [
+      12.97277778,
+      100.88888889
+    ],
+    "author": "Marlinjuice at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Santuaryoftruth2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sanctuary_of_Truth"
+  },
+  "Lake Kawaguchi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/KawaguchiKo.jpg/960px-KawaguchiKo.jpg",
+    "point": [
+      35.515,
+      138.75666667
+    ],
+    "author": "BehBeh",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:KawaguchiKo.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Kawaguchi"
+  },
+  "Tottori Sand Dunes": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Tottori-Sakyu_Tottori_Japan.JPG/960px-Tottori-Sakyu_Tottori_Japan.JPG",
+    "point": [
+      35.54,
+      134.2275
+    ],
+    "author": "Hashi photo",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Tottori-Sakyu_Tottori_Japan.JPG",
+    "article": "https://en.wikipedia.org/wiki/Tottori_Sand_Dunes"
+  },
+  "Chinatown Bangkok": {
+    "photo": "/city/chinatown-bangkok.jpg",
+    "point": [
+      13.741136,
+      100.508305
+    ],
+    "author": "กสิณธร ราชโอรส",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:(2022)_%E0%B8%95%E0%B8%B6%E0%B8%81%E0%B9%81%E0%B8%96%E0%B8%A7%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%96%E0%B8%99%E0%B8%99%E0%B9%80%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%8A_%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%AA%E0%B8%B1%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_(4).jpg",
+    "article": "https://en.wikipedia.org/wiki/Yaowarat_Road"
+  },
+  "Central Ladprao": {
+    "photo": "/city/central-ladprao.jpg",
+    "point": [
+      13.816944,
+      100.56
+    ],
+    "author": "กสิณธร ราชโอรส",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%A5_%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%A7_%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%88%E0%B8%95%E0%B8%B8%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%A3_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_Central_Ladprao_Bangkok_(3).jpg",
+    "article": "https://en.wikipedia.org/wiki/Central_Ladprao"
+  },
+  "Khao San Road": {
+    "photo": "/city/khao-san-road.jpg",
+    "point": [
+      13.75888889,
+      100.49722222
+    ],
+    "author": "Marcin Konsek",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Phra_Nakhon,_Ulica_Khaosan_(08).jpg",
+    "article": "https://en.wikipedia.org/wiki/Khaosan_Road"
+  },
+  "Dong Xuan Market": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Dong_Xuan_market.jpg/960px-Dong_Xuan_market.jpg",
+    "author": "Juliana Ng from Singapore",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Dong_Xuan_market.jpg",
+    "article": "https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Xu%C3%A2n_Market"
+  },
+  "Pha That Luang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Pha_That_Luang%2C_July_2023.jpg/960px-Pha_That_Luang%2C_July_2023.jpg",
+    "point": [
+      17.97616667,
+      102.63425
+    ],
+    "author": "Coalfruit1012",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Pha_That_Luang,_July_2023.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pha_That_Luang"
+  },
+  "Khao soi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg/960px-Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg",
+    "article": "https://en.wikipedia.org/wiki/Khao_soi"
+  },
+  "Pad thai": {
+    "photo": "/city/pad-thai.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pad_thai"
+  },
+  "Mango sticky rice": {
+    "photo": "/city/mango-sticky-rice.jpg",
+    "author": "Dennis Wong from Hong Kong, Hong Kong",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg",
+    "article": "https://en.wikipedia.org/wiki/Mango_sticky_rice"
+  },
+  "Pho": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Bowl_of_Meatball_pho.jpg/960px-Bowl_of_Meatball_pho.jpg",
+    "author": "SerraKnightz",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pho"
+  },
+  "Bánh mì": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0c/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png",
+    "author": "nsaum75¡שיחת!‎",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png",
+    "article": "https://en.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC"
+  },
+  "Ramen": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/960px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
+    "author": "Quercus acuta",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ramen"
+  },
+  "Sushi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/960px-Sushi_platter.jpg",
+    "author": "chidorian from Japan",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sushi"
+  },
+  "Fish amok": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Fish_Amok_with_Rice.jpg/960px-Fish_Amok_with_Rice.jpg",
+    "author": "sharonang",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Fish_Amok_with_Rice.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fish_amok"
+  },
+  "Larb": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/LaoFood_LarbNeua.JPG/960px-LaoFood_LarbNeua.JPG",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG",
+    "article": "https://en.wikipedia.org/wiki/Larb"
+  },
+  "Jiaozi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/8/88/%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou%2C_Taiwan_Caotun_dumplings.jpg",
+    "author": "Yeepunchmen",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou,_Taiwan_Caotun_dumplings.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jiaozi"
+  },
+  "Dim sum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Chinese_DimSum_%289023590541%29.jpg/960px-Chinese_DimSum_%289023590541%29.jpg",
+    "author": "LeonardKong",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chinese_DimSum_(9023590541).jpg",
+    "article": "https://en.wikipedia.org/wiki/Dim_sum"
+  },
+  "Laap": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/LaoFood_LarbNeua.JPG/960px-LaoFood_LarbNeua.JPG",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG",
+    "article": "https://en.wikipedia.org/wiki/Larb"
+  },
+  "Tom yum": {
+    "photo": "/city/tom-yum.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tom_yum"
+  },
+  "Wat Arun": {
+    "photo": "/city/wat-arun.jpg",
+    "point": [
+      13.74361111,
+      100.48888889
+    ],
+    "author": "Mastertongapollo",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Arun"
+  },
+  "Jim Thompson House": {
+    "photo": "/city/jim-thompson-house.jpg",
+    "point": [
+      13.74916667,
+      100.52833333
+    ],
+    "author": "Don Ramey Logan",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Main_House_of_Jim_Thompson_photo_Don_Ramey_Logan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jim_Thompson_House"
+  },
+  "Meiji Jingu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Meiji_Jingu_2023-3.jpg/960px-Meiji_Jingu_2023-3.jpg",
+    "point": [
+      35.67611111,
+      139.69916667
+    ],
+    "author": "Akonnchiroll",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Meiji_Jingu_2023-3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Meiji_Shrine"
+  },
+  "Forbidden City": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/960px-The_Forbidden_City_-_View_from_Coal_Hill.jpg",
+    "point": [
+      39.91583333,
+      116.39083333
+    ],
+    "author": "Pixelflake",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg",
+    "article": "https://en.wikipedia.org/wiki/Forbidden_City"
+  },
+  "The Bund": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Bund_2.jpg/960px-The_Bund_2.jpg",
+    "point": [
+      31.23802778,
+      121.48613889
+    ],
+    "author": "钉钉",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:The_Bund_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/The_Bund"
+  },
+  "Yu Garden": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Shanghai_-_Yu_Garden_-_0035.jpg/960px-Shanghai_-_Yu_Garden_-_0035.jpg",
+    "point": [
+      31.22916667,
+      121.4875
+    ],
+    "author": "Stefan Fussan",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yu_Garden"
+  },
+  "Shanghai Disneyland": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/18-03-12_ShanghaiDisney_013.jpg/960px-18-03-12_ShanghaiDisney_013.jpg",
+    "point": [
+      31.144,
+      121.657
+    ],
+    "author": "Josh Grenier",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:18-03-12_ShanghaiDisney_013.jpg",
+    "article": "https://en.wikipedia.org/wiki/Shanghai_Disneyland"
+  },
+  "Zhujiajiao": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/1_zhujiajiao_2023_aerial.jpg/960px-1_zhujiajiao_2023_aerial.jpg",
+    "point": [
+      31.11277778,
+      121.05027778
+    ],
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:1_zhujiajiao_2023_aerial.jpg",
+    "article": "https://en.wikipedia.org/wiki/Zhujiajiao"
+  },
+  "Fushimi Inari Taisha": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg/960px-Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg",
+    "point": [
+      34.96722222,
+      135.77277778
+    ],
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha"
+  },
+  "Kinkaku-ji": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg/960px-Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg",
+    "point": [
+      35.0395,
+      135.7285
+    ],
+    "author": "Nacaru",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_water_mirror_2024.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kinkaku-ji"
+  },
+  "Universal Studios Japan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Universal_Studios_in_Japan.jpg/960px-Universal_Studios_in_Japan.jpg",
+    "point": [
+      34.66472222,
+      135.43305556
+    ],
+    "author": "Leeyj0401",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Universal_Studios_in_Japan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Universal_Studios_Japan"
+  },
+  "Phuket Old Town": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Soi_Rommanee%2C_Phuket_Town.jpg/960px-Soi_Rommanee%2C_Phuket_Town.jpg",
+    "point": [
+      7.885714,
+      98.387558
+    ],
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Soi_Rommanee,_Phuket_Town.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phuket_Old_Town"
+  },
+  "Doi Inthanon": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Naphamethinidon%2C_Naphaphonphumisiri_near_summit_of_Doi_Inthanon.jpg/960px-Naphamethinidon%2C_Naphaphonphumisiri_near_summit_of_Doi_Inthanon.jpg",
+    "point": [
+      18.5875,
+      98.48666667
+    ],
+    "author": "Lester Mathias Andersson",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Naphamethinidon,_Naphaphonphumisiri_near_summit_of_Doi_Inthanon.jpg",
+    "article": "https://en.wikipedia.org/wiki/Doi_Inthanon"
+  },
+  "Wat Chedi Luang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg/960px-%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg",
+    "point": [
+      18.78694444,
+      98.98638889
+    ],
+    "author": "Kingkidton",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Chedi_Luang"
+  },
+  "Bayon Temple": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG/960px-Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG",
+    "point": [
+      13.44111111,
+      103.85861111
+    ],
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bayon,_Angkor_Thom,_Camboya,_2013-08-17,_DD_37.JPG",
+    "article": "https://en.wikipedia.org/wiki/Bayon"
+  },
+  "Wat Xieng Thong": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg",
+    "point": [
+      19.8975,
+      102.14305556
+    ],
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Xieng_Thong"
+  },
+  "War Remnants Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/War_Remnants_Museum%2C_HCMC%2C_front.JPG/960px-War_Remnants_Museum%2C_HCMC%2C_front.JPG",
+    "point": [
+      10.779475,
+      106.692132
+    ],
+    "author": "Prenn",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:War_Remnants_Museum,_HCMC,_front.JPG",
+    "article": "https://en.wikipedia.org/wiki/War_Remnants_Museum"
+  },
+  "Bến Thành Market": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Ben_Thanh%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_01.JPG/960px-Ben_Thanh%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_01.JPG",
+    "point": [
+      10.77252069,
+      106.69801918
+    ],
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ben_Thanh,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_01.JPG",
+    "article": "https://en.wikipedia.org/wiki/B%E1%BA%BFn_Th%C3%A0nh_Market"
+  },
+  "Huangshan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Huangshan_pic_4.jpg/960px-Huangshan_pic_4.jpg",
+    "point": [
+      30.125,
+      118.16666667
+    ],
+    "author": "Chi King",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Huangshan_pic_4.jpg",
+    "article": "https://en.wikipedia.org/wiki/Huangshan"
+  },
+  "Huangguoshu Waterfall": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/%E9%BB%84%E6%9E%9C%E6%A0%91%E7%80%91%E5%B8%83_2026-07-31_01.jpg/960px-%E9%BB%84%E6%9E%9C%E6%A0%91%E7%80%91%E5%B8%83_2026-07-31_01.jpg",
+    "point": [
+      25.992,
+      105.666
+    ],
+    "author": "Kcx36",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E9%BB%84%E6%9E%9C%E6%A0%91%E7%80%91%E5%B8%83_2026-07-31_01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Huangguoshu_Waterfall"
+  },
+  "Lijiang Old Town": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Lijiang_-_panoramio_%286%29.jpg/960px-Lijiang_-_panoramio_%286%29.jpg",
+    "point": [
+      26.86666667,
+      100.23333333
+    ],
+    "author": "Pavel Špindler",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Lijiang_-_panoramio_(6).jpg",
+    "article": "https://en.wikipedia.org/wiki/Old_Town_of_Lijiang"
+  },
+  "Zhangjiajie National Forest Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg/960px-1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+    "point": [
+      29.3499204,
+      110.435151
+    ],
+    "author": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+    "article": "https://en.wikipedia.org/wiki/Zhangjiajie_National_Forest_Park"
+  },
+  "Pingyao Ancient City": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Pingyao_Shilou_2013.08.25_07-01-33.jpg/960px-Pingyao_Shilou_2013.08.25_07-01-33.jpg",
+    "point": [
+      37.2,
+      112.15
+    ],
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Pingyao_Shilou_2013.08.25_07-01-33.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pingyao"
+  },
+  "Lushan National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Lushan_Geopark.jpg/960px-Lushan_Geopark.jpg",
+    "point": [
+      29.55416667,
+      115.99027778
+    ],
+    "author": "钉钉",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Lushan_Geopark.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lushan_Geopark"
+  },
+  "Railay Beach": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Railay_Beach_5.jpg/960px-Railay_Beach_5.jpg",
+    "point": [
+      8.01055556,
+      98.83944444
+    ],
+    "author": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg",
+    "article": "https://en.wikipedia.org/wiki/Railay_Beach"
+  },
+  "Nagoya Castle": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Burg_Nagoya_Mai_2026.jpg/960px-Burg_Nagoya_Mai_2026.jpg",
+    "point": [
+      35.18555556,
+      136.89861111
+    ],
+    "author": "Fckmarcsaar",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Burg_Nagoya_Mai_2026.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nagoya_Castle"
+  },
+  "Dazaifu Tenmangu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/20100719_Dazaifu_Tenmangu_Shrine_3328.jpg/960px-20100719_Dazaifu_Tenmangu_Shrine_3328.jpg",
+    "point": [
+      33.52138889,
+      130.535
+    ],
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:20100719_Dazaifu_Tenmangu_Shrine_3328.jpg",
+    "article": "https://en.wikipedia.org/wiki/Dazaifu_Tenmang%C5%AB"
+  },
+  "Himeji Castle": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/960px-Himeji_castle_in_may_2015.jpg",
+    "point": [
+      34.83944444,
+      134.69388889
+    ],
+    "author": "Nikos Kitsakis",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg",
+    "article": "https://en.wikipedia.org/wiki/Himeji_Castle"
+  },
+  "Cái Răng Floating Market": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg/960px-M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg",
+    "point": [
+      10.005,
+      105.746
+    ],
+    "author": "Bùi Thụy Đào Nguyên",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg",
+    "article": "https://en.wikipedia.org/wiki/C%C3%A1i_R%C4%83ng_Floating_Market"
+  },
+  "Matsushima Bay": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/211030_Kameshima_Matsushima_Miyagi_pref_Japan01n.jpg/960px-211030_Kameshima_Matsushima_Miyagi_pref_Japan01n.jpg",
+    "point": [
+      38.36666667,
+      141.08333333
+    ],
+    "author": "663highland",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:211030_Kameshima_Matsushima_Miyagi_pref_Japan01n.jpg",
+    "article": "https://en.wikipedia.org/wiki/Matsushima"
+  },
+  "Kumamoto Castle": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Kumamoto_Castle_Keep_Tower_20221022-3.jpg/960px-Kumamoto_Castle_Keep_Tower_20221022-3.jpg",
+    "point": [
+      32.806063,
+      130.705972
+    ],
+    "author": "Suicasmo",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kumamoto_Castle_Keep_Tower_20221022-3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kumamoto_Castle"
+  },
+  "Miho no Matsubara": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Mihojapan.jpg/960px-Mihojapan.jpg",
+    "point": [
+      34.995,
+      138.52277778
+    ],
+    "author": "Hiroshige",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Mihojapan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Miho_no_Matsubara"
+  },
+  "Sakurajima": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Sakurajima55.jpg/960px-Sakurajima55.jpg",
+    "point": [
+      31.58055556,
+      130.65805556
+    ],
+    "author": "TANAKA Juuyoh (talk)",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sakurajima55.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sakurajima"
+  },
+  "Nikko Toshogu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg/960px-200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg",
+    "point": [
+      36.758064,
+      139.598958
+    ],
+    "author": "663highland",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nikk%C5%8D_T%C5%8Dsh%C5%8D-g%C5%AB"
+  },
+  "Dogo Onsen": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Dogo_onsen_honkan_long_exposure.jpg/960px-Dogo_onsen_honkan_long_exposure.jpg",
+    "point": [
+      33.85194444,
+      132.78638889
+    ],
+    "author": "Japanexperterna.se",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Dogo_onsen_honkan_long_exposure.jpg",
+    "article": "https://en.wikipedia.org/wiki/D%C5%8Dgo_Onsen"
+  },
+  "Beppu Hells": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/180131_Umi-Jigoku.jpg/960px-180131_Umi-Jigoku.jpg",
+    "point": [
+      33.31611111,
+      131.46888889
+    ],
+    "author": "Totti",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:180131_Umi-Jigoku.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hells_of_Beppu"
+  },
+  "Kenrokuen Garden": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Stone_lantern_Kenrokuen.jpg/960px-Stone_lantern_Kenrokuen.jpg",
+    "point": [
+      36.561944,
+      136.6625
+    ],
+    "author": "Japanexperterna.se",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Stone_lantern_Kenrokuen.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kenroku-en"
+  },
+  "Núi Cốc Lake": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_01.JPG/960px-H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_01.JPG",
+    "point": [
+      21.57944444,
+      105.69388889
+    ],
+    "author": "Nguyễn Thanh Quang",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_N%C3%BAi_C%E1%BB%91c_01.JPG",
+    "article": "https://en.wikipedia.org/wiki/N%C3%BAi_C%E1%BB%91c_Reservoir"
+  },
+  "Shirakawa-go": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Shirakawa-go_%282017-07-22%29.jpg/960px-Shirakawa-go_%282017-07-22%29.jpg",
+    "point": [
+      36.2575,
+      136.90666667
+    ],
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shirakawa-go_(2017-07-22).jpg",
+    "article": "https://en.wikipedia.org/wiki/Shirakawa_Village"
+  },
+  "Matsumoto Castle": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Matsumoto_Castle_Keep_Tower.jpg/960px-Matsumoto_Castle_Keep_Tower.jpg",
+    "point": [
+      36.23888889,
+      137.96916667
+    ],
+    "author": "Lightning toothed whale (稲妻ノ歯鯨)\n\n This photo was taken with Canon EOS 500D",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Matsumoto_Castle_Keep_Tower.jpg",
+    "article": "https://en.wikipedia.org/wiki/Matsumoto_Castle"
+  },
+  "Yutoku Inari Shrine": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Y%C5%ABtoku_Inari_Shrine_sanmon_and_main_hall.JPG/960px-Y%C5%ABtoku_Inari_Shrine_sanmon_and_main_hall.JPG",
+    "point": [
+      33.07361111,
+      130.10833333
+    ],
+    "author": "Underbar dk",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Y%C5%ABtoku_Inari_Shrine_sanmon_and_main_hall.JPG",
+    "article": "https://en.wikipedia.org/wiki/Y%C5%ABtoku_Inari_Shrine"
+  },
+  "Black Virgin Mountain": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Dau_Tieng_Lake_-_50766650163.png/960px-Dau_Tieng_Lake_-_50766650163.png",
+    "point": [
+      11.36666667,
+      106.16666667
+    ],
+    "author": "Cuong Tran",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Dau_Tieng_Lake_-_50766650163.png",
+    "article": "https://en.wikipedia.org/wiki/Black_Virgin_Mountain"
+  },
+  "Kintai Bridge": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Kintaikyox2.jpg/960px-Kintaikyox2.jpg",
+    "point": [
+      34.167603,
+      132.178367
+    ],
+    "author": "Japanexperterna.se",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kintaikyox2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kintai_Bridge"
+  },
+  "Wat Phra That Lampang Luang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A5%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87_2.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A5%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87_2.jpg",
+    "point": [
+      18.21722222,
+      99.38888889
+    ],
+    "author": "Hong2101",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A5%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Phra_That_Lampang_Luang"
+  },
+  "Ko Samui": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Koh_Samui_Lipa_Noi2.jpg/960px-Koh_Samui_Lipa_Noi2.jpg",
+    "point": [
+      9.5,
+      100
+    ],
+    "author": "Manfred Werner",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Koh_Samui_Lipa_Noi2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Samui"
+  },
+  "Ko Samet": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/A_beach_on_Koh_Samet_on_a_sunny_day.jpg/960px-A_beach_on_Koh_Samet_on_a_sunny_day.jpg",
+    "point": [
+      12.56777778,
+      101.45472222
+    ],
+    "author": "Headshop5",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:A_beach_on_Koh_Samet_on_a_sunny_day.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Samet"
+  },
+  "Wat Phra Mahathat": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg",
+    "point": [
+      8.41138889,
+      99.96666667
+    ],
+    "author": "Suwannee.payne",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Phra_Mahathat"
+  },
+  "Damnoen Saduak Floating Market": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Understanding_the_%22floating_market%22_%2815801439261%29.jpg/960px-Understanding_the_%22floating_market%22_%2815801439261%29.jpg",
+    "point": [
+      13.5193,
+      99.9592
+    ],
+    "author": "Roberto Faccenda from Canale CN, Italy",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Understanding_the_%22floating_market%22_(15801439261).jpg",
+    "article": "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market"
+  },
+  "Kong Lor Cave": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Tham_Kong_Lo_%282%29.JPG/960px-Tham_Kong_Lo_%282%29.JPG",
+    "point": [
+      17.9564,
+      104.7611
+    ],
+    "author": "Alexander Blecher, blecher.info, all 452 pictures, overview",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Tham_Kong_Lo_(2).JPG",
+    "article": "https://en.wikipedia.org/wiki/Tham_Kong_Lo"
+  },
+  "Bueng Boraphet": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Fishing_on_Bueng_Boraphet.jpg/960px-Fishing_on_Bueng_Boraphet.jpg",
+    "point": [
+      15.68333333,
+      100.25
+    ],
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Fishing_on_Bueng_Boraphet.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bueng_Boraphet"
+  },
+  "White Temple": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Wat_Rong_Khun_-_Chiang_Rai.jpg/960px-Wat_Rong_Khun_-_Chiang_Rai.jpg",
+    "point": [
+      19.82466667,
+      99.76333333
+    ],
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Khun_-_Chiang_Rai.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Rong_Khun"
+  },
+  "Vat Phou": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Champasak%2C_Laos%2C_Wat_Poo_03.jpg/960px-Champasak%2C_Laos%2C_Wat_Poo_03.jpg",
+    "point": [
+      14.84833333,
+      105.82222222
+    ],
+    "author": "Mattana",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Champasak,_Laos,_Wat_Poo_03.jpg",
+    "article": "https://en.wikipedia.org/wiki/Vat_Phou"
+  },
+  "Koh Rong": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/23/Sok_San_Bungalows_koh_Rong_island_Cambodia.jpg",
+    "point": [
+      10.71666667,
+      103.25
+    ],
+    "author": "User: (WT-shared) Gazzzza at  wts wikivoyage",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sok_San_Bungalows_koh_Rong_island_Cambodia.jpg",
+    "article": "https://en.wikipedia.org/wiki/Koh_Rong"
+  },
+  "Sala Keoku": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Sala_Keoku.JPG/960px-Sala_Keoku.JPG",
+    "point": [
+      17.8869,
+      102.78226667
+    ],
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sala_Keoku.JPG",
+    "article": "https://en.wikipedia.org/wiki/Sala_Keoku"
+  },
+  "Wat Nokor": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/02-Nokor_Bachey_Pagoda-nX-13.jpg/960px-02-Nokor_Bachey_Pagoda-nX-13.jpg",
+    "point": [
+      11.99972222,
+      105.43888889
+    ],
+    "author": "PsamatheM",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:02-Nokor_Bachey_Pagoda-nX-13.jpg",
+    "article": "https://en.wikipedia.org/wiki/Banteay_Prey_Nokor"
+  },
+  "Kamphaeng Phet Historical Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Histparkkamphet.png/960px-Histparkkamphet.png",
+    "point": [
+      16.46666667,
+      99.5
+    ],
+    "author": "Heinrich Damm (User:Hdamm, Hdamm at de.wikipedia.org)",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Histparkkamphet.png",
+    "article": "https://en.wikipedia.org/wiki/Kamphaeng_Phet_Historical_Park"
+  },
+  "Pa Hin Ngam National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Hin_Ngam_forest.jpg",
+    "point": [
+      15.65944444,
+      101.39
+    ],
+    "author": "The original uploader was Ahoerstemeier at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Hin_Ngam_forest.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pa_Hin_Ngam_National_Park"
+  },
+  "Sirikit Dam": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/5/55/Sirikitdam_01.jpg",
+    "point": [
+      17.76388889,
+      100.56333333
+    ],
+    "author": "ผู้สร้างสรรค์ผลงาน/ส่งข้อมูลเก็บในคลังข้อมูลเสรีวิกิมีเดียคอมมอนส์ - เทวประภาส มากคล้าย",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sirikitdam_01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sirikit_Dam"
+  },
+  "Phra Prang Sam Yot": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%97%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%A2%E0%B8%AD%E0%B8%942.jpg/960px-%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%97%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%A2%E0%B8%AD%E0%B8%942.jpg",
+    "point": [
+      14.80291,
+      100.61407
+    ],
+    "author": "Mastertongapollo",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%97%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%A2%E0%B8%AD%E0%B8%942.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phra_Prang_Sam_Yot"
+  },
+  "Sirindhorn Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Dinosaur_%40%E0%B8%9E%E0%B8%B4%E0%B8%9E%E0%B8%B4%E0%B8%98%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%99%E0%B8%98%E0%B8%A3_%2CSirindhorn_Museum_%2CKalasin%2CThailand_-_panoramio.jpg/960px-Dinosaur_%40%E0%B8%9E%E0%B8%B4%E0%B8%9E%E0%B8%B4%E0%B8%98%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%99%E0%B8%98%E0%B8%A3_%2CSirindhorn_Museum_%2CKalasin%2CThailand_-_panoramio.jpg",
+    "point": [
+      16.69222222,
+      103.52388889
+    ],
+    "author": "::::=UT=::::",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Dinosaur_@%E0%B8%9E%E0%B8%B4%E0%B8%9E%E0%B8%B4%E0%B8%98%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%99%E0%B8%98%E0%B8%A3_,Sirindhorn_Museum_,Kalasin,Thailand_-_panoramio.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sirindhorn_Museum"
+  },
+  "Kampong Luong": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Kompong_luong_catholic_church.jpg/960px-Kompong_luong_catholic_church.jpg",
+    "point": [
+      12.5733,
+      104.2084
+    ],
+    "author": "Phil Whitehouse from London, United Kingdom",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kompong_luong_catholic_church.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kampong_Luong"
+  },
+  "Wat Pha Sorn Kaew": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/6/62/%E0%B8%9C%E0%B8%B2%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7.jpg",
+    "point": [
+      16.78972222,
+      101.04916667
+    ],
+    "author": "Pisanthia",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%9C%E0%B8%B2%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Pha_Sorn_Kaew"
+  },
+  "Phra Nakhon Khiri": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/%E0%B8%A5%E0%B8%B5%E0%B8%A5%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%94%E0%B8%87.JPG/960px-%E0%B8%A5%E0%B8%B5%E0%B8%A5%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%94%E0%B8%87.JPG",
+    "point": [
+      13.1089,
+      99.9365
+    ],
+    "author": "Kritmongkholrat Arunsuriya",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%A5%E0%B8%B5%E0%B8%A5%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%94%E0%B8%87.JPG",
+    "article": "https://en.wikipedia.org/wiki/Phra_Nakhon_Khiri_Historical_Park"
+  },
+  "Wat Pa Maha Chedi Kaew": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Million_Bottle_Temple_%287447377506%29.jpg/960px-Million_Bottle_Temple_%287447377506%29.jpg",
+    "point": [
+      14.618516,
+      104.418962
+    ],
+    "author": "Mark Fischer",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Million_Bottle_Temple_(7447377506).jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Pa_Maha_Chedi_Kaew"
+  },
+  "Krue Se Mosque": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Masjid_Kerisek.jpg",
+    "point": [
+      6.87305556,
+      101.30305556
+    ],
+    "author": "udeyismail https://www.flickr.com/photos/udeyismail/",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Masjid_Kerisek.jpg",
+    "article": "https://en.wikipedia.org/wiki/Krue_Se_Mosque"
+  },
+  "Thale Noi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Songkhla_Lake_%28747291297%29.jpg/960px-Songkhla_Lake_%28747291297%29.jpg",
+    "point": [
+      7.2,
+      100.46666667
+    ],
+    "author": "Vyacheslav Argenberg from Rostov-on-Don, Russian Federation",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Songkhla_Lake_(747291297).jpg",
+    "article": "https://en.wikipedia.org/wiki/Songkhla_Lake"
+  },
+  "Sukhothai Historical Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Wat_srichum_03.jpg/960px-Wat_srichum_03.jpg",
+    "point": [
+      17.02111111,
+      99.70361111
+    ],
+    "author": "Khunkay",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Wat_srichum_03.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sukhothai_Historical_Park"
+  },
+  "Kep National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Kep_National_Park_6.jpg/960px-Kep_National_Park_6.jpg",
+    "point": [
+      10.50614988,
+      104.30800459
+    ],
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kep_National_Park_6.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kep_National_Park"
+  },
+  "Bueng Si Fai": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Skulptur_Riesenkrokodil_Pichit_Thailand.jpg/960px-Skulptur_Riesenkrokodil_Pichit_Thailand.jpg",
+    "point": [
+      16.424765,
+      100.33247
+    ],
+    "author": "Grossbildjaeger",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Skulptur_Riesenkrokodil_Pichit_Thailand.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bueng_Si_Fai"
+  },
+  "Amphawa Floating Market": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Amphawa1.jpg/960px-Amphawa1.jpg",
+    "point": [
+      13.425779,
+      99.955303
+    ],
+    "author": "Marida1996",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Amphawa1.jpg",
+    "article": "https://en.wikipedia.org/wiki/Amphawa_Floating_Market"
+  },
+  "Wat Phra That Phanom": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99%E0%B8%A1%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg/960px-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99%E0%B8%A1%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg",
+    "point": [
+      16.9434,
+      104.72599722
+    ],
+    "author": "Mastertongapollo",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99%E0%B8%A1%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Phra_That_Phanom"
+  },
+  "Ko Lipe": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Koh_Lipe_island_coast.jpg/960px-Koh_Lipe_island_coast.jpg",
+    "point": [
+      6.48938889,
+      99.30177778
+    ],
+    "author": "VascoPlanet World Photography",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Koh_Lipe_island_coast.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Lipe"
+  },
+  "Kirirom National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/0/05/Kirirom_National_Park.jpg",
+    "point": [
+      11.31022059,
+      104.05102995
+    ],
+    "author": "Arie at flickr",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kirirom_National_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kirirom_National_Park"
+  },
+  "Pang Sida National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Pangsida_National_Park.jpg/960px-Pangsida_National_Park.jpg",
+    "point": [
+      14.08,
+      102.26
+    ],
+    "author": "Chaiyathat",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Pangsida_National_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pang_Sida_National_Park"
+  },
+  "Wat Phumin": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/2013_Wat_Phumin_Nan.jpg/960px-2013_Wat_Phumin_Nan.jpg",
+    "point": [
+      18.77466944,
+      100.77159167
+    ],
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:2013_Wat_Phumin_Nan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Phumin"
+  },
+  "Koh Ker": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/6/6d/0505280017PThompyramid.jpg",
+    "point": [
+      13.775,
+      104.54722222
+    ],
+    "author": "(WT-en) Peaceofangkor at English Wikivoyage",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:0505280017PThompyramid.jpg",
+    "article": "https://en.wikipedia.org/wiki/Koh_Ker"
+  },
+  "Thi Lo Su Waterfall": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TheeLorSue-h.jpg/960px-TheeLorSue-h.jpg",
+    "point": [
+      15.9282,
+      98.7535
+    ],
+    "author": "Yxejamir",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:TheeLorSue-h.jpg",
+    "article": "https://en.wikipedia.org/wiki/Thi_Lo_Su_Waterfall"
+  },
+  "Bavet": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Bavet_Boder_2.JPG/960px-Bavet_Boder_2.JPG",
+    "point": [
+      11.06666667,
+      106.13333333
+    ],
+    "author": "Original uploader was Liftold at vi.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bavet_Boder_2.JPG",
+    "article": "https://en.wikipedia.org/wiki/Bavet_municipality"
+  },
+  "Banteay Chhmar": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Banteay_Chhmar_Temple_Entrance.JPG/960px-Banteay_Chhmar_Temple_Entrance.JPG",
+    "point": [
+      14.07111111,
+      103.09972222
+    ],
+    "author": "Andrew Marino - User: (WT-shared) Andrewjmarino at  wts wikivoyage",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Banteay_Chhmar_Temple_Entrance.JPG",
+    "article": "https://en.wikipedia.org/wiki/Banteay_Chhmar"
+  },
+  "Bokor National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Scenic_View_from_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_-_04_%2848528869996%29.jpg/960px-Scenic_View_from_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_-_04_%2848528869996%29.jpg",
+    "point": [
+      10.86204693,
+      104.03222455
+    ],
+    "author": "Adam Jones from Kelowna, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Scenic_View_from_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_-_04_(48528869996).jpg",
+    "article": "https://en.wikipedia.org/wiki/Preah_Monivong_National_Park"
+  },
+  "Wat Tha Sung": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/%282023%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%28%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%8B%E0%B8%B8%E0%B8%87%29_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%B1%E0%B8%A2%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_%2820%29.jpg/960px-%282023%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%28%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%8B%E0%B8%B8%E0%B8%87%29_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%B1%E0%B8%A2%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_%2820%29.jpg",
+    "point": [
+      15.327968,
+      100.071219
+    ],
+    "author": "กสิณธร ราชโอรส",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:(2023)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_(%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%8B%E0%B8%B8%E0%B8%87)_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%B1%E0%B8%A2%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_(20).jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Chantharam"
+  },
+  "Ko Chang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Panoramic_view_of_the_west_coast_of_Ko_Chang%2C_Thailand.jpg/960px-Panoramic_view_of_the_west_coast_of_Ko_Chang%2C_Thailand.jpg",
+    "point": [
+      12.10361111,
+      102.35194444
+    ],
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_west_coast_of_Ko_Chang,_Thailand.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Chang_district"
+  },
+  "Phayao Lake": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Sunset_at_Kwan_Phayao_%E0%B8%81%E0%B8%A7%E0%B9%8A%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%B0%E0%B9%80%E0%B8%A2%E0%B8%B2_%2825-12-2021%29_img_05.jpg/960px-Sunset_at_Kwan_Phayao_%E0%B8%81%E0%B8%A7%E0%B9%8A%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%B0%E0%B9%80%E0%B8%A2%E0%B8%B2_%2825-12-2021%29_img_05.jpg",
+    "point": [
+      19.16666667,
+      99.86666667
+    ],
+    "author": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sunset_at_Kwan_Phayao_%E0%B8%81%E0%B8%A7%E0%B9%8A%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%B0%E0%B9%80%E0%B8%A2%E0%B8%B2_(25-12-2021)_img_05.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phayao_Lake"
+  },
+  "Sambor Prei Kuk": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sambor_Prei_Kuk-Map1.png/960px-Sambor_Prei_Kuk-Map1.png",
+    "point": [
+      12.87083333,
+      105.04305556
+    ],
+    "author": "Saxula",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sambor_Prei_Kuk-Map1.png",
+    "article": "https://en.wikipedia.org/wiki/Sambor_Prei_Kuk"
+  },
+  "James Bond Island": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Isla_Tapu%2C_Phuket%2C_Tailandia%2C_2013-08-20%2C_DD_36.JPG/960px-Isla_Tapu%2C_Phuket%2C_Tailandia%2C_2013-08-20%2C_DD_36.JPG",
+    "point": [
+      8.27444444,
+      98.50083333
+    ],
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG",
+    "article": "https://en.wikipedia.org/wiki/Khao_Phing_Kan"
+  },
+  "Nong Fa Lake": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/NongFa_Lake.jpg/960px-NongFa_Lake.jpg",
+    "point": [
+      15.1075,
+      107.42444444
+    ],
+    "author": "Gnilenkov Aleksey",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:NongFa_Lake.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nong_Fa_Lake"
+  },
+  "Phou Bia": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/PhouBia_from_Nam_Ngum_Lake.jpg/960px-PhouBia_from_Nam_Ngum_Lake.jpg",
+    "point": [
+      18.98166667,
+      103.15194444
+    ],
+    "author": "Chaoborus",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:PhouBia_from_Nam_Ngum_Lake.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phou_Bia"
+  },
+  "Heavenly Lake of Tianshan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/The_Heavenly_Lake_%E5%A4%A9%E6%B1%A0_%288064381762%29.jpg/960px-The_Heavenly_Lake_%E5%A4%A9%E6%B1%A0_%288064381762%29.jpg",
+    "point": [
+      43.88602778,
+      88.13238889
+    ],
+    "author": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:The_Heavenly_Lake_%E5%A4%A9%E6%B1%A0_(8064381762).jpg",
+    "article": "https://en.wikipedia.org/wiki/Heavenly_Lake_of_Tian_Shan"
+  },
+  "Jokhang Temple": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Jokhang_Temple_in_Tibet.jpg",
+    "point": [
+      29.65305556,
+      91.0475
+    ],
+    "author": "onwardtibet.org",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Jokhang_Temple_in_Tibet.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jokhang"
+  },
+  "Fanjingshan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%E6%A2%B5%E6%B7%A8%E5%B1%B1%E7%B4%85%E9%9B%B2%E9%87%91%E9%A0%82%EF%BC%88%E6%96%B0%E9%87%91%E9%A0%82%EF%BC%89.jpg",
+    "point": [
+      27.89555556,
+      108.68
+    ],
+    "author": "Mande5255881",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E6%A2%B5%E6%B7%A8%E5%B1%B1%E7%B4%85%E9%9B%B2%E9%87%91%E9%A0%82%EF%BC%88%E6%96%B0%E9%87%91%E9%A0%82%EF%BC%89.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fanjingshan"
+  },
+  "Shaolin Temple": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Shaolin_Temple_%2810199450903%29.jpg/960px-Shaolin_Temple_%2810199450903%29.jpg",
+    "point": [
+      34.508141,
+      112.935396
+    ],
+    "author": "Gary Todd from Xinzheng, China",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shaolin_Temple_(10199450903).jpg",
+    "article": "https://en.wikipedia.org/wiki/Shaolin_Monastery"
+  },
+  "Longji Rice Terraces": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/LongshengRiceTerrace.jpg/960px-LongshengRiceTerrace.jpg",
+    "point": [
+      25.75,
+      110.13333333
+    ],
+    "author": "severin.stalder",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:LongshengRiceTerrace.jpg",
+    "article": "https://en.wikipedia.org/wiki/Longsheng_Rice_Terraces"
+  },
+  "Zhangye Danxia": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Zhangye_National_Geopark_5.jpg/960px-Zhangye_National_Geopark_5.jpg",
+    "point": [
+      38.91555,
+      100.1332
+    ],
+    "author": "H2v5o68z",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Zhangye_National_Geopark_5.jpg",
+    "article": "https://en.wikipedia.org/wiki/Zhangye_National_Geopark"
+  },
+  "Shanhaiguan Pass": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Old_Dragon%27s_Head_of_Great_Wall.jpg/960px-Old_Dragon%27s_Head_of_Great_Wall.jpg",
+    "point": [
+      40.00944444,
+      119.75416667
+    ],
+    "author": "Prince Roy",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Old_Dragon%27s_Head_of_Great_Wall.jpg",
+    "article": "https://en.wikipedia.org/wiki/Shanhai_Pass"
+  },
+  "Fenghuang Ancient Town": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Fenghuang_hunan.jpg/960px-Fenghuang_hunan.jpg",
+    "point": [
+      27.949,
+      109.604
+    ],
+    "author": "Vera &amp; Jean-Christophe",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Fenghuang_hunan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fenghuang_County"
+  },
+  "Yungang Grottoes": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/61292-Yungang-Grottoes_%2828498548881%29.jpg/960px-61292-Yungang-Grottoes_%2828498548881%29.jpg",
+    "point": [
+      40.1105,
+      113.1259
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:61292-Yungang-Grottoes_(28498548881).jpg",
+    "article": "https://en.wikipedia.org/wiki/Yungang_Grottoes"
+  },
+  "Chen Clan Ancestral Hall": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Chen_Clan_Ancestral_Hall_2025.06_02.jpg/960px-Chen_Clan_Ancestral_Hall_2025.06_02.jpg",
+    "point": [
+      23.12975833,
+      113.2405
+    ],
+    "author": "Shujianyang",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chen_Clan_Ancestral_Hall_2025.06_02.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chen_Clan_Ancestral_Hall"
+  },
+  "Wudang Mountains": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Wudang_Mountain_%2854131425234%29.jpg/960px-Wudang_Mountain_%2854131425234%29.jpg",
+    "point": [
+      32.400833,
+      111.003889
+    ],
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Wudang_Mountain_(54131425234).jpg",
+    "article": "https://en.wikipedia.org/wiki/Wudang_Mountains"
+  },
+  "Shapotou": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Shapotou.jpg/960px-Shapotou.jpg",
+    "point": [
+      37.5169,
+      105.1738
+    ],
+    "author": "Fred Feng at English Wikipedia",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shapotou.jpg",
+    "article": "https://en.wikipedia.org/wiki/Shapotou%2C_Zhongwei"
+  },
+  "Ancient Culture Street": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ancient_Culture_Street_entrance.jpg/960px-Ancient_Culture_Street_entrance.jpg",
+    "point": [
+      39.1422,
+      117.193
+    ],
+    "author": "William M Benson",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ancient_Culture_Street_entrance.jpg",
+    "article": "https://en.wikipedia.org/wiki/Guwenhua_Jie"
+  },
+  "Kamakura Great Buddha": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Templo_K%C5%8Dtoku-in%2C_Kamakura_-_2026_-_05.jpg/960px-Templo_K%C5%8Dtoku-in%2C_Kamakura_-_2026_-_05.jpg",
+    "point": [
+      35.31686,
+      139.53572
+    ],
+    "author": "ProtoplasmaKid",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Templo_K%C5%8Dtoku-in,_Kamakura_-_2026_-_05.jpg",
+    "article": "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+  },
+  "Ohori Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92_%283360365578%29.jpg/960px-%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92_%283360365578%29.jpg",
+    "point": [
+      33.58586111,
+      130.37625
+    ],
+    "author": "Tzuhsun Hsu from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92_(3360365578).jpg",
+    "article": "https://en.wikipedia.org/wiki/%C5%8Chori_Park"
+  },
+  "Thiên Mụ Pagoda": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/ThienMuPagoda.jpg/960px-ThienMuPagoda.jpg",
+    "point": [
+      16.453599,
+      107.544812
+    ],
+    "author": "Lưu Ly",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:ThienMuPagoda.jpg",
+    "article": "https://en.wikipedia.org/wiki/Thi%C3%AAn_M%E1%BB%A5_Temple"
+  },
+  "Chichibu Shrine": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Chichibu-jinja_haiden.jpeg/960px-Chichibu-jinja_haiden.jpeg",
+    "point": [
+      35.9975,
+      139.08416667
+    ],
+    "author": "nnh",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chichibu-jinja_haiden.jpeg",
+    "article": "https://en.wikipedia.org/wiki/Chichibu_Shrine"
+  },
+  "Citadel of the Hồ Dynasty": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Tay_Do_castle_South_gate.JPG/960px-Tay_Do_castle_South_gate.JPG",
+    "point": [
+      20.07805556,
+      105.60472222
+    ],
+    "author": "vi:Thành viên:Silviculture",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Tay_Do_castle_South_gate.JPG",
+    "article": "https://en.wikipedia.org/wiki/Citadel_of_the_H%E1%BB%93_Dynasty"
+  },
+  "Angkor Borei": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/6/63/Angkor_Borei_01.jpg",
+    "point": [
+      10.995,
+      104.97472222
+    ],
+    "author": "Stefan Fussan",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Angkor_Borei_01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Angkor_Borei_District"
+  },
+  "Yahiko Shrine": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Yahiko_shrine.JPG",
+    "point": [
+      37.70658333,
+      138.82608333
+    ],
+    "author": "ja:利用者:けんち",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Yahiko_shrine.JPG",
+    "article": "https://en.wikipedia.org/wiki/Yahiko_Shrine"
+  },
+  "Mount Aso": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg/960px-20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg",
+    "point": [
+      32.88444444,
+      131.10388889
+    ],
+    "author": "Sonata / Sonata at ja.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mount_Aso"
+  },
+  "Sengan-en": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Sengan-en2.jpg/960px-Sengan-en2.jpg",
+    "point": [
+      31.61833333,
+      130.57944444
+    ],
+    "author": "STA3816",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sengan-en2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sengan-en"
+  },
+  "Kegon Falls": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Lake_chuzenji_and_kegon_waterfall.jpg/960px-Lake_chuzenji_and_kegon_waterfall.jpg",
+    "point": [
+      36.73805556,
+      139.5025
+    ],
+    "author": "Uraomote yamaneko",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Lake_chuzenji_and_kegon_waterfall.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kegon_Falls"
+  },
+  "Gokayama": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/%E4%BA%94%E7%AE%87%E5%B1%B1%E7%9B%B8%E5%80%89%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD02.jpg/960px-%E4%BA%94%E7%AE%87%E5%B1%B1%E7%9B%B8%E5%80%89%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD02.jpg",
+    "point": [
+      36.42555556,
+      136.93572222
+    ],
+    "author": "Minque at Japanese Wikipedia",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E4%BA%94%E7%AE%87%E5%B1%B1%E7%9B%B8%E5%80%89%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD02.jpg",
+    "article": "https://en.wikipedia.org/wiki/Gokayama"
+  },
+  "Nagasaki Peace Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Nagasaki_%284696131594%29.jpg/960px-Nagasaki_%284696131594%29.jpg",
+    "point": [
+      32.7757,
+      129.8632
+    ],
+    "author": "jimmyweee",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nagasaki_(4696131594).jpg",
+    "article": "https://en.wikipedia.org/wiki/Nagasaki_Peace_Park"
+  },
+  "Aoshima Shrine": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Aoshima_Shrine.jpg/960px-Aoshima_Shrine.jpg",
+    "point": [
+      31.80472222,
+      131.47472222
+    ],
+    "author": "JKT-c",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Aoshima_Shrine.jpg",
+    "article": "https://en.wikipedia.org/wiki/Aoshima_Shrine"
+  },
+  "Erawan Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Erawan_museum-001.jpg/960px-Erawan_museum-001.jpg",
+    "point": [
+      13.62833333,
+      100.58888889
+    ],
+    "author": "Ddalbiez",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Erawan_museum-001.jpg",
+    "article": "https://en.wikipedia.org/wiki/Erawan_Museum"
+  },
+  "Todai-ji": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/T%C5%8Ddai-ji_Kon-d%C5%8D.jpg/960px-T%C5%8Ddai-ji_Kon-d%C5%8D.jpg",
+    "point": [
+      34.68916667,
+      135.83972222
+    ],
+    "author": "Wiiii",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Kon-d%C5%8D.jpg",
+    "article": "https://en.wikipedia.org/wiki/T%C5%8Ddai-ji"
+  },
+  "Nachi Falls": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Kumano_Kodo_World_heritage_Nachi-no-taki_%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93_%E9%82%A3%E6%99%BA%E5%A4%A7%E6%BB%9D10.JPG/960px-Kumano_Kodo_World_heritage_Nachi-no-taki_%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93_%E9%82%A3%E6%99%BA%E5%A4%A7%E6%BB%9D10.JPG",
+    "point": [
+      33.672,
+      135.891
+    ],
+    "author": "Nekosuki",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kumano_Kodo_World_heritage_Nachi-no-taki_%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93_%E9%82%A3%E6%99%BA%E5%A4%A7%E6%BB%9D10.JPG",
+    "article": "https://en.wikipedia.org/wiki/Nachi_Falls"
+  },
+  "Tomioka Silk Mill": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg/960px-%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg",
+    "point": [
+      36.25527778,
+      138.88777778
+    ],
+    "author": "yellow bird woodstock from JAPAN",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tomioka_Silk_Mill"
+  },
+  "Lake Tazawa": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg/960px-Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg",
+    "point": [
+      39.725,
+      140.66138889
+    ],
+    "author": "(Tea-making tea) 掬茶",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Tazawa"
+  },
+  "Ouchi-juku": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ouchijuku_2006-11-12.jpg/960px-Ouchijuku_2006-11-12.jpg",
+    "point": [
+      37.33362,
+      139.86082
+    ],
+    "author": "No machine-readable author provided. Geomr~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ouchijuku_2006-11-12.jpg",
+    "article": "https://en.wikipedia.org/wiki/%C5%8Cuchi-juku"
+  },
+  "Măng Đen": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Pa_S%C4%A9_Waterfall%2C_Mang_Den_Vietnam.jpg/960px-Pa_S%C4%A9_Waterfall%2C_Mang_Den_Vietnam.jpg",
+    "point": [
+      14.60027778,
+      108.29083333
+    ],
+    "author": "Weendang",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Pa_S%C4%A9_Waterfall,_Mang_Den_Vietnam.jpg",
+    "article": "https://en.wikipedia.org/wiki/M%C4%83ng_%C4%90en"
+  },
+  "Toba Aquarium": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Toba_20220702113532_%2852280231025%29.jpg/960px-Toba_20220702113532_%2852280231025%29.jpg",
+    "point": [
+      34.48166667,
+      136.84583333
+    ],
+    "author": "inunami",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Toba_20220702113532_(52280231025).jpg",
+    "article": "https://en.wikipedia.org/wiki/Toba_Aquarium"
+  },
+  "Yên Tử": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/N%C3%BAi_Y%C3%AAn_T%E1%BB%AD.jpg/960px-N%C3%BAi_Y%C3%AAn_T%E1%BB%AD.jpg",
+    "point": [
+      21.1617,
+      106.7171
+    ],
+    "author": "Thang Nguyen from Nottingham, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:N%C3%BAi_Y%C3%AAn_T%E1%BB%AD.jpg",
+    "article": "https://en.wikipedia.org/wiki/Y%C3%AAn_T%E1%BB%AD_Mountain"
+  },
+  "Fukui Prefectural Dinosaur Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Tyrannosaurus_at_the_Fukui_Prefectural_Dinosaur_Museum.jpg/960px-Tyrannosaurus_at_the_Fukui_Prefectural_Dinosaur_Museum.jpg",
+    "point": [
+      36.082909,
+      136.506666
+    ],
+    "author": "DannyWithLove",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_at_the_Fukui_Prefectural_Dinosaur_Museum.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fukui_Prefectural_Dinosaur_Museum"
+  },
+  "Arita Porcelain Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Zwinger_Palace_%28Arita_Porcelain_Park%29.jpg/960px-Zwinger_Palace_%28Arita_Porcelain_Park%29.jpg",
+    "point": [
+      33.165792,
+      129.908266
+    ],
+    "author": "mahlervv",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Zwinger_Palace_(Arita_Porcelain_Park).jpg",
+    "article": "https://en.wikipedia.org/wiki/Arita_Porcelain_Park"
+  },
+  "Nong Nooch Tropical Garden": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Nong_Noogh_Garden%281%29.jpg/960px-Nong_Noogh_Garden%281%29.jpg",
+    "point": [
+      12.76472222,
+      100.93583333
+    ],
+    "author": "Kimmam at English Wikipedia",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nong_Noogh_Garden(1).jpg",
+    "article": "https://en.wikipedia.org/wiki/Nong_Nooch_Tropical_Garden"
+  },
+  "Ko Tao": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg",
+    "point": [
+      10.09,
+      99.83805556
+    ],
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ban_Mae_Haad_Ko_Tao.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Tao"
+  },
+  "Ban Chiang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Ban_Chiang_Museum_Excavation.JPG/960px-Ban_Chiang_Museum_Excavation.JPG",
+    "point": [
+      17.4069,
+      103.2414
+    ],
+    "author": "Kiwiodysee",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ban_Chiang_Museum_Excavation.JPG",
+    "article": "https://en.wikipedia.org/wiki/Ban_Chiang"
+  },
+  "Khao Yai National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Haew_Suwat_Waterfall_Khao-Yai02.jpg/960px-Haew_Suwat_Waterfall_Khao-Yai02.jpg",
+    "point": [
+      14.35,
+      101.44
+    ],
+    "author": "Nawit science",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Haew_Suwat_Waterfall_Khao-Yai02.jpg",
+    "article": "https://en.wikipedia.org/wiki/Khao_Yai_National_Park"
+  },
+  "Sam Phan Bok": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/The_Living_Stone_of_Isan.jpg/960px-The_Living_Stone_of_Isan.jpg",
+    "point": [
+      15.474275,
+      105.23596944
+    ],
+    "author": "Iamnexstep",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:The_Living_Stone_of_Isan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sam_Phan_Bok"
+  },
+  "Phnom Sampeau": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/01_View_FromPhnom_Sampeau-NgnL-07247.jpg/960px-01_View_FromPhnom_Sampeau-NgnL-07247.jpg",
+    "point": [
+      13.02083333,
+      103.09777778
+    ],
+    "author": "No(0)GoodNamesLeft",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:01_View_FromPhnom_Sampeau-NgnL-07247.jpg",
+    "article": "https://en.wikipedia.org/wiki/Killing_caves_of_Phnom_Sampeau"
+  },
+  "Keo Pagoda": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Chuakeothaibinh.jpg/960px-Chuakeothaibinh.jpg",
+    "point": [
+      20.36055556,
+      106.29722222
+    ],
+    "author": "Casablanca1911",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chuakeothaibinh.jpg",
+    "article": "https://en.wikipedia.org/wiki/Keo_Temple"
+  },
+  "Sanam Chandra Palace": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Chali_Mongkol_Asana.jpg/960px-Chali_Mongkol_Asana.jpg",
+    "point": [
+      13.81944444,
+      100.04527778
+    ],
+    "author": "ScorpianPK",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chali_Mongkol_Asana.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sanam_Chandra_Palace"
+  },
+  "Phu Wiang Dinosaur Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Museum_Dinosaur_KK.jpg/960px-Museum_Dinosaur_KK.jpg",
+    "point": [
+      16.67833333,
+      102.26694444
+    ],
+    "author": "Wickanet",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Museum_Dinosaur_KK.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phu_Wiang_Dinosaur_Museum"
+  },
+  "Mã Pí Lèng Pass": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg/960px-Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg",
+    "point": [
+      23.24083333,
+      105.41083333
+    ],
+    "author": "Khánh Hmoong",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg",
+    "article": "https://en.wikipedia.org/wiki/M%C3%A3_P%C3%AD_L%C3%A8ng_Pass"
+  },
+  "Blue Temple": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Chiang_Rai_Blue_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99.jpg/960px-Chiang_Rai_Blue_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99.jpg",
+    "point": [
+      19.92338,
+      99.84171
+    ],
+    "author": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_Blue_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Rong_Suea_Ten"
+  },
+  "Khone Phapheng Falls": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Khone_Phapheng_Falls%2C_Si_Phan_Don%2C_Laos%2C_widest_waterfall_in_the_world.jpg/960px-Khone_Phapheng_Falls%2C_Si_Phan_Don%2C_Laos%2C_widest_waterfall_in_the_world.jpg",
+    "point": [
+      13.94805556,
+      105.94055556
+    ],
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Khone_Phapheng_Falls,_Si_Phan_Don,_Laos,_widest_waterfall_in_the_world.jpg",
+    "article": "https://en.wikipedia.org/wiki/Khone_Phapheng_Falls"
+  },
+  "Nong Han Lake": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nong_Han_near_Sakon_Nakhon%2C_Thailand.jpg",
+    "point": [
+      17.21666667,
+      104.16666667
+    ],
+    "author": "User:Mattes",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nong_Han_near_Sakon_Nakhon,_Thailand.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nong_Han_Lake"
+  },
+  "Ngườm Ngao Cave": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg/960px-%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg",
+    "point": [
+      22.84527778,
+      106.70611111
+    ],
+    "author": "Bùi Thụy Đào Nguyên",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Dm_Ngao_Cave"
+  },
+  "Ream National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Ream_National_Park_-_padoga.jpg/960px-Ream_National_Park_-_padoga.jpg",
+    "point": [
+      10.50640943,
+      103.73436445
+    ],
+    "author": "Dmitry Makeev",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ream_National_Park_-_padoga.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ream_National_Park"
+  },
+  "Chet Sao Noi Waterfall": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Waterfall_7Girls.jpg/960px-Waterfall_7Girls.jpg",
+    "point": [
+      14.72611111,
+      101.18916667
+    ],
+    "author": "Chowalit",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Waterfall_7Girls.jpg",
+    "article": "https://en.wikipedia.org/wiki/Namtok_Chet_Sao_Noi_National_Park"
+  },
+  "Ko Kradan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/KoKradanisland.jpg/960px-KoKradanisland.jpg",
+    "point": [
+      7.31,
+      99.25313889
+    ],
+    "author": "Ravitpong",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:KoKradanisland.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Kradan"
+  },
+  "Tha Chalom": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%81%E0%B8%AB%E0%B8%A5%E0%B8%A1%E0%B8%AA%E0%B8%B8%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%81%E0%B8%AB%E0%B8%A5%E0%B8%A1%E0%B8%AA%E0%B8%B8%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1.jpg",
+    "point": [
+      13.53833333,
+      100.27222222
+    ],
+    "author": "Dharmadana",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%81%E0%B8%AB%E0%B8%A5%E0%B8%A1%E0%B8%AA%E0%B8%B8%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tha_Chalom"
+  },
+  "Mo Hin Khao": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Mo_Hin_Khao_at_night_%2810673170883%29.jpg/960px-Mo_Hin_Khao_at_night_%2810673170883%29.jpg",
+    "point": [
+      16.064128,
+      101.966454
+    ],
+    "author": "Nik Cyclist from Bangkok, Thailand",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Mo_Hin_Khao_at_night_(10673170883).jpg",
+    "article": "https://en.wikipedia.org/wiki/Mo_Hin_Khao"
+  },
+  "Wat Chaiwatthanaram": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Wat_Chaiwatthanaram_by_drone.jpg/960px-Wat_Chaiwatthanaram_by_drone.jpg",
+    "point": [
+      14.34305556,
+      100.54166667
+    ],
+    "author": "Average trinmo",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_by_drone.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram"
+  },
+  "Khao Kho": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Kho_Mountain.jpg",
+    "point": [
+      16.615,
+      100.98555556
+    ],
+    "author": "User:Oatz",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kho_Mountain.jpg",
+    "article": "https://en.wikipedia.org/wiki/Khao_Kho"
+  },
+  "Khao Ok Thalu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Khao_Ok_Thalu.jpg",
+    "point": [
+      7.625,
+      100.09166667
+    ],
+    "author": "User:Oatz",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Khao_Ok_Thalu.jpg",
+    "article": "https://en.wikipedia.org/wiki/Khao_Ok_Thalu"
+  },
+  "Phae Mueang Phi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Phae_Mueang_Phi_Forest_Park2.jpg/960px-Phae_Mueang_Phi_Forest_Park2.jpg",
+    "point": [
+      18.18527778,
+      100.21055556
+    ],
+    "author": "LannaPhoto",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Phae_Mueang_Phi_Forest_Park2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phae_Mueang_Phi"
+  },
+  "Si Satchanalai Historical Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Histparksisatchanalai.png/960px-Histparksisatchanalai.png",
+    "point": [
+      17.52394444,
+      99.78652778
+    ],
+    "author": "Hdamm",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Histparksisatchanalai.png",
+    "article": "https://en.wikipedia.org/wiki/Si_Satchanalai_Historical_Park"
+  },
+  "Wat Tha Luang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%9E%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg/960px-%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%9E%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg",
+    "point": [
+      16.44,
+      100.3523
+    ],
+    "author": "Supakit prem",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%9E%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wat_Tha_Luang"
+  },
+  "Phu Kradueng": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/8/85/Phu_Kradung_Amphoe_Nam_Nao.jpg",
+    "point": [
+      16.88972222,
+      101.74527778
+    ],
+    "author": "ผู้สร้างสรรค์ผลงาน/ส่งข้อมูลเก็บในคลังข้อมูลเสรีวิกิมีเดียคอมมอนส์ - เทวประภาส มากคล้าย",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Phu_Kradung_Amphoe_Nam_Nao.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phu_Kradueng"
+  },
+  "Tarutao National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Koh_Tarutao%2C_Thailand%2C_Rocky_beach.jpg/960px-Koh_Tarutao%2C_Thailand%2C_Rocky_beach.jpg",
+    "point": [
+      6.59527778,
+      99.64472222
+    ],
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Koh_Tarutao,_Thailand,_Rocky_beach.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tarutao_National_Park"
+  },
+  "Phraya Nakhon Cave": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg/960px-01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg",
+    "point": [
+      12.1825,
+      100.01111111
+    ],
+    "author": "BerryJ",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phraya_Nakhon_Cave"
+  },
+  "Peam Krasop": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/%E1%9E%88%E1%9E%9A%E1%9E%96%E1%9E%B8%E1%9E%9B%E1%9E%BE%E1%9E%94%E1%9F%89%E1%9E%98%E1%9E%98%E1%9E%BE%E1%9E%9B%E1%9E%91%E1%9F%85%E1%9E%96%E1%9F%92%E1%9E%9A%E1%9F%83%E1%9E%80%E1%9F%84%E1%9E%84%E1%9E%80%E1%9E%B6%E1%9E%84_-_panoramio.jpg/960px-%E1%9E%88%E1%9E%9A%E1%9E%96%E1%9E%B8%E1%9E%9B%E1%9E%BE%E1%9E%94%E1%9F%89%E1%9E%98%E1%9E%98%E1%9E%BE%E1%9E%9B%E1%9E%91%E1%9F%85%E1%9E%96%E1%9F%92%E1%9E%9A%E1%9F%83%E1%9E%80%E1%9F%84%E1%9E%84%E1%9E%80%E1%9E%B6%E1%9E%84_-_panoramio.jpg",
+    "point": [
+      11.5086,
+      103.0973
+    ],
+    "author": "Vanna 0885599228",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E1%9E%88%E1%9E%9A%E1%9E%96%E1%9E%B8%E1%9E%9B%E1%9E%BE%E1%9E%94%E1%9F%89%E1%9E%98%E1%9E%98%E1%9E%BE%E1%9E%9B%E1%9E%91%E1%9F%85%E1%9E%96%E1%9F%92%E1%9E%9A%E1%9F%83%E1%9E%80%E1%9F%84%E1%9E%84%E1%9E%80%E1%9E%B6%E1%9E%84_-_panoramio.jpg",
+    "article": "https://en.wikipedia.org/wiki/Peam_Krasop_Wildlife_Sanctuary"
+  },
+  "Ko Phayam": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Thailand_-_Koh_Phayam_%2824873552885%29.jpg/960px-Thailand_-_Koh_Phayam_%2824873552885%29.jpg",
+    "point": [
+      9.73333333,
+      98.4
+    ],
+    "author": "Visions of Domino",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Thailand_-_Koh_Phayam_(24873552885).jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Phayam"
+  },
+  "Bhumibol Dam": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Bhumibol_dam_front.jpg/960px-Bhumibol_dam_front.jpg",
+    "point": [
+      17.2425,
+      98.97222222
+    ],
+    "author": "Love Krittaya",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bhumibol_dam_front.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bhumibol_Dam"
+  },
+  "Wat Si Khom Kham": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B9%82%E0%B8%84%E0%B8%A1%E0%B8%84%E0%B8%B3%282%29.JPG/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B9%82%E0%B8%84%E0%B8%A1%E0%B8%84%E0%B8%B3%282%29.JPG",
+    "point": [
+      19.17666667,
+      99.88972222
+    ],
+    "author": "Sarawut VRW",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B9%82%E0%B8%84%E0%B8%A1%E0%B8%84%E0%B8%B3(2).JPG",
+    "article": "https://en.wikipedia.org/wiki/Wat_Si_Khom_Kham"
+  },
+  "Phnom Santuk": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Cliff_view_phnom_santuk_05032011133.jpg/960px-Cliff_view_phnom_santuk_05032011133.jpg",
+    "point": [
+      12.63333333,
+      105
+    ],
+    "author": "Dtfman",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Cliff_view_phnom_santuk_05032011133.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phnom_Santuk"
+  },
+  "Chao Phraya Dam": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Chao_Phrayah_Dam-2-2024-12-17.jpg/960px-Chao_Phrayah_Dam-2-2024-12-17.jpg",
+    "point": [
+      15.15805556,
+      100.18
+    ],
+    "author": "Kim Ludvigsen",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Chao_Phrayah_Dam-2-2024-12-17.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chao_Phraya_Dam"
+  },
+  "Nam Ngum Reservoir": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Nam_Ngum_1_Dam.JPG/960px-Nam_Ngum_1_Dam.JPG",
+    "point": [
+      18.53083333,
+      102.5475
+    ],
+    "author": "Chaoborus",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nam_Ngum_1_Dam.JPG",
+    "article": "https://en.wikipedia.org/wiki/Nam_Ngum_Dam"
+  },
+  "Similan Islands": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Similan_islands.png",
+    "point": [
+      8.6525,
+      97.64083333
+    ],
+    "author": "Emha",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Similan_islands.png",
+    "article": "https://en.wikipedia.org/wiki/Similan_Islands"
+  },
+  "Luang Namtha Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Luang_Namtha_Museum_July_2021.jpg/960px-Luang_Namtha_Museum_July_2021.jpg",
+    "point": [
+      21.005786,
+      101.408186
+    ],
+    "author": "Siam2019",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Luang_Namtha_Museum_July_2021.jpg",
+    "article": "https://en.wikipedia.org/wiki/Luang_Namtha_Museum"
+  },
+  "Norbulingka": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Norbulingka_on_a_sunny_day.jpg/960px-Norbulingka_on_a_sunny_day.jpg",
+    "point": [
+      29.65388889,
+      91.09166667
+    ],
+    "author": "travel oriented",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Norbulingka_on_a_sunny_day.jpg",
+    "article": "https://en.wikipedia.org/wiki/Norbulingka"
+  },
+  "Giant Wild Goose Pagoda": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Giant_Wild_Goose_Pagoda.jpg/960px-Giant_Wild_Goose_Pagoda.jpg",
+    "point": [
+      34.219842,
+      108.959354
+    ],
+    "author": "Alex Kwok",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda.jpg",
+    "article": "https://en.wikipedia.org/wiki/Giant_Wild_Goose_Pagoda"
+  },
+  "Yinxu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Exterior%2C_Yinxu_Museum_20241002-B.jpg/960px-Exterior%2C_Yinxu_Museum_20241002-B.jpg",
+    "point": [
+      36.1225,
+      114.3186
+    ],
+    "author": "Tim Wu",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Exterior,_Yinxu_Museum_20241002-B.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yinxu"
+  },
+  "Jiayuguan Pass": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Jiayu_Guan_2014.01.01_11-03-14.jpg/960px-Jiayu_Guan_2014.01.01_11-03-14.jpg",
+    "point": [
+      39.80138889,
+      98.21583333
+    ],
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Jiayu_Guan_2014.01.01_11-03-14.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jiayu_Pass"
+  },
+  "Mount Wutai": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Mount_Wutai.JPG/960px-Mount_Wutai.JPG",
+    "point": [
+      39.07916667,
+      113.56472222
+    ],
+    "author": "Zcm11",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Mount_Wutai.JPG",
+    "article": "https://en.wikipedia.org/wiki/Mount_Wutai"
+  },
+  "Kaiping Diaolou": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Jinjiangli_0004.jpg/960px-Jinjiangli_0004.jpg",
+    "point": [
+      22.28555556,
+      112.56583333
+    ],
+    "author": "Stefan Fussan",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Jinjiangli_0004.jpg",
+    "article": "https://en.wikipedia.org/wiki/Diaolou"
+  },
+  "Hubei Provincial Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Hubei_Provincial_Museum.JPG/960px-Hubei_Provincial_Museum.JPG",
+    "point": [
+      30.56388889,
+      114.35888889
+    ],
+    "author": "No machine-readable author provided. 风之清扬 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Hubei_Provincial_Museum.JPG",
+    "article": "https://en.wikipedia.org/wiki/Hubei_Provincial_Museum"
+  },
+  "Kumbum Monastery": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Kumbum_Monastery_in_Amdo.jpg",
+    "point": [
+      36.48143889,
+      101.59919167
+    ],
+    "author": "Andreas Gruschke",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kumbum_Monastery_in_Amdo.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kumbum_Monastery"
+  },
+  "Lingyin Temple": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Lingyin_Temple%2C_Hangzhou_20161003.jpg/960px-Lingyin_Temple%2C_Hangzhou_20161003.jpg",
+    "point": [
+      30.24277778,
+      120.09666667
+    ],
+    "author": "Tyg728",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Lingyin_Temple,_Hangzhou_20161003.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lingyin_Temple"
+  },
+  "Tianjin Eye": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/%E5%A4%A9%E6%B4%A5%E4%B9%8B%E7%9C%BC%E5%8C%971.jpg/960px-%E5%A4%A9%E6%B4%A5%E4%B9%8B%E7%9C%BC%E5%8C%971.jpg",
+    "point": [
+      39.1533636,
+      117.1802616
+    ],
+    "author": "KangTyngrwey",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E4%B9%8B%E7%9C%BC%E5%8C%971.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tianjin_Eye"
+  },
+  "Mỹ Sơn Sanctuary": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg/960px-2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg",
+    "point": [
+      15.76666667,
+      108.11666667
+    ],
+    "author": "Chainwit.",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:2024_-_M%E1%BB%B9_S%C6%A1n_Group_B,_C_and_D_-_img_23.jpg",
+    "article": "https://en.wikipedia.org/wiki/M%E1%BB%B9_S%C6%A1n_Sanctuary"
+  },
+  "Yakushima": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Yakushima.jpg/960px-Yakushima.jpg",
+    "point": [
+      30.34388889,
+      130.52388889
+    ],
+    "author": "NASA",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Yakushima.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yakushima"
+  },
+  "Bái Đính Pagoda": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg/960px-M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg",
+    "point": [
+      20.27694444,
+      105.86277778
+    ],
+    "author": "VŨ HÙNG",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg",
+    "article": "https://en.wikipedia.org/wiki/B%C3%A1i_%C4%90%C3%ADnh_Pagoda"
+  },
+  "Dejima": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Plattegrond_van_Deshima.jpg/960px-Plattegrond_van_Deshima.jpg",
+    "point": [
+      32.74352,
+      129.87302
+    ],
+    "author": "Isaac Titsingh",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Plattegrond_van_Deshima.jpg",
+    "article": "https://en.wikipedia.org/wiki/Dejima"
+  },
+  "Kamikochi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Kamikochi_-_Kamikochi6538.jpg/960px-Kamikochi_-_Kamikochi6538.jpg",
+    "point": [
+      36.246968,
+      137.633333
+    ],
+    "author": "lumoplank",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kamikochi_-_Kamikochi6538.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kamik%C5%8Dchi"
+  },
+  "Hirosaki Castle": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Hirosaki-castle_Aomori_with_Sakura_blossoms.jpg/960px-Hirosaki-castle_Aomori_with_Sakura_blossoms.jpg",
+    "point": [
+      40.60694444,
+      140.46444444
+    ],
+    "author": "Si-take. at Japanese Wikipedia(しいたけ)",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:Hirosaki-castle_Aomori_with_Sakura_blossoms.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hirosaki_Castle"
+  },
+  "Ko Lan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Koh_Larn_Island_from_the_Bird_and_Bees_resort_by_Don_Ramey_Logan.jpg/960px-Koh_Larn_Island_from_the_Bird_and_Bees_resort_by_Don_Ramey_Logan.jpg",
+    "point": [
+      12.91583333,
+      100.7775
+    ],
+    "author": "Don Ramey Logan",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Koh_Larn_Island_from_the_Bird_and_Bees_resort_by_Don_Ramey_Logan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ko_Lan"
+  },
+  "Khao Sok National Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg",
+    "point": [
+      8.93666667,
+      98.53027778
+    ],
+    "author": "BerryJ",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:1022_KhaoSokNationalPark_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Khao_Sok_National_Park"
+  },
+  "Baan Dam Museum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Muzeum_Baan_Dam%2C_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai%2C_Tajlandia.jpg/960px-Muzeum_Baan_Dam%2C_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai%2C_Tajlandia.jpg",
+    "point": [
+      19.9921,
+      99.8607
+    ],
+    "author": "Szwendam się",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Muzeum_Baan_Dam,_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai,_Tajlandia.jpg",
+    "article": "https://en.wikipedia.org/wiki/Baandam_Museum"
+  },
+  "Mount Emei": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg/960px-%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg",
+    "point": [
+      29.51972222,
+      103.3325
+    ],
+    "author": "George N",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mount_Emei"
+  },
+  "Tiger Leaping Gorge": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/%E8%99%8E%E8%B7%B3%E5%B3%A1.JPG/960px-%E8%99%8E%E8%B7%B3%E5%B3%A1.JPG",
+    "point": [
+      27.23,
+      100.14
+    ],
+    "author": "Gisling",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E8%99%8E%E8%B7%B3%E5%B3%A1.JPG",
+    "article": "https://en.wikipedia.org/wiki/Tiger_Leaping_Gorge"
+  },
+  "Shenzhen Bay Park": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Shenzhen_Bay_Park_-_2019-12-09_-_2.jpg/960px-Shenzhen_Bay_Park_-_2019-12-09_-_2.jpg",
+    "point": [
+      22.5245,
+      113.9881
+    ],
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shenzhen_Bay_Park_-_2019-12-09_-_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Shenzhen_Bay_Park"
+  },
+  "Xitang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/1_xitang_zhejiang_2023.jpg/960px-1_xitang_zhejiang_2023.jpg",
+    "point": [
+      30.94722222,
+      120.88888889
+    ],
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:1_xitang_zhejiang_2023.jpg",
+    "article": "https://en.wikipedia.org/wiki/Xitang"
+  },
+  "Horyu-ji": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Horyu-ji11s3200.jpg/960px-Horyu-ji11s3200.jpg",
+    "point": [
+      34.6144,
+      135.7342
+    ],
+    "author": "663highland",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Horyu-ji11s3200.jpg",
+    "article": "https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji"
+  },
+  "region/Inner Mongolia": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/%E6%88%90%E5%90%89%E6%80%9D%E6%B1%97%E9%99%B52021.jpg/960px-%E6%88%90%E5%90%89%E6%80%9D%E6%B1%97%E9%99%B52021.jpg",
+    "author": "ScareCriterion12",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E5%90%89%E6%80%9D%E6%B1%97%E9%99%B52021.jpg",
+    "article": "https://en.wikipedia.org/wiki/Inner_Mongolia"
+  },
+  "region/Liaoning": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Xinghai_Square_.jpg/960px-Xinghai_Square_.jpg",
+    "author": "HSJ233",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Xinghai_Square_.jpg",
+    "article": "https://en.wikipedia.org/wiki/Liaoning"
+  },
+  "region/Jilin": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Changbaishan_Tianchi_from_western_rim.jpg/960px-Changbaishan_Tianchi_from_western_rim.jpg",
+    "author": "Dcpeets",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Changbaishan_Tianchi_from_western_rim.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jilin"
+  },
+  "region/Jiangsu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Nanjing_CBD_from_City_Wall.jpg/960px-Nanjing_CBD_from_City_Wall.jpg",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nanjing_CBD_from_City_Wall.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jiangsu"
+  },
+  "region/Chongqing": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/September_2025_in_Chongqing_05.jpg/960px-September_2025_in_Chongqing_05.jpg",
+    "author": "Renek78",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "credit": "https://commons.wikimedia.org/wiki/File:September_2025_in_Chongqing_05.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chongqing"
+  },
+  "region/Heilongjiang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Sifengshan_Reservoir_and_temple_of_Dragon_King%2C_Oct_2020.jpg/960px-Sifengshan_Reservoir_and_temple_of_Dragon_King%2C_Oct_2020.jpg",
+    "author": "颜邯",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sifengshan_Reservoir_and_temple_of_Dragon_King,_Oct_2020.jpg",
+    "article": "https://en.wikipedia.org/wiki/Heilongjiang"
+  },
+  "region/Fujian": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/China_Wuyishan_River_View.jpg/960px-China_Wuyishan_River_View.jpg",
+    "author": "Lennartbj",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:China_Wuyishan_River_View.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fujian"
+  },
+  "region/Hiroshima": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Peace_Memorial_Park_and_Cenotaph%2C_Hiroshima%2C_South_view_20190417_1.jpg/960px-Peace_Memorial_Park_and_Cenotaph%2C_Hiroshima%2C_South_view_20190417_1.jpg",
+    "author": "DXR",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Peace_Memorial_Park_and_Cenotaph,_Hiroshima,_South_view_20190417_1.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hiroshima_Prefecture"
+  },
+  "region/Chiba": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Sunrise_in_Inubosaki_%289027196940%29.jpg/960px-Sunrise_in_Inubosaki_%289027196940%29.jpg",
+    "author": "Takashi Hososhima from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Inubosaki_(9027196940).jpg",
+    "article": "https://en.wikipedia.org/wiki/Chiba_Prefecture"
+  },
+  "region/Nghệ An Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/B%C3%A3i_bi%E1%BB%83n_C%E1%BB%ADa_L%C3%B2..jpg/960px-B%C3%A3i_bi%E1%BB%83n_C%E1%BB%ADa_L%C3%B2..jpg",
+    "author": "Bùi Thụy Đào Nguyên",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:B%C3%A3i_bi%E1%BB%83n_C%E1%BB%ADa_L%C3%B2..jpg",
+    "article": "https://en.wikipedia.org/wiki/Ngh%E1%BB%87_An_province"
+  },
+  "region/Okayama": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Christmas_tree_lighting_%286471182605%29.jpg/960px-Christmas_tree_lighting_%286471182605%29.jpg",
+    "author": "Takuma Kimura",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Christmas_tree_lighting_(6471182605).jpg",
+    "article": "https://en.wikipedia.org/wiki/Okayama_Prefecture"
+  },
+  "region/Khanh Hoa": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/PonNagarChamTowers.jpg/960px-PonNagarChamTowers.jpg",
+    "author": "wileypics",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:PonNagarChamTowers.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kh%C3%A1nh_H%C3%B2a_province"
+  },
+  "region/Gia Lai": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Ho_T%27Nung_%282%29.jpg/960px-Ho_T%27Nung_%282%29.jpg",
+    "author": "Phó Nháy (talk)",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Ho_T%27Nung_(2).jpg",
+    "article": "https://en.wikipedia.org/wiki/Gia_Lai_province"
+  },
+  "region/Dak Lak": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Muidienvaobinhminh.jpg/960px-Muidienvaobinhminh.jpg",
+    "author": "Lê Nguyễn Nhật Long",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Muidienvaobinhminh.jpg",
+    "article": "https://en.wikipedia.org/wiki/%C4%90%E1%BA%AFk_L%E1%BA%AFk_province"
+  },
+  "region/Kagawa": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg/960px-JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg",
+    "author": "Kanchi1979",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kagawa_Prefecture"
+  },
+  "region/Phu Tho": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/%C4%90%E1%BB%81n_H%C3%B9ng.JPG/960px-%C4%90%E1%BB%81n_H%C3%B9ng.JPG",
+    "author": "Hoangvantoanajc",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%81n_H%C3%B9ng.JPG",
+    "article": "https://en.wikipedia.org/wiki/Ph%C3%BA_Th%E1%BB%8D_province"
+  },
+  "region/Kochi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Shimanto_River_And_Iwama_Bridge_1.jpg/960px-Shimanto_River_And_Iwama_Bridge_1.jpg",
+    "author": "京浜にけ",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Shimanto_River_And_Iwama_Bridge_1.jpg",
+    "article": "https://en.wikipedia.org/wiki/K%C5%8Dchi_Prefecture"
+  },
+  "region/Okinawa": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Naha_Okinawa_Japan_Shuri-Castle-01.jpg/960px-Naha_Okinawa_Japan_Shuri-Castle-01.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Naha_Okinawa_Japan_Shuri-Castle-01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Okinawa_Prefecture"
+  },
+  "region/Iwate": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Cherry_tree_and_Mount_Iwate.jpg/960px-Cherry_tree_and_Mount_Iwate.jpg",
+    "author": "掬茶",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Cherry_tree_and_Mount_Iwate.jpg",
+    "article": "https://en.wikipedia.org/wiki/Iwate_Prefecture"
+  },
+  "region/Tokushima": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Naruto_whirlpools_20170609-2.jpg/960px-Naruto_whirlpools_20170609-2.jpg",
+    "author": "Suicasmo",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Naruto_whirlpools_20170609-2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tokushima_Prefecture"
+  },
+  "region/Hà Tĩnh Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Thiencambeach.jpg/960px-Thiencambeach.jpg",
+    "author": "Khoitran1957",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Thiencambeach.jpg",
+    "article": "https://en.wikipedia.org/wiki/H%C3%A0_T%C4%A9nh_province"
+  },
+  "region/Lam Dong": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Da_Lat%2C_view_to_Xuan_Huong_lake_2.jpg",
+    "author": "lionlyonne",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Da_Lat,_view_to_Xuan_Huong_lake_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/L%C3%A2m_%C4%90%E1%BB%93ng_province"
+  },
+  "region/Yamagata": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg/960px-Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
+    "author": "さかおり",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yamagata_Prefecture"
+  },
+  "region/Shimane": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Izumo-Taisha_Haiden.jpg/960px-Izumo-Taisha_Haiden.jpg",
+    "author": "MaedaAkihiko",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Izumo-Taisha_Haiden.jpg",
+    "article": "https://en.wikipedia.org/wiki/Shimane_Prefecture"
+  },
+  "region/Lạng Sơn Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/M%E1%BA%ABu_S%C6%A1n.jpg/960px-M%E1%BA%ABu_S%C6%A1n.jpg",
+    "author": "Minh Chu",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:M%E1%BA%ABu_S%C6%A1n.jpg",
+    "article": "https://en.wikipedia.org/wiki/L%E1%BA%A1ng_S%C6%A1n_province"
+  },
+  "region/Quang Tri": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Th%C3%A0nh_c%E1%BB%95_Qu%E1%BA%A3ng_Tr%E1%BB%8B_Foto.jpg/960px-Th%C3%A0nh_c%E1%BB%95_Qu%E1%BA%A3ng_Tr%E1%BB%8B_Foto.jpg",
+    "author": "Bùi Thụy Đào Nguyên",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Th%C3%A0nh_c%E1%BB%95_Qu%E1%BA%A3ng_Tr%E1%BB%8B_Foto.jpg",
+    "article": "https://en.wikipedia.org/wiki/Qu%E1%BA%A3ng_Tr%E1%BB%8B_province"
+  },
+  "region/Vinh Long": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Trung_t%C3%A2m_H%C3%A0nh_ch%C3%ADnh_t%E1%BB%89nh_V%C4%A9nh_Long.jpg/960px-Trung_t%C3%A2m_H%C3%A0nh_ch%C3%ADnh_t%E1%BB%89nh_V%C4%A9nh_Long.jpg",
+    "author": "ZuckPham",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Trung_t%C3%A2m_H%C3%A0nh_ch%C3%ADnh_t%E1%BB%89nh_V%C4%A9nh_Long.jpg",
+    "article": "https://en.wikipedia.org/wiki/V%C4%A9nh_Long_province"
+  },
+  "region/Lao Cai": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0b/C%C3%A1p-treo-fan-12.jpg",
+    "author": "Viwikipediaorg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:C%C3%A1p-treo-fan-12.jpg",
+    "article": "https://en.wikipedia.org/wiki/L%C3%A0o_Cai_province"
+  },
+  "region/Savannakhet Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/RestoSavannakhet.JPG/960px-RestoSavannakhet.JPG",
+    "author": "Chaoborus",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:RestoSavannakhet.JPG",
+    "article": "https://en.wikipedia.org/wiki/Savannakhet_province"
+  },
+  "region/Sơn La Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/S%C6%A1n_La_Province.JPG/960px-S%C6%A1n_La_Province.JPG",
+    "author": "[Tycho], http://shansov.net",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:S%C6%A1n_La_Province.JPG",
+    "article": "https://en.wikipedia.org/wiki/S%C6%A1n_La_province"
+  },
+  "region/Chanthaburi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%99%E0%B8%B2%E0%B8%87%E0%B8%9E%E0%B8%8D%E0%B8%B2_%E0%B8%88.%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5.jpg/960px-%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%99%E0%B8%B2%E0%B8%87%E0%B8%9E%E0%B8%8D%E0%B8%B2_%E0%B8%88.%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5.jpg",
+    "author": "Krit prechachart",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%99%E0%B8%B2%E0%B8%87%E0%B8%9E%E0%B8%8D%E0%B8%B2_%E0%B8%88.%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chanthaburi_province"
+  },
+  "region/Yala": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/%E0%B8%9A%E0%B8%B6%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%83%E0%B8%AA_%E0%B8%95%E0%B8%B0%E0%B9%82%E0%B8%A5%E0%B9%8A%E0%B8%B0%E0%B8%AB%E0%B8%B0%E0%B8%A5%E0%B8%AD_-_panoramio.jpg/960px-%E0%B8%9A%E0%B8%B6%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%83%E0%B8%AA_%E0%B8%95%E0%B8%B0%E0%B9%82%E0%B8%A5%E0%B9%8A%E0%B8%B0%E0%B8%AB%E0%B8%B0%E0%B8%A5%E0%B8%AD_-_panoramio.jpg",
+    "author": "กิตติ เลขะกุล",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%9A%E0%B8%B6%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%83%E0%B8%AA_%E0%B8%95%E0%B8%B0%E0%B9%82%E0%B8%A5%E0%B9%8A%E0%B8%B0%E0%B8%AB%E0%B8%B0%E0%B8%A5%E0%B8%AD_-_panoramio.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yala_province"
+  },
+  "region/Điện Biên Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/M%C6%B0%E1%BB%9Dng_Lay_skyline.jpg/960px-M%C6%B0%E1%BB%9Dng_Lay_skyline.jpg",
+    "author": "[Tycho], http://shansov.net",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:M%C6%B0%E1%BB%9Dng_Lay_skyline.jpg",
+    "article": "https://en.wikipedia.org/wiki/%C4%90i%E1%BB%87n_Bi%C3%AAn_province"
+  },
+  "region/Kampong Chhnang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Kong_Rei_Mountain_by_Sovithya_-_panoramio.jpg/960px-Kong_Rei_Mountain_by_Sovithya_-_panoramio.jpg",
+    "author": "sovithya",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kong_Rei_Mountain_by_Sovithya_-_panoramio.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kampong_Chhnang_province"
+  },
+  "region/Kanchanaburi": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%E0%B8%AA%E0%B8%B0%E0%B8%9E%E0%B8%B2%E0%B8%99%E0%B8%A1%E0%B8%AD%E0%B8%8D01.jpg/960px-%E0%B8%AA%E0%B8%B0%E0%B8%9E%E0%B8%B2%E0%B8%99%E0%B8%A1%E0%B8%AD%E0%B8%8D01.jpg",
+    "author": "Athichitra",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%AA%E0%B8%B0%E0%B8%9E%E0%B8%B2%E0%B8%99%E0%B8%A1%E0%B8%AD%E0%B8%8D01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kanchanaburi_province"
+  },
+  "region/Songkhla": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Hat_Yai%2C_Hat_Yai_District%2C_Songkhla_90110%2C_Thailand_-_panoramio_%281%29.jpg/960px-Hat_Yai%2C_Hat_Yai_District%2C_Songkhla_90110%2C_Thailand_-_panoramio_%281%29.jpg",
+    "author": "Mozhar",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Hat_Yai,_Hat_Yai_District,_Songkhla_90110,_Thailand_-_panoramio_(1).jpg",
+    "article": "https://en.wikipedia.org/wiki/Songkhla_province"
+  },
+  "region/Houaphan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Countryside_around_Sam_Neua_-_Laos02.JPG/960px-Countryside_around_Sam_Neua_-_Laos02.JPG",
+    "author": "Adam Jones Adam63",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Countryside_around_Sam_Neua_-_Laos02.JPG",
+    "article": "https://en.wikipedia.org/wiki/Houaphanh_province"
+  },
+  "region/Chumphon": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mu_Ko_Chumphon_National_Park_Chumphon_Thailand.jpg/960px-Mu_Ko_Chumphon_National_Park_Chumphon_Thailand.jpg",
+    "author": "KOSIN SUKHUM",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Chumphon_National_Park_Chumphon_Thailand.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chumphon_province"
+  },
+  "region/Suphan Buri": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/%E0%B8%94%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C_001.jpg/960px-%E0%B8%94%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C_001.jpg",
+    "author": "teeradondon",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%94%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C_001.jpg",
+    "article": "https://en.wikipedia.org/wiki/Suphan_Buri_province"
+  },
+  "region/Kandal": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Kien_svay.jpg/960px-Kien_svay.jpg",
+    "author": "Kiensvay",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kien_svay.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kandal_province"
+  },
+  "region/Maha Sarakham": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Cultural_heritage_monuments_at_Kusuntararam_Temple.jpg/960px-Cultural_heritage_monuments_at_Kusuntararam_Temple.jpg",
+    "author": "Silintrathip",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Cultural_heritage_monuments_at_Kusuntararam_Temple.jpg",
+    "article": "https://en.wikipedia.org/wiki/Maha_Sarakham_province"
+  },
+  "region/Chachoengsao": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%82%E0%B8%AA%E0%B8%98%E0%B8%A3%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B8%A7%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A33.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%82%E0%B8%AA%E0%B8%98%E0%B8%A3%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B8%A7%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A33.jpg",
+    "author": "Yakuzakorat",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%82%E0%B8%AA%E0%B8%98%E0%B8%A3%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B8%A7%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A33.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chachoengsao_province"
+  },
+  "region/Narathiwat": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%8A%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%AD%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%A3%E0%B8%B2_%28%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%A7%E0%B8%B2%E0%B8%AA%29.jpg/960px-%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%8A%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%AD%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%A3%E0%B8%B2_%28%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%A7%E0%B8%B2%E0%B8%AA%29.jpg",
+    "author": "Piyawat Chongkaichak",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%8A%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%AD%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%A3%E0%B8%B2_(%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%A7%E0%B8%B2%E0%B8%AA).jpg",
+    "article": "https://en.wikipedia.org/wiki/Narathiwat_province"
+  },
+  "region/Surin": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Monument_of_Phaya_Surin_Phakdi_Si_Narong_Changwang_-_Surin.jpg/960px-Monument_of_Phaya_Surin_Phakdi_Si_Narong_Changwang_-_Surin.jpg",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Monument_of_Phaya_Surin_Phakdi_Si_Narong_Changwang_-_Surin.jpg",
+    "article": "https://en.wikipedia.org/wiki/Surin_province"
+  },
+  "region/Lamphun": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Khun_Tan_tunnel_cave_%28%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%A1%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A3%E0%B8%96%E0%B9%84%E0%B8%9F%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B8%82%E0%B8%B8%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%99%29.jpg/960px-Khun_Tan_tunnel_cave_%28%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%A1%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A3%E0%B8%96%E0%B9%84%E0%B8%9F%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B8%82%E0%B8%B8%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%99%29.jpg",
+    "author": "Chit130512",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Khun_Tan_tunnel_cave_(%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%A1%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A3%E0%B8%96%E0%B9%84%E0%B8%9F%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B8%82%E0%B8%B8%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%99).jpg",
+    "article": "https://en.wikipedia.org/wiki/Lamphun_province"
+  },
+  "region/Lai Châu Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sunset_on_O_Quy_Ho_pass.jpg/960px-Sunset_on_O_Quy_Ho_pass.jpg",
+    "author": "Dansapa",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sunset_on_O_Quy_Ho_pass.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lai_Ch%C3%A2u_province"
+  },
+  "region/Mukdahan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/%E0%B8%A1%E0%B8%B8%E0%B8%81%E0%B8%94%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3_-_panoramio.jpg/960px-%E0%B8%A1%E0%B8%B8%E0%B8%81%E0%B8%94%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3_-_panoramio.jpg",
+    "author": "Seksan Phonsuwan",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%A1%E0%B8%B8%E0%B8%81%E0%B8%94%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3_-_panoramio.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mukdahan_province"
+  },
+  "region/Xiangkhoang": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Phonsavan_Hills.jpg/960px-Phonsavan_Hills.jpg",
+    "author": "PTD Phonsavan",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Phonsavan_Hills.jpg",
+    "article": "https://en.wikipedia.org/wiki/Xiangkhouang"
+  },
+  "region/Amnat Charoen": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/8/82/%E0%B8%AD%E0%B8%B3%E0%B8%99%E0%B8%B2%E0%B8%88%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%8D%E0%B8%9B%E0%B8%B1%E0%B8%88%E0%B8%88%E0%B8%B8%E0%B8%9A%E0%B8%B1%E0%B8%99.jpg",
+    "author": "อิศราวุธ",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:%E0%B8%AD%E0%B8%B3%E0%B8%99%E0%B8%B2%E0%B8%88%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%8D%E0%B8%9B%E0%B8%B1%E0%B8%88%E0%B8%88%E0%B8%B8%E0%B8%9A%E0%B8%B1%E0%B8%99.jpg",
+    "article": "https://en.wikipedia.org/wiki/Amnat_Charoen_province"
+  },
+  "region/Nong Bua Lamphu": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Erawan_Caves_Nongbualamphu_Thailand.jpg/960px-Erawan_Caves_Nongbualamphu_Thailand.jpg",
+    "author": "Thanongsuk harakunno",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Erawan_Caves_Nongbualamphu_Thailand.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nong_Bua_Lamphu_province"
+  },
+  "region/Prey Veng": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Fields_-_panoramio_%284%29.jpg/960px-Fields_-_panoramio_%284%29.jpg",
+    "author": "Adriaan Castermans",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Fields_-_panoramio_(4).jpg",
+    "article": "https://en.wikipedia.org/wiki/Prey_Veng_province"
+  },
+  "region/Prachin Buri": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Abhaibhubejhr_01.jpg/960px-Abhaibhubejhr_01.jpg",
+    "author": "Khunkay",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Abhaibhubejhr_01.jpg",
+    "article": "https://en.wikipedia.org/wiki/Prachinburi_province"
+  },
+  "region/Tboung Khmum": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Bridge_over_the_Mekong%2C_Kompong_Cham.jpg/960px-Bridge_over_the_Mekong%2C_Kompong_Cham.jpg",
+    "author": "Donald Macauley",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bridge_over_the_Mekong,_Kompong_Cham.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tboung_Khmum_province"
+  },
+  "region/Buriram": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Panomroong_Castle%2C_Buriram%2C_Thailand.jpg/960px-Panomroong_Castle%2C_Buriram%2C_Thailand.jpg",
+    "author": "Leelaryonkul",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Panomroong_Castle,_Buriram,_Thailand.jpg",
+    "article": "https://en.wikipedia.org/wiki/Buriram_province"
+  },
+  "region/Stung Treng": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Sopheat_Mit_%28Lbak_Khaon%29_Mekong_Cambodia_4172.jpg/960px-Sopheat_Mit_%28Lbak_Khaon%29_Mekong_Cambodia_4172.jpg",
+    "author": "Christian Pirkl",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sopheat_Mit_(Lbak_Khaon)_Mekong_Cambodia_4172.jpg",
+    "article": "https://en.wikipedia.org/wiki/Stung_Treng_province"
+  },
+  "region/Oudômxai": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/3/32/Stupa_Ody.JPG",
+    "author": "Luisah",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Stupa_Ody.JPG",
+    "article": "https://en.wikipedia.org/wiki/Oudomxay_province"
+  },
+  "region/Pathum Thani": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/D85_3734_%E0%B8%AD%E0%B8%99%E0%B8%B8%E0%B8%AA%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4_The_National_Memorial_of_Thailand_Photographed_by_Trisorn_Triboon_%2830%29.jpg/960px-D85_3734_%E0%B8%AD%E0%B8%99%E0%B8%B8%E0%B8%AA%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4_The_National_Memorial_of_Thailand_Photographed_by_Trisorn_Triboon_%2830%29.jpg",
+    "author": "Tris T7",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:D85_3734_%E0%B8%AD%E0%B8%99%E0%B8%B8%E0%B8%AA%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4_The_National_Memorial_of_Thailand_Photographed_by_Trisorn_Triboon_(30).jpg",
+    "article": "https://en.wikipedia.org/wiki/Pathum_Thani_province"
+  },
+  "region/Nakhon Nayok": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Nakhon_Nayok_-_Wat_Udom_Thani_-_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A1%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_-_%E0%B8%A0%E0%B8%B2%E0%B8%9E_02.jpg/960px-Nakhon_Nayok_-_Wat_Udom_Thani_-_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A1%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_-_%E0%B8%A0%E0%B8%B2%E0%B8%9E_02.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Nakhon_Nayok_-_Wat_Udom_Thani_-_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A1%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81_-_%E0%B8%A0%E0%B8%B2%E0%B8%9E_02.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nakhon_Nayok_province"
+  },
+  "region/Xékong": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Lawae082143a.jpg/960px-Lawae082143a.jpg",
+    "author": "Yves Picq http://veton.picq.fr",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Lawae082143a.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sekong_province"
+  },
+  "region/Sing Buri": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Bang_Rachan_monument.png/960px-Bang_Rachan_monument.png",
+    "author": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bang_Rachan_monument.png",
+    "article": "https://en.wikipedia.org/wiki/Sing_Buri_province"
+  },
+  "region/Kratie": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/20171123_Sunset_over_Mekong_Kratie_3996_DxO.jpg/960px-20171123_Sunset_over_Mekong_Kratie_3996_DxO.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:20171123_Sunset_over_Mekong_Kratie_3996_DxO.jpg",
+    "article": "https://en.wikipedia.org/wiki/Krati%C3%A9_province"
+  },
+  "region/Pailin": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/View_from_Phnom_Yat._%2C_Pailin.jpg/960px-View_from_Phnom_Yat._%2C_Pailin.jpg",
+    "author": "Dominic Stafford",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:View_from_Phnom_Yat._,_Pailin.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pailin_province"
+  },
+  "region/Ratanakiri": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/RattanakiriVillage.jpg/960px-RattanakiriVillage.jpg",
+    "author": "User:Doron",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "https://commons.wikimedia.org/wiki/File:RattanakiriVillage.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ratanakiri_province"
+  },
+  "region/Ang Thong": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Angthong_Wat_Muang_3.jpg/960px-Angthong_Wat_Muang_3.jpg",
+    "author": "Mr.Peerapong Prasutr",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Angthong_Wat_Muang_3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ang_Thong_province"
+  },
+  "region/Phôngsali": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Phongsali1.jpg/960px-Phongsali1.jpg",
+    "author": "Stefan Auth",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Phongsali1.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phongsaly_province"
+  },
+  "region/Xayaboury": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Sainyabuli_Mekong1_tango7174.jpg/960px-Sainyabuli_Mekong1_tango7174.jpg",
+    "author": "Tango7174",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sainyabuli_Mekong1_tango7174.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sainyabuli_province"
+  },
+  "region/Bueng Kan": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/What_phu_tok.JPG/960px-What_phu_tok.JPG",
+    "author": "Erwannjacquin",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:What_phu_tok.JPG",
+    "article": "https://en.wikipedia.org/wiki/Bueng_Kan_province"
+  },
+  "region/Mae Hong Son": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Kor5.jpg/960px-Kor5.jpg",
+    "author": "Korkiat Jumpa",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kor5.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mae_Hong_Son_province"
+  },
+  "region/Salavan Province": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/TaOy_boys_with_fish_traps.jpg/960px-TaOy_boys_with_fish_traps.jpg",
+    "author": "BigBrotherMouse",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:TaOy_boys_with_fish_traps.jpg",
+    "article": "https://en.wikipedia.org/wiki/Salavan_province"
+  },
+  "region/Hokkaido": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/5/54/SapporoCity_Skylines2020.jpg",
+    "point": [
+      43.06194444,
+      141.35444444
+    ],
+    "author": "Nryate",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:SapporoCity_Skylines2020.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sapporo",
+    "caption": "Sapporo"
+  },
+  "region/Phitsanulok": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Route_12_in_Phitsanulok_2.jpg/960px-Route_12_in_Phitsanulok_2.jpg",
+    "point": [
+      16.81583333,
+      100.26361111
+    ],
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Route_12_in_Phitsanulok_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Phitsanulok",
+    "caption": "Phitsanulok"
+  },
+  "region/Roi Et": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Roi_Et_City_Hall.jpg/960px-Roi_Et_City_Hall.jpg",
+    "point": [
+      16.05305556,
+      103.65111111
+    ],
+    "author": "No machine-readable author provided. Oatz assumed (based on copyright claims).",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Roi_Et_City_Hall.jpg",
+    "article": "https://en.wikipedia.org/wiki/Roi_Et",
+    "caption": "Roi Et"
+  },
+  "region/Bolikhamsai": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/NR13S%2C_Laos.jpg/960px-NR13S%2C_Laos.jpg",
+    "point": [
+      18.39638889,
+      103.65583333
+    ],
+    "author": "Phó Nháy",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:NR13S,_Laos.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pakxan",
+    "caption": "Pakxan"
+  },
+  "region/Yasothon": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Yasothon_Municipal_Hall.jpg/960px-Yasothon_Municipal_Hall.jpg",
+    "point": [
+      15.79722222,
+      104.14305556
+    ],
+    "author": "Pawyilee",
+    "license": "Public domain",
+    "credit": "https://commons.wikimedia.org/wiki/File:Yasothon_Municipal_Hall.jpg",
+    "article": "https://en.wikipedia.org/wiki/Yasothon",
+    "caption": "Yasothon"
+  },
+  "region/Oddar Meanchey": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Samraong_market_stalls.jpg/960px-Samraong_market_stalls.jpg",
+    "author": "Helt",
+    "license": "CC BY-SA 3.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Samraong_market_stalls.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Samraong Market"
+  },
+  "region/Bokeo": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Bokeo_HuayXai5_tango7174.jpg",
+    "point": [
+      20.26305556,
+      100.43361111
+    ],
+    "author": "Tango7174",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bokeo_HuayXai5_tango7174.jpg",
+    "article": "https://en.wikipedia.org/wiki/Houayxay",
+    "caption": "Houayxay"
+  },
+  "region/Mondolkiri": {
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Saen_Monourom_Mondul_Kiri_Cambodia_crop.jpg/960px-Saen_Monourom_Mondul_Kiri_Cambodia_crop.jpg",
+    "point": [
+      12.45,
+      107.2
+    ],
+    "author": "Christian Pirkl",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "https://commons.wikimedia.org/wiki/File:Saen_Monourom_Mondul_Kiri_Cambodia_crop.jpg",
+    "article": "https://en.wikipedia.org/wiki/Senmonorom",
+    "caption": "Senmonorom"
+  }
+}

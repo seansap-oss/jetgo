@@ -41,7 +41,12 @@ export function DestinationPicker({ value, choose }) {
   const rows = searchPlaces(country, region, query);
   const current = rows.find((p) => p.id === selected) || rows[0];
   const confirm = () =>
-    current && choose(current.id, code || matchedAirport(query, current.id));
+    current &&
+    choose(
+      current.id,
+      code || matchedAirport(query, current.id),
+      matchingSight(current.city, query),
+    );
   function change(id, port = "") {
     revision.current++;
     say("");

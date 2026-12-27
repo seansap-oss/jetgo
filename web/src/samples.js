@@ -1,3 +1,4 @@
+import { highlights, market } from "../../modules/journey/local.mjs";
 import { regionalNames, areaOf } from "../../modules/journey/regions.mjs";
 import { asiaCities } from "../../modules/journey/asia.mjs";
 import { places } from "../../modules/journey/atlas.mjs";
@@ -106,12 +107,13 @@ export function demo(city) {
 }
 export function guides(city) {
   const area = areaOf(city);
+  const regional = new Map(highlights(city).map((v) => [v.name, v]));
   const local = new Set(
     hasHighlights(city)
       ? [...cities[city], ...Object.keys(places[city] || {})]
       : (asiaCities[city]?.highlights || []).map((h) => h.name),
   );
-  return [...new Set([...local, ...regionalNames(city)])]
+  return [...new Set([...local, ...regionalNames(city), ...regional.keys()])]
     .filter((name) => !name.endsWith("Airport"))
     .map((name) => ({
       city,
@@ -128,7 +130,22 @@ export function guides(city) {
       description: !local.has(name)
         ? "Regional sight · Check distance, opening hours and access before travel."
         : "Travel guide · Check access, hours and admission with the venue.",
-      point: places[city]?.[name],
+      point: places[city]?.[name] || regional.get(name)?.point,
+      photo: regional.get(name)?.photo,
+      credit: regional.get(name)?.credit,
+      author: regional.get(name)?.author,
+      license: regional.get(name)?.license,
+      terms: regional.get(name)?.terms,
+      source: regional.get(name)?.source,
+      ...(name === market
+        ? {
+            hours: "Saturday and Sunday · 09:00–18:00 Bangkok time",
+            specialty: "Street food, vintage clothing, homewares and crafts",
+            description:
+              "For the full weekend market, try the morning. Individual stalls and specialist sections have different schedules. Check before leaving.",
+            zh: "ตลาดนัดจตุจักร",
+          }
+        : {}),
       guide: true,
     }));
 }

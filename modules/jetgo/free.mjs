@@ -74,7 +74,8 @@ const defaults = {
 };
 export function category(route) {
   if (["scan", "assist"].includes(route)) return "media";
-  if (["package", "suggest", "order"].includes(route)) return "planning";
+  if (["package", "suggest", "order", "concierge"].includes(route))
+    return "planning";
   if (["speech", "interface"].includes(route)) return route;
   return ["interpret", "meaning", "translate"].includes(route)
     ? "translation"

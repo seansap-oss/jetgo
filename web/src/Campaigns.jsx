@@ -107,6 +107,7 @@ export function Filters({ value, change }) {
         ["Classes", SquaresFour],
         ["Tours", MapTrifold],
         ["Sights", MapTrifold],
+        ["Community", SquaresFour],
       ].map(([name, Icon]) => (
         <button
           key={name}

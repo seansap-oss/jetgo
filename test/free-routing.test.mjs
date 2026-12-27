@@ -251,3 +251,25 @@ test("A single encrypted Groq credential requires verification and never appears
   assert.equal(used, "Bearer " + key);
   await assert.rejects(agent.control(admin, d), /Disable/);
 });
+
+test("Concierge uses approved planning quota and cannot request paid usage", async (t) => {
+  const { agent, enable } = setup(t, async () =>
+    Response.json({ choices: [{ message: { content: "Visit the market." } }] }),
+  );
+  const input = {
+    text: "What can I do?",
+    lang: "en",
+    consent: true,
+    city: "Chatuchak",
+  };
+  await assert.rejects(agent.run(user, "concierge", input), /No verified/);
+  await enable(["groq"], true, true, 1);
+  await assert.rejects(
+    agent.run(user, "concierge", { ...input, premium: true }),
+  );
+  await assert.rejects(
+    agent.run(user, "concierge", { ...input, consent: false }),
+  );
+  assert.equal(await agent.run(user, "concierge", input), "Visit the market.");
+  await assert.rejects(agent.run(user, "concierge", input), /Daily AI/);
+});

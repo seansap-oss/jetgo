@@ -1,3 +1,4 @@
+import { collection, embedFor } from "../../modules/journey/local.mjs";
 import React, { useState, useRef, useEffect } from "react";
 import {
   ArrowsDownUp,
@@ -11,8 +12,7 @@ import {
   EyeSlash,
 } from "@phosphor-icons/react";
 import { api } from "./shared";
-import { cities } from "../../modules/journey/plan.mjs";
-import { directions } from "../../modules/journey/atlas.mjs";
+
 import { cityNames } from "../../modules/journey/markets.mjs";
 import {
   asiaCities,
@@ -141,6 +141,8 @@ function incoming() {
   };
 }
 export function Hero({
+  focus,
+  publishPosts,
   campaigns = [],
   city,
   profiles,
@@ -210,15 +212,46 @@ export function Hero({
   }, [vertical]);
   const asiaCity = isAsiaCity(city) ? asiaCities[city] : null;
   const asiaGuide = asiaCity ? asiaGuides[asiaCity.country] : null;
+  useEffect(
+    () =>
+      publishPosts(
+        posts
+          .filter((p) => p.photo || media(p.url).photo)
+          .map((p) => ({ ...p, photo: p.photo || media(p.url).photo })),
+      ),
+    [posts, publishPosts],
+  );
+  const [playing, play] = useState("");
+  const featured = collection(city)
+    .filter((v) => v.photo)
+    .map((v) => ({ ...v, url: v.externalUrl, feature: true }));
+  const first =
+    featured.find((v) => v.name === focus) ||
+    featured.find((v) => v.category === focus) ||
+    featured[0];
+  useEffect(() => {
+    move(0);
+    play("");
+  }, [focus]);
   const slides = [
-    asiaCity
+    first
       ? {
-          name: asiaCity.country + " · " + asiaCity.region,
-          text: "Explore " + city + " · " + asiaCity.zh,
-          photo: asiaCity.photo,
-          url: googleMapsUrl(city, city),
+          ...first,
+          text:
+            first.name === "Chatuchak Weekend Market"
+              ? first.text
+              : first.category === "Food"
+                ? first.text
+                : city + " · " + first.category,
         }
-      : { name: "China", text: "Explore " + city, index: scenes[city] ?? 11 },
+      : asiaCity
+        ? {
+            name: asiaCity.country + " · " + asiaCity.region,
+            text: "Explore " + city + " · " + asiaCity.zh,
+            photo: asiaCity.photo,
+            url: googleMapsUrl(city, city),
+          }
+        : { name: "China", text: "Explore " + city, index: scenes[city] ?? 11 },
     ...posts.map((p) => ({
       ...p,
       ...media(p.url),
@@ -228,18 +261,7 @@ export function Hero({
     ...profiles
       .filter((p) => p.sponsored && (p.photo || p.video))
       .map((p) => ({ ...p, ad: true })),
-    ...(asiaCity
-      ? asiaCity.highlights.map((h) => ({
-          name: h.name,
-          text: city + " · " + h.category,
-          photo: asiaCity.photo,
-          url: googleMapsUrl(city, h.name),
-        }))
-      : (cities[city] || []).slice(0, 3).map((name, i) => ({
-          name,
-          index: city === "Beijing" ? [11, 1, 2][i] : [9, 11, 10][i],
-          url: directions(city, name).AMap,
-        }))),
+    ...featured.filter((v) => v !== first),
     asiaGuide
       ? {
           name: "Arrival guide · " + asiaCity.airport,
@@ -289,6 +311,7 @@ export function Hero({
     timer.current = setTimeout(() => fade(0.36), 2300);
   }
   function step(dir) {
+    play("");
     move((index + dir + slides.length) % slides.length);
     expand(false);
     wake();
@@ -427,9 +450,10 @@ export function Hero({
             step(Math.sign(vertical ? dy : dx));
         }}
       >
-        <Scene index={p.index ?? 9} />
+        {!p.photo && !p.feature && <Scene index={p.index ?? 9} />}
         {p.photo && (
           <img
+            draggable={false}
             key={p.photo}
             onError={(e) => (e.target.hidden = true)}
             src={p.photo}
@@ -449,6 +473,32 @@ export function Hero({
             onPointerDown={wake}
           />
         )}
+        {playing === url && embedFor(url) && (
+          <div className="jgPlayback">
+            <iframe
+              title={p.name || "Shared video"}
+              allowFullScreen
+              allow="fullscreen; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              src={embedFor(url)}
+            />
+            <button type="button" onClick={() => play("")}>
+              Close ×
+            </button>
+          </div>
+        )}
+        {p.credit && (
+          <a
+            className="jgCredit"
+            translate="no"
+            href={p.credit}
+            target="_blank"
+            rel="noreferrer"
+            title={p.license}
+          >
+            © {p.author} · {p.license}
+          </a>
+        )}
         <div className="jgCopy">
           <small>
             {p.sample
@@ -461,7 +511,7 @@ export function Hero({
           </small>
           {!p.video && (
             <>
-              <h1 className={index ? "smallTitle" : ""}>
+              <h1 className={index || p.feature ? "smallTitle" : ""}>
                 {!index &&
                 asiaCity &&
                 p.name === asiaCity.country + " · " + asiaCity.region ? (
@@ -475,10 +525,26 @@ export function Hero({
               <strong>{p.text}</strong>
             </>
           )}
+          {embedFor(p.url) && (
+            <button onClick={() => play(url)}>▶ Play here</button>
+          )}
+          {p.feature && p.listing ? (
+            <button onClick={() => visit(p.id)}>Details ↗</button>
+          ) : (
+            p.source && (
+              <a href={p.source} target="_blank" rel="noreferrer">
+                Details ↗
+              </a>
+            )
+          )}
           {p.sample && <a href={p.href}>View sample · ¥{p.price}</a>}
           {p.url && (
             <a href={p.url} rel="noreferrer" target="_blank">
-              {p.handle ? "Open original ↗" : "Directions ↗"}
+              {p.handle
+                ? "Open original ↗"
+                : p.category === "Food"
+                  ? "Find nearby ↗"
+                  : "Directions ↗"}
             </a>
           )}
           {p.ad && <button onClick={() => visit(p.id)}>View business</button>}
@@ -549,7 +615,14 @@ export function Hero({
           <button aria-label="Previous feature" onClick={() => step(-1)}>
             <CaretLeft />
           </button>
-          {index + 1} / {slides.length}
+          <span
+            className="jgDots"
+            aria-label={index + 1 + " / " + slides.length}
+          >
+            {Array.from({ length: Math.min(5, slides.length) }, (_, i) => (
+              <i key={i} data-active={i === index % 5} />
+            ))}
+          </span>
           <button aria-label="Next feature" onClick={() => step(1)}>
             <CaretRight />
           </button>

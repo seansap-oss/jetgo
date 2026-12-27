@@ -84,6 +84,7 @@ export function application(db, env, checkpoint, secure = false) {
         "interpret",
         "meaning",
         "scan",
+        "concierge",
         "package",
         "suggest",
         "translate",

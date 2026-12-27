@@ -169,7 +169,7 @@ export function Place({
           {p.video && (
             <video controls playsInline preload="none" src={p.video} />
           )}
-          {!p.regional && (p.point || (!pictures.length && !p.video)) && (
+          {(p.point || (!p.regional && !pictures.length && !p.video)) && (
             <div className="jgInline">
               <Atlas
                 city={p.city}
@@ -194,6 +194,22 @@ export function Place({
             <small>Sample listing · illustrative location and prices</small>
           )}
           <p>{p.description}</p>
+          {p.guide && p.source && (
+            <a href={p.source} target="_blank" rel="noreferrer">
+              Visitor information ↗
+            </a>
+          )}
+          {p.guide && p.credit && (
+            <small translate="no">
+              <a href={p.credit} target="_blank" rel="noreferrer">
+                Photo · {p.author}
+              </a>{" "}
+              ·{" "}
+              <a href={p.terms || p.credit} rel="noreferrer" target="_blank">
+                {p.license}
+              </a>
+            </small>
+          )}
           {p.specialty && (
             <p>
               <b>Specialty</b> · {p.specialty}

@@ -1,3 +1,4 @@
+import { permitPostgres } from "../modules/storage/postgres/limit.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
@@ -43,6 +44,10 @@ test("Postgres migration, permissions, real gateway requests and backup", async 
         migration +
         readFileSync(
           "supabase/migrations/20261223000100_ai_control.sql",
+          "utf8",
+        ) +
+        readFileSync(
+          "supabase/migrations/20261228000100_request_limits.sql",
           "utf8",
         ) +
         "COMMIT;",
@@ -98,7 +103,39 @@ test("Postgres migration, permissions, real gateway requests and backup", async 
     pg.query("SELECT * FROM jetgo.accounts"),
     /permission denied/,
   );
+  const hash = "a".repeat(64);
+  await assert.rejects(permitPostgres(client, hash), /permission denied/);
   await pg.exec("RESET ROLE; SET ROLE jetgo_server");
+  await assert.rejects(
+    permitPostgres(
+      {
+        query: async () => {
+          throw Error("offline");
+        },
+      },
+      hash,
+    ),
+    /offline/,
+  );
+  await pg.exec("BEGIN");
+  try {
+    const minute = (
+      await pg.query(
+        "SELECT floor(extract(epoch FROM statement_timestamp())/60)::bigint m",
+      )
+    ).rows[0].m;
+    await pg.query(
+      "INSERT INTO jetgo.request_limits VALUES ('aa',$1,jsonb_build_object($2::text,99),1)",
+      [minute, hash],
+    );
+    assert.equal(await permitPostgres(client, hash), true);
+    assert.equal(await permitPostgres(client, hash), false);
+    assert.equal(await permitPostgres(client, "aa" + "b".repeat(62)), true);
+    await pg.exec("UPDATE jetgo.request_limits SET minute=minute-1");
+    assert.equal(await permitPostgres(client, hash), true);
+  } finally {
+    await pg.exec("ROLLBACK");
+  }
   assert.equal((await pg.query("SELECT * FROM jetgo.sessions")).rows.length, 0);
   await assert.rejects(
     pg.query("DELETE FROM jetgo.audit_logs"),

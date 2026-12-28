@@ -97,6 +97,21 @@ export default function AIControl() {
       <button className="quiet" disabled={busy} onClick={() => load()}>
         {dirty ? "Discard edits & refresh" : "Refresh status"}
       </button>
+      {model?.protection && (
+        <p role="status">
+          Request protection · {model.protection}.{" "}
+          {model.protection === "Blob"
+            ? "Sign-in depends on the Blob operations quota."
+            : "Accounts and request limits use the database. Backups and files still use Blob."}{" "}
+          <a
+            href="https://vercel.com/cj-school-s-projects/~/usage"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Check hosting usage
+          </a>
+        </p>
+      )}
       {model && (
         <fieldset disabled={busy}>
           <label>

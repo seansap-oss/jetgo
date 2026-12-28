@@ -1,8 +1,11 @@
 import { executePostgres } from "../modules/storage/postgres/runtime.mjs";
 import { database } from "../modules/storage/postgres/client.mjs";
 import { exportPilot } from "../modules/storage/postgres/transfer.mjs";
-const postgres = Boolean(process.env.JETGO_DATABASE_URL);
+import { isJetgoProduction } from "../modules/storage/postgres/neon.mjs";
+const postgres =
+  Boolean(process.env.JETGO_DATABASE_URL) || isJetgoProduction(process.env);
 const dispatch = postgres ? executePostgres : execute;
+import { permitPostgres } from "../modules/storage/postgres/limit.mjs";
 import { permit } from "../modules/security/leases.mjs";
 import { backup } from "../modules/storage/recovery.mjs";
 import { alert, authorized } from "../modules/security/monitor.mjs";
@@ -100,7 +103,10 @@ export default async function handler(req, res) {
     });
   if (process.env.VERCEL_ENV === "production" && route !== "logout") {
     try {
-      if (!(await permit(ctx.ip)))
+      const allowed = postgres
+        ? await permitPostgres(database(), ctx.ip)
+        : await permit(ctx.ip);
+      if (!allowed)
         return fail(429, "Request limit reached. Please wait a minute.");
     } catch (e) {
       report(ctx, e);
@@ -143,6 +149,11 @@ export default async function handler(req, res) {
         ctx,
       );
       if (cookie) res.setHeader("Set-Cookie", cookie);
+      if (route === "aiControl" && result?.providers)
+        return res.json({
+          ...result,
+          protection: postgres ? "PostgreSQL" : "Blob",
+        });
       return res.json(result ?? null);
     } catch (error) {
       if (error instanceof Conflict && i < 2) continue;

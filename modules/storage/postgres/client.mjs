@@ -1,3 +1,4 @@
+import { neonConfig } from "./neon.mjs";
 import pg from "pg";
 export const project = "qospjgwdmlbnmcbtsdwx";
 const roles = new Set(["jetgo_server", "postgres"]);
@@ -39,7 +40,9 @@ let pool;
 export function database() {
   if (!pool) {
     pool = new pg.Pool({
-      ...connection(process.env.JETGO_DATABASE_URL),
+      ...(process.env.JETGO_DATABASE_URL
+        ? connection(process.env.JETGO_DATABASE_URL)
+        : neonConfig(process.env)),
       max: 3,
       idleTimeoutMillis: 10000,
       allowExitOnIdle: true,

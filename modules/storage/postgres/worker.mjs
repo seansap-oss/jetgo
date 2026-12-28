@@ -7,6 +7,9 @@ import {
 } from "node:worker_threads";
 import { application } from "../../jetgo/app.mjs";
 import { RuleError } from "../sqlite.mjs";
+for (const name of Object.keys(process.env))
+  if (/^(DATABASE_URL|PG|POSTGRES_|NEON_|AWS_)/.test(name))
+    delete process.env[name];
 delete process.env.JETGO_SETUP_DATABASE_URL;
 delete process.env.JETGO_DATABASE_URL;
 const { signal, route, data, session, ctx, secure } = workerData;

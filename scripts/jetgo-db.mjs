@@ -44,6 +44,13 @@ async function main() {
       await client.query("BEGIN");
       try {
         await client.query(readFileSync(migration, "utf8"));
+        for (const file of [
+          "20261223000100_ai_control.sql",
+          "20261228000100_request_limits.sql",
+        ])
+          await client.query(
+            readFileSync("supabase/migrations/" + file, "utf8"),
+          );
         await client.query(
           "select set_config('jetgo.initial_secret',$1,true)",
           [password],
@@ -68,7 +75,7 @@ async function main() {
       console.log(grants);
       if (
         grants.username !== "jetgo_server" ||
-        Number(grants.total) !== 43 ||
+        Number(grants.total) !== 46 ||
         grants.total !== grants.secured ||
         Number(grants.exposed)
       )

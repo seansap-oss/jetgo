@@ -26,7 +26,9 @@ async function temporary(data, callback) {
   try {
     if (data) writeFileSync(path, data, { flag: "wx", mode: 0o600 });
     db = new DatabaseSync(path);
-    db.exec("PRAGMA trusted_schema=OFF;PRAGMA journal_mode=DELETE;PRAGMA foreign_keys=ON");
+    db.exec(
+      "PRAGMA trusted_schema=OFF;PRAGMA journal_mode=DELETE;PRAGMA foreign_keys=ON",
+    );
     application(db, {});
     db.exec(
       "CREATE TABLE IF NOT EXISTS media_permits(actor TEXT,stamp INTEGER)",

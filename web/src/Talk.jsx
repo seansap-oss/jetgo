@@ -1,3 +1,4 @@
+import { Tools } from "./Journey";
 import NaturalVoice from "./NaturalVoice";
 import VoiceOptions from "./VoiceOptions";
 import { speechLocale } from "../../modules/translation/travel.mjs";
@@ -626,6 +627,7 @@ export function Talk({
           </label>
         )}
       </div>
+      <Tools compact />
       <div className="jtTabs">
         {tabs.map((n) => (
           <button

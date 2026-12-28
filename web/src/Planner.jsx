@@ -1,3 +1,7 @@
+import { Tools, StopActions } from "./Journey";
+import { customStops } from "../../modules/journey/atlas.mjs";
+import { getCountryForCity } from "../../modules/journey/asia.mjs";
+import { Pack } from "./Pack";
 import { guideFor } from "../../modules/journey/markets.mjs";
 import { asiaCities, googleMapsUrl } from "../../modules/journey/asia.mjs";
 import { DayMap, RouteTabs, saveOffline } from "./DayMap";
@@ -213,6 +217,7 @@ function Essentials({ t, patch, go }) {
   );
 }
 function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
+  const [copyTo, target] = useState("");
   const [draft, set] = useState(t.notes[day.date] || ""),
     [premium, upgrade] = useState(false),
     [editing, edit] = useState(""),
@@ -231,7 +236,7 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
     try {
       propose(
         await api("suggest", {
-          city: t.city,
+          city: day.city,
           text: draft,
           consent: true,
           premium,
@@ -246,7 +251,9 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
   return (
     <>
       <div className="row">
-        <h2>{fmt(day.date)}</h2>
+        <h2>
+          {fmt(day.date)} · {day.city}
+        </h2>
         <small>{guideFor(t.city)?.name || "China"} time</small>
       </div>
       {day.warning && <p className="notice">{day.warning}</p>}
@@ -287,9 +294,45 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
             ) : (
               <>
                 <b>{item.label}</b>
+                <StopActions item={item} place={day.city || t.city} />
+                <details>
+                  <summary>
+                    Alert ·{" "}
+                    {(t.alerts?.[item.key] ?? 15)
+                      ? (t.alerts?.[item.key] ?? 15) + " min"
+                      : "Off"}
+                  </summary>
+                  <label>
+                    Minutes before · 0 turns off
+                    <input
+                      type="number"
+                      min="0"
+                      max="1440"
+                      value={t.alerts?.[item.key] ?? 15}
+                      onChange={(e) => {
+                        const n = Number(e.target.value);
+                        if (Number.isInteger(n) && n >= 0 && n <= 1440)
+                          patch({ alerts: { ...t.alerts, [item.key]: n } });
+                      }}
+                    />
+                  </label>
+                  <div className="jgTools">
+                    {[0, 10, 30, 60].map((n) => (
+                      <button
+                        key={n}
+                        onClick={() =>
+                          patch({ alerts: { ...t.alerts, [item.key]: n } })
+                        }
+                      >
+                        {n || "Off"}
+                      </button>
+                    ))}
+                  </div>
+                  Export Calendar to apply.
+                </details>
                 {item.place && (
                   <Directions
-                    city={t.city}
+                    city={day.city}
                     name={item.place}
                     from={item.key.endsWith(":transfer") ? t.airport : ""}
                   />
@@ -312,6 +355,71 @@ function Timeline({ day, t, patch, lang, setLang, user, features, open }) {
             {r.time} · {r.label}
           </p>
         ))}
+      <details>
+        <summary>Copy day</summary>
+        <label>
+          Copy activities to
+          <select value={copyTo} onChange={(e) => target(e.target.value)}>
+            <option value="">Choose a date</option>
+            {buildDays(t)
+              .filter((d) => d.city === day.city && d.date !== day.date)
+              .map((d) => (
+                <option key={d.date} value={d.date}>
+                  {fmt(d.date)}
+                </option>
+              ))}
+          </select>
+        </label>
+        <small>
+          Same city only. The new date keeps its transfers and reservations.
+          Edit stops in Map.
+        </small>
+        <button
+          disabled={!copyTo}
+          onClick={() => {
+            if (
+              !buildDays(t).some(
+                (d) =>
+                  d.date === copyTo &&
+                  d.city === day.city &&
+                  copyTo !== day.date,
+              )
+            )
+              return;
+            if (
+              confirm(
+                "Replace activities and notes on " +
+                  copyTo +
+                  "? No reservations will be made.",
+              )
+            ) {
+              const fields = {
+                routes: {
+                  ...t.routes,
+                  [copyTo]: customStops({ ...t, city: day.city }, day),
+                },
+                notes: { ...t.notes, [copyTo]: t.notes[day.date] || "" },
+              };
+              const preview = buildDays({ ...t, ...fields }).find(
+                (d) => d.date === copyTo,
+              );
+              if (
+                !preview ||
+                preview.items.filter((v) => v.key.includes(":pin")).length !==
+                  fields.routes[copyTo].length
+              )
+                return alert(
+                  "Not enough time on that day. Choose another date.",
+                );
+              patch(fields);
+              target("");
+              alert("Copied to " + copyTo);
+            }
+          }}
+        >
+          Copy activities
+        </button>
+      </details>
       <div className="request">
         <h3>Make this day yours</h3>
         <p>
@@ -425,12 +533,20 @@ export function Planner({
       fields = {
         ...fields,
         airport: "",
+        onward: "",
+        secondHotel: "",
+        alerts: {},
         routes: {},
         edits: {},
         hotelPoint: null,
         hotel: "",
         ...fields,
       };
+    if (
+      Object.hasOwn(fields, "secondHotel") &&
+      !Object.hasOwn(fields, "secondPoint")
+    )
+      fields.secondPoint = null;
     if (Object.hasOwn(fields, "hotel") && !Object.hasOwn(fields, "hotelPoint"))
       fields.hotelPoint = null;
     if (fields.checklist && !user)
@@ -477,7 +593,7 @@ export function Planner({
   }, [user?.user.id]);
   function field(k, label, type = "text", options) {
     const props = {
-      value: t[k],
+      value: t[k] ?? "",
       onChange: (e) => {
         const value = e.target.value;
         patch({
@@ -509,11 +625,30 @@ export function Planner({
         <DayMap
           key={active.date}
           day={active}
+          t={
+            active.city === t.city
+              ? t
+              : {
+                  ...t,
+                  city: active.city,
+                  onward: "",
+                  hotel: t.secondHotel || "",
+                  hotelPoint: t.secondPoint ?? null,
+                }
+          }
           {...{
-            t,
             days,
             index,
-            patch,
+            patch: (fields) => {
+              if (active.city === t.city || !Object.hasOwn(fields, "hotel"))
+                return patch(fields);
+              const { hotel, hotelPoint, ...rest } = fields;
+              patch({
+                ...rest,
+                secondHotel: hotel,
+                secondPoint: hotelPoint ?? null,
+              });
+            },
             user,
             open,
             features,
@@ -537,6 +672,7 @@ export function Planner({
               <>
                 {days.length} {days.length === 1 ? "day in" : "days in"}{" "}
                 {t.city}
+                {t.onward ? " → " + t.onward : ""}
               </>
             ) : (
               "Plan your trip"
@@ -545,7 +681,21 @@ export function Planner({
         </div>
         <div className="chips">
           {!problem && (
-            <button className="quiet" onClick={() => onBook(t)}>
+            <button
+              className="quiet"
+              onClick={() =>
+                onBook(
+                  active?.city && active.city !== t.city
+                    ? {
+                        ...t,
+                        city: active.city,
+                        hotel: t.secondHotel || "",
+                        start: active.date,
+                      }
+                    : t,
+                )
+              }
+            >
               Find hotels
             </button>
           )}
@@ -640,6 +790,49 @@ export function Planner({
             </div>
             {field("airport", "Airport or station")}
             {field("hotel", "Hotel or address")}
+            <label>
+              Next city · Day 2
+              <select
+                value={t.onward || ""}
+                onChange={(e) => {
+                  if (
+                    confirm(
+                      "Change onward city and reset later map stops and hotel?",
+                    )
+                  )
+                    patch({
+                      onward: e.target.value,
+                      secondHotel: "",
+                      readyAt: "17:00",
+                      routes: t.routes?.[t.start]
+                        ? { [t.start]: t.routes[t.start] }
+                        : {},
+                      edits: Object.fromEntries(
+                        Object.entries(t.edits).filter(([k]) =>
+                          k.startsWith(t.start),
+                        ),
+                      ),
+                    });
+                }}
+              >
+                <option value="">Stay in {t.city}</option>
+                {Object.keys(cities)
+                  .filter(
+                    (c) =>
+                      c !== t.city &&
+                      getCountryForCity(c) === getCountryForCity(t.city),
+                  )
+                  .map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+              </select>
+            </label>
+            {t.onward && (
+              <>
+                {field("secondHotel", "Next hotel")}
+                {field("readyAt", "Arrival at next hotel", "time")}
+              </>
+            )}
             {field("transfer", "Transfer", "", transfers)}
             <div className="two">
               {field("pace", "Pace", "", ["Gentle", "Balanced", "Full"])}
@@ -685,6 +878,8 @@ export function Planner({
               <p role="alert">{problem}</p>
             ) : (
               <>
+                <Tools place={active.city || t.city} />
+                <Pack city={t.city} days={days} lang={lang} />
                 <div className="days">
                   {days.map((d, i) => (
                     <button
@@ -712,7 +907,8 @@ export function Planner({
             </h2>
             <p>
               Use Calendar above to download the itinerary and reminders. Import
-              the file into your calendar for 15-minute alerts.
+              the file into your calendar for alerts. Each stop defaults to 15
+              minutes. Change it under Alert and export again.
             </p>
             {t.reminders.map((r, i) => (
               <div className="row" key={i}>

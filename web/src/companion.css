@@ -1,0 +1,215 @@
+.jgWindow {
+  width: min(94vw, 540px);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #ebdac8;
+  border-radius: 24px;
+  padding: 0 18px 24px;
+  background: #fff9ef;
+  color: #0e1933;
+  margin: auto;
+  box-sizing: border-box;
+}
+.jgWindow[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jgWindow > * {
+  flex: none;
+  min-width: 0;
+}
+.jgWindow::backdrop {
+  background: #07193190;
+}
+.jgHead,
+.jgTools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.jgHead {
+  position: sticky;
+  top: 0;
+  background: #fff9ef;
+  justify-content: space-between;
+  z-index: 2;
+  padding: 12px 0;
+  border-bottom: 1px solid #ecdac5;
+}
+.jgTools {
+  margin: 8px 0;
+}
+.jgWindow button,
+.jgTools button,
+.jgTools label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5f2ee;
+  color: #075950;
+  border-radius: 14px;
+  gap: 6px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 0;
+  min-height: 42px;
+  overflow-wrap: anywhere;
+}
+.jgWindow button[aria-pressed="true"] {
+  background: #095d51;
+  color: white;
+}
+.jgWindow button.primary {
+  background: #c2450d;
+  color: white;
+}
+.jgTools input,
+.jgWindow input {
+  width: 19px;
+  height: 19px;
+  accent-color: #075950;
+}
+.jgWindow select,
+.jgWindow textarea {
+  background: white;
+  color: #071931;
+  padding: 10px;
+  border: 1px solid #dcccb9;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 16px;
+  min-width: 0;
+}
+.jgPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  align-items: center;
+}
+.jgPair label,
+.jgTools label {
+  min-width: 0;
+  font-size: 14px;
+}
+.jgWindow .jgPhrase,
+.jgBox,
+.jgChef {
+  display: grid;
+  justify-content: stretch;
+  gap: 6px;
+  text-align: left;
+  background: white;
+  border: 1px solid #efddc9;
+  padding: 14px;
+  border-radius: 16px;
+  color: #13243b;
+  overflow-wrap: anywhere;
+}
+.jgPhrase strong {
+  color: #075950;
+  font-size: 19px;
+}
+.jgBox {
+  background: #eaf2ff;
+}
+.jgWindow h2 {
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+.jgChef h2 {
+  color: #902c11;
+}
+.jgWindow small {
+  line-height: 1.45;
+  font-size: 13px;
+}
+.jgLarge {
+  padding: 30px 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(28px, 7vw, 46px);
+}
+.jgWindow progress {
+  width: 100%;
+  accent-color: teal;
+}
+.jgWindow[open] {
+  gap: 10px;
+}
+.jgWindow .jgTools,
+.jgWindow label,
+.jgTools label,
+.jgWindow select,
+.jgWindow .mic {
+  margin: 0;
+}
+.jgWindow .jgTools label {
+  white-space: nowrap;
+  max-width: 100%;
+}
+.jgWindow .jgTools select {
+  max-width: 180px;
+}
+.jgQuick {
+  display: grid;
+  gap: 8px;
+}
+.jgTools input[role="switch"] {
+  appearance: none;
+  border: none;
+  width: 38px;
+  height: 23px;
+  background: #81928e;
+  padding: 3px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 0;
+}
+.jgTools input[role="switch"]:checked {
+  background: #006758;
+}
+.jgTools input[role="switch"]::before {
+  display: block;
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+}
+.jgTools input[role="switch"]:checked::before {
+  margin-left: auto;
+}
+.jgWindow .jgTools button,
+.jgWindow .jgTools label {
+  padding: 8px 9px;
+}
+.jgWindow .jgPair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+}
+.jgWindow .jgPair label {
+  display: grid;
+  gap: 3px;
+}
+.jgWindow .jgTools svg {
+  width: 18px;
+  height: 18px;
+}
+.stop > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stop details summary {
+  font-size: 13px;
+  color: #075950;
+  cursor: pointer;
+}
+.jgWindow .jgChef h2 {
+  overflow-wrap: anywhere;
+}
+.jgWindow .jgHead {
+  padding: 6px 0;
+}

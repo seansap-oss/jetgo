@@ -158,7 +158,10 @@ export function makeTrip(city, airport, data, start) {
     .join(" · ");
   return {
     ...trip,
-    city: p.to,
+    city,
+    ...(city !== p.to
+      ? { onward: p.to, readyAt: "17:00", secondHotel: "" }
+      : {}),
     end: plus(start, p.days - 1),
     airport: airport.code + " · " + airport.name,
     hotel: (data.hotel || "").trim().slice(0, 120),
@@ -187,7 +190,7 @@ export function makeTrip(city, airport, data, start) {
             Nightlife: "Evening district",
           }[focus] +
             " · " +
-            p.to,
+            (i === 0 ? city : p.to),
         ];
       }),
     ),

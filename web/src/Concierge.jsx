@@ -1,3 +1,4 @@
+import { useJourney } from "./Journey";
 import { breakfast } from "../../modules/journey/local.mjs";
 import React, { useState, useEffect, useRef } from "react";
 import {
@@ -36,6 +37,7 @@ export function Concierge({
     [wiki, search] = useState(false),
     [gps, loc] = useState(null),
     [status, say] = useState("");
+  const journey = useJourney();
   const bottom = useRef();
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "nearest" });
@@ -83,7 +85,13 @@ export function Concierge({
                 (distance(gps, b.point) ?? Infinity)
               : 0,
           );
-    const category = exact?.category || topic;
+    const category = morning ? "Food" : exact?.category || topic;
+    journey?.record(
+      "Search · " +
+        city +
+        " · " +
+        (exact?.name || (morning ? "Breakfast" : category)),
+    );
     const partners = profiles
       .filter(
         (p) =>
@@ -107,7 +115,14 @@ export function Concierge({
         url: searchUrl(city, p.name),
       })),
       ...(morning
-        ? breakfast(city)
+        ? /western/i.test(q)
+          ? [
+              {
+                name: "Western breakfast · map search",
+                url: searchUrl(city, "Western breakfast cafe"),
+              },
+            ]
+          : breakfast(city)
         : relevant.map((p) => ({ name: p.name, url: p.externalUrl }))),
     ].slice(0, 4);
     const deals = offers
@@ -215,6 +230,16 @@ export function Concierge({
               <MapPin /> Use my location
             </button>
             <small>{status}</small>
+            <div className="jgTools">
+              {["Local breakfast", "Western breakfast"].map((v) => (
+                <button key={v} disabled={busy} onClick={() => send(v)}>
+                  {v}
+                </button>
+              ))}
+              <button onClick={() => journey.launch(5, "food", city)}>
+                Food card
+              </button>
+            </div>
             {messages.map((m, i) => (
               <div key={i}>
                 <p className="askMine" dir="auto">

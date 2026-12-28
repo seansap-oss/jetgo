@@ -1,3 +1,4 @@
+import { JourneyProvider, Tools } from "./Journey";
 import { Concierge } from "./Concierge";
 import "./explore26.css";
 import { GuideHost, GuideLinks } from "./Guide";
@@ -636,7 +637,10 @@ export function App() {
   }, [page]);
   const account = user ? "Account" : "Sign in";
   return (
-    <>
+    <JourneyProvider
+      trip={state.trip}
+      {...{ user, features, city, page, lang }}
+    >
       {landing && !sheet && !example && (
         <Landing
           draft={landingDraft}
@@ -1176,6 +1180,7 @@ export function App() {
                   </button>
                 ))}
               </div>
+              <Tools place={city} />
               <AccountSecurity
                 staff={user.user.role === "reviewer"}
                 security={user.security}
@@ -1534,6 +1539,6 @@ export function App() {
           {busy && <p>Working…</p>}
         </Sheet>
       )}
-    </>
+    </JourneyProvider>
   );
 }

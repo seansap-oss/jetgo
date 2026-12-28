@@ -167,6 +167,28 @@ export function validate(t) {
     )
   )
     return "Check reminder dates and descriptions.";
+  if (
+    t.onward &&
+    (!Object.hasOwn(cities, t.onward) ||
+      typeof t.onward !== "string" ||
+      asiaCities[t.onward]?.country !== asiaCities[t.city]?.country ||
+      t.city === t.onward ||
+      !str(t.secondHotel ?? "", 120) ||
+      !validTime(t.readyAt ?? "17:00"))
+  )
+    return "Check your onward city, hotel and arrival time.";
+  if (
+    t.alerts !== undefined &&
+    (t.alerts?.constructor !== Object ||
+      Object.entries(t.alerts).some(
+        ([k, v]) =>
+          !/^\d{4}-\d\d-\d\d:[a-z]+$/.test(k) ||
+          !Number.isInteger(v) ||
+          v < 0 ||
+          v > 1440,
+      ))
+  )
+    return "Check calendar alerts.";
   if (!validRoutes(t)) return "Check your saved map stops.";
   return "";
 }
@@ -207,10 +229,22 @@ export function parseBooking(text) {
 }
 export function buildDays(t) {
   if (validate(t)) return [];
-  const stops = cities[t.city],
+  const firstTrip = t,
     days = [];
   let cursor = 0;
   for (let date = t.start; date <= t.end; date = plus(date, 1)) {
+    const onward = firstTrip.onward && date !== firstTrip.start;
+    const crossing = onward && date === plus(firstTrip.start, 1);
+    t = onward
+      ? {
+          ...firstTrip,
+          city: firstTrip.onward,
+          hotel: firstTrip.secondHotel || "",
+          airport: "",
+        }
+      : firstTrip;
+    const stops = cities[t.city];
+    if (crossing) cursor = 0;
     const first = date === t.start,
       last = date === t.end,
       items = [],
@@ -225,7 +259,12 @@ export function buildDays(t) {
     const coffee = /coffee|café|кафе|кофе|咖啡|kaffee/i.test(note);
     const back = clock(t.back),
       cutoff = Math.min(back - 45, last ? clock(t.departure) - 240 : 1440);
-    let begin = Math.max(late ? 690 : 540, first ? clock(t.arrival) + 150 : 0);
+    const ready = crossing ? clock(t.readyAt || "17:00") : 0;
+    let begin = Math.max(
+      ready + (crossing ? 60 : 0),
+      late ? 690 : 540,
+      first ? clock(t.arrival) + 150 : 0,
+    );
     function add(id, n, label, place = "") {
       if (n < 0 || n >= 1440) return;
       const key = date + ":" + id,
@@ -237,6 +276,25 @@ export function buildDays(t) {
         label: edit || label,
         place: edit || place,
       });
+    }
+    if (crossing) {
+      if (ready >= 540 && (!last || ready + 60 <= cutoff)) {
+        add(
+          "intercity",
+          480,
+          "Transfer · " +
+            firstTrip.city +
+            " → " +
+            t.city +
+            " · confirm tickets and timing",
+        );
+        add(
+          "checkin",
+          ready,
+          "Arrival · " + (t.hotel || "confirm your hotel"),
+          t.hotel,
+        );
+      }
     }
     if (first)
       add(
@@ -315,9 +373,10 @@ export function buildDays(t) {
     const custom = t.routes?.[date];
     if (custom) {
       const fixed = items.filter((r) =>
-        /:(arrive|transfer|back|leave|depart)$/.test(r.key),
+        /:(arrive|transfer|back|leave|depart|intercity|checkin)$/.test(r.key),
       );
       const start = Math.max(
+        ready + (crossing ? 60 : 0),
         late ? 690 : 540,
         first ? clock(t.arrival) + 150 : 0,
       );
@@ -347,7 +406,23 @@ export function buildDays(t) {
         ...fixed.sort((a, b) => a.time.localeCompare(b.time)),
       );
     }
-    days.push({ date, items, warning });
+    if (t.onward && first && last)
+      warning = "Add another day to plan the transfer to " + t.onward + ".";
+    if (crossing) {
+      const fits =
+        ready >= 540 && ready + 60 <= back && (!last || ready + 60 <= cutoff);
+      if (!fits)
+        items.splice(
+          0,
+          items.length,
+          ...items.filter((r) => /:(leave|depart)$/.test(r.key)),
+        );
+      warning =
+        (fits
+          ? "Draft transfer from 08:00. Verify the route and adjust arrival before booking. "
+          : "Transfer does not fit. Adjust arrival or add a day. ") + warning;
+    }
+    days.push({ date, items, warning, city: t.city });
   }
   return days;
 }
@@ -406,11 +481,15 @@ export function calendar(t) {
       "DTSTART:" + stamp(e.date, e.time, t.city),
       "DURATION:PT15M",
       "SUMMARY:" + safe(e.label),
-      "BEGIN:VALARM",
-      "TRIGGER:-PT15M",
-      "ACTION:DISPLAY",
-      "DESCRIPTION:" + safe(e.label),
-      "END:VALARM",
+      ...(t.alerts?.[e.key] === 0
+        ? []
+        : [
+            "BEGIN:VALARM",
+            "TRIGGER:-PT" + (t.alerts?.[e.key] ?? 15) + "M",
+            "ACTION:DISPLAY",
+            "DESCRIPTION:" + safe(e.label),
+            "END:VALARM",
+          ]),
       "END:VEVENT",
     );
   });

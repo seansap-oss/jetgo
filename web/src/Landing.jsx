@@ -1,3 +1,5 @@
+import { Pack } from "./Pack";
+import { Tools } from "./Journey";
 import { Gateway } from "./Regions";
 import React, { useState, useEffect, useRef } from "react";
 import {
@@ -478,6 +480,7 @@ export function Landing({
         </div>
       </header>
       <div className="landBody" ref={body}>
+        <Pack city={city} lang={lang} />
         <Gateway port={port} />
         {shared && (
           <div className="landDetail">
@@ -591,6 +594,7 @@ export function Landing({
                 </button>
                 {active === i && (
                   <div className="landDetail">
+                    <Tools compact step={i} place={city} />
                     {detail(i)}
                     <div className="landLinks">
                       {p.done.includes(i) ? (

@@ -1,3 +1,4 @@
+import { useJourney } from "./Journey";
 import { gateways } from "../../modules/journey/arrival.mjs";
 import { Contact } from "./Stay";
 import { getCountryForCity } from "../../modules/journey/asia.mjs";
@@ -414,10 +415,12 @@ export default function Book({
       }
     });
   }
+  const journey = useJourney();
   function look(e) {
     e.preventDefault();
     run(async () => {
       const data = await api("travel", { action: "search", query: q });
+      journey?.record("Book · " + city + " · " + (q.product || "Travel"));
       show(data);
       price(null);
       plan("");
@@ -892,8 +895,9 @@ export default function Book({
                 <Sparkle /> Plan around this search
               </summary>
               <p>
-                Send these travel details and preferences to approved free AI services for an AI
-                itinerary. Leave out personal details. Verify all suggestions.
+                Send these travel details and preferences to approved free AI
+                services for an AI itinerary. Leave out personal details. Verify
+                all suggestions.
               </p>
               <input
                 aria-label="Trip preferences"

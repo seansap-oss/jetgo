@@ -161,12 +161,18 @@ export function customStops(t, day) {
   return (
     t.routes?.[day.date] ??
     day.items
-      .filter((r) => !/:arrive$|:transfer$|:leave$|:back$|:depart$/.test(r.key))
+      .filter(
+        (r) =>
+          !/:arrive$|:transfer$|:leave$|:back$|:depart$|:intercity$|:checkin$/.test(
+            r.key,
+          ),
+      )
       .map((r) => ({ name: r.label, point: known(t.city, r.place) }))
   );
 }
 export function validRoutes(t) {
   return (
+    (t.secondPoint == null || validPoint(t.secondPoint)) &&
     (t.hotelPoint == null || validPoint(t.hotelPoint)) &&
     (t.routes === undefined ||
       (t.routes?.constructor === Object &&

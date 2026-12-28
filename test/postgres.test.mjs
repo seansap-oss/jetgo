@@ -1,3 +1,27 @@
+import { neonConfig } from "../modules/storage/postgres/neon.mjs";
+test("Neon runtime is production-only, restricted and TLS verified", () => {
+  const env = {
+    VERCEL_ENV: "production",
+    VERCEL_PROJECT_ID: "prj_cnu3U75Px7i0eYv9ha8xZEwecJtR",
+    DATABASE_URL_UNPOOLED:
+      "postgres://neondb_owner:demo@ep-example.us-east-1.aws.neon.tech/neondb?sslmode=disable",
+  };
+  const config = neonConfig(env);
+  assert.equal(config.user, "jetgo_server");
+  assert.notEqual(config.password, "demo");
+  assert.ok(config.ssl.rejectUnauthorized);
+  assert.throws(() => neonConfig({ ...env, VERCEL_ENV: "preview" }));
+  assert.throws(() => neonConfig({ ...env, VERCEL_PROJECT_ID: "other" }));
+  assert.throws(() =>
+    neonConfig({
+      ...env,
+      DATABASE_URL_UNPOOLED: env.DATABASE_URL_UNPOOLED.replace(
+        ".tech/",
+        ".tech.invalid/",
+      ),
+    }),
+  );
+});
 import { permitPostgres } from "../modules/storage/postgres/limit.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";

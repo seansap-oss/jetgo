@@ -135,6 +135,20 @@ export default async function handler(req, res) {
       });
     }
   }
+  if (postgres) {
+    try {
+      if (
+        !(await database().query("SELECT 1 FROM jetgo.cutover WHERE singleton"))
+          .rowCount
+      )
+        return fail(
+          503,
+          "Account services are paused while storage is restored. Your password does not need to change.",
+        );
+    } catch {
+      return fail(503, "Account storage temporarily unavailable.");
+    }
+  }
   if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.JETGO_ADMIN_PASSWORD)
     return res.status(503).json({
       request_id: ctx.id,

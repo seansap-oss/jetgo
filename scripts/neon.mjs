@@ -56,8 +56,11 @@ async function run() {
       "select current_user='jetgo_server' and not (rolsuper or rolcreatedb or rolcreaterole or rolbypassrls or rolreplication) and (select count(*)=46 and bool_and(rowsecurity) from pg_tables where schemaname='jetgo') ok from pg_roles where rolname=current_user",
     );
     if (!check.rows[0]?.ok) throw Error();
-    if ((await q("select 1 from jetgo.cutover where singleton")).rowCount)
+    if ((await q("select 1 from jetgo.cutover where singleton")).rowCount) {
+      step = "verify";
+      inspectCopy(await exportPilot(runtime));
       return;
+    }
     step = "source";
     const path = "jetgo/pilot-v1.sqlite",
       blob = await get(path, { access: "private", useCache: false });
@@ -106,6 +109,14 @@ async function run() {
   }
 }
 run().catch((e) => {
+  // A suspended legacy store may still list files while refusing private reads.
+  // Only publish the public shell. No account access before verified cutover.
+  if (step === "source" && e.constructor.name === "BlobError") {
+    console.warn(
+      "Jetgo legacy source unavailable. Account maintenance remains active.",
+    );
+    return;
+  }
   console.error(
     "Jetgo setup stopped",
     step,
